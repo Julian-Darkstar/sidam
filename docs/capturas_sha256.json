@@ -1,0 +1,42 @@
+{
+  "evidencias/menos_x_confirmado.csv": {
+    "muestras": 829,
+    "sha256": "dd89f4c7fb020d41f3176786a13693ced777979904ec860e2bee2131701d4709"
+  },
+  "evidencias/orientacion_continua_01.csv": {
+    "muestras": 12797,
+    "sha256": "b2c829455fb0b269d14aa012ade160afd22949b22f72c7f6e3792d45520a049f"
+  },
+  "evidencias/orientacion_menos_x.csv": {
+    "muestras": 492,
+    "sha256": "b8c86efc43b5c4e37ef80f4fb81be3a247eb10f249cad9ff8af33204c913c9ee"
+  },
+  "evidencias/orientacion_menos_x_02.csv": {
+    "muestras": 488,
+    "sha256": "b57253184635df619093e6e46444a766de82e2443c38d81da5ed7c3efd82f79a"
+  },
+  "evidencias/orientacion_menos_x_03.csv": {
+    "muestras": 498,
+    "sha256": "9be9e637fbfdd1c4a90abca4ae6035f5b966108605b285eef86116b8d524beca"
+  },
+  "evidencias/orientacion_menos_x_04.csv": {
+    "muestras": 1986,
+    "sha256": "90247b150c14a9c6a812b34185b386b29866cd1b300aa1c0c90a6df4951baa2e"
+  },
+  "evidencias/orientaciones_01.csv": {
+    "muestras": 1996,
+    "sha256": "d87302d0cece08d335947aefacc033a58cfb3575faa298c1aa26149d9e7f1b1d"
+  },
+  "evidencias/orientaciones_02.csv": {
+    "muestras": 1236,
+    "sha256": "b35b8138b3f17f351173d7577821d0371dec6e58b67fd10d7b0c9bd3a6db85c1"
+  },
+  "evidencias/reposo_01.csv": {
+    "muestras": 1487,
+    "sha256": "fd6dbdb88c4784fd641830d3ff353462f3ec94359974a4e2c9d8b574a87b0803"
+  },
+  "evidencias/reposo_02.csv": {
+    "muestras": 1497,
+    "sha256": "3984d6cb71d41d7347a53a756691c8cc216f3a5578bfc687a5d1d09379516c29"
+  }
+}

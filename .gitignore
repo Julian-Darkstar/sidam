@@ -1,0 +1,15 @@
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+# Borradores internos y diagrama aún pendiente de aprobación
+informe/diagrama_conexiones/
+informe/rubrica/REVISION_RUBRICA.md
+informe/fase2_contenido_integrado.md
