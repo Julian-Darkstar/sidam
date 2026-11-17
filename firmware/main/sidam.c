@@ -1,3 +1,4 @@
+#include "sidam_ble.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdbool.h>
@@ -108,6 +109,7 @@ void app_main(void)
         ESP_LOGE(TAG, "Inicializacion: %s. Revisar alimentacion, SDA/SCL y AD0; reiniciar.", esp_err_to_name(err));
         return;
     }
+    ESP_ERROR_CHECK(sidam_ble_start());
     puts("t_ms,ax_raw,ay_raw,az_raw,gx_raw,gy_raw,gz_raw,ax_g,ay_g,az_g,gx_dps,gy_dps,gz_dps,ax_f_g,ay_f_g,az_f_g,gx_f_dps,gy_f_dps,gz_f_dps");
     float filtered[6] = {0};
     bool first = true;
