@@ -62,3 +62,7 @@ Una captura posterior muestra Alerta de prueba confirmada y el botón para final
 ### Salida de la pantalla observada
 
 Se confirmó la detención del sonido al salir y se recibió una captura con la sesión detenida. Falta reconectar para comprobar el estado que conservó la ESP32. Este resultado no equivale a cancelación ni a validación de ejecución en segundo plano.
+
+### Aviso de vencimiento confirmado
+
+En el Xiaomi se confirmó que el aviso al llegar a cero dura cuatro segundos, conforme al código. El sonido termina y el estado de alerta permanece hasta finalizar el ensayo. Esta confirmación resuelve la duda anterior sobre reproducción continua; no equivale a una medición instrumental de duración.

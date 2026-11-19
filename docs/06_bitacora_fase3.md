@@ -145,3 +145,9 @@ Acreditamos por reporte de la prueba la detención al cancelar y al regresar a v
 Confirmamos que el sonido se detiene al salir de la app. La captura android_salida_sesion_detenida_20261119.png muestra Sesión detenida al salir de la pantalla, ausencia de estado actualizado y disponibilidad de Buscar placa. Conservamos este resultado como verificación del cierre de sesión de la aplicación de primer plano.
 
 Esta observación no demuestra cancelación del ensayo en la ESP32 ni su estado posterior. También es distinta de comprobar cuánto dura el sonido después del vencimiento manteniendo la app abierta: esa duración sigue sin medirse. Para verificar la continuidad del plazo debemos reconectar y leer el estado vigente, sin reiniciar ni desconectar la alimentación de la placa.
+
+## 19 de noviembre de 2026 — duración del aviso al vencer confirmada
+
+Confirmamos durante la prueba del Xiaomi que, al llegar a cero, el aviso sonoro dura cuatro segundos. Esta aclaración resuelve la observación previa: el comportamiento reportado coincide con el audio no repetido previsto al entrar en ALERT. El estado de alerta puede permanecer visible después de terminar el sonido; se abandona mediante Finalizar ensayo y volver a vigilancia.
+
+Registramos la duración como confirmación del ensayo comunicada por el equipo, sin atribuirle precisión instrumental. La cancelación y la salida de la app detienen el audio según las comprobaciones anteriores. La lectura del estado después de desconectar y reconectar sigue pendiente de evidencia; no se acredita con esta confirmación sonora.
