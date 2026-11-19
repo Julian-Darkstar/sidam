@@ -66,3 +66,7 @@ Se confirmó la detención del sonido al salir y se recibió una captura con la 
 ### Aviso de vencimiento confirmado
 
 En el Xiaomi se confirmó que el aviso al llegar a cero dura cuatro segundos, conforme al código. El sonido termina y el estado de alerta permanece hasta finalizar el ensayo. Esta confirmación resuelve la duda anterior sobre reproducción continua; no equivale a una medición instrumental de duración.
+
+### Recuperación del estado comprobada en un ensayo
+
+Tras la confirmación del procedimiento de desconexión durante la cuenta y posterior reconexión, recibimos una captura con conexión activa y alerta de prueba confirmada. Se conserva como android_reconexion_alerta_20261119.png. Comprobamos la recuperación del estado de la placa para este ensayo; no equivale a reconexión automática ni ejecución de la app en segundo plano. El retorno manual posterior a vigilancia queda pendiente de evidencia propia.

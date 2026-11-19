@@ -151,3 +151,11 @@ Esta observación no demuestra cancelación del ensayo en la ESP32 ni su estado 
 Confirmamos durante la prueba del Xiaomi que, al llegar a cero, el aviso sonoro dura cuatro segundos. Esta aclaración resuelve la observación previa: el comportamiento reportado coincide con el audio no repetido previsto al entrar en ALERT. El estado de alerta puede permanecer visible después de terminar el sonido; se abandona mediante Finalizar ensayo y volver a vigilancia.
 
 Registramos la duración como confirmación del ensayo comunicada por el equipo, sin atribuirle precisión instrumental. La cancelación y la salida de la app detienen el audio según las comprobaciones anteriores. La lectura del estado después de desconectar y reconectar sigue pendiente de evidencia; no se acredita con esta confirmación sonora.
+
+## 19 de noviembre de 2026 — recuperación del estado al reconectar
+
+Realizamos el ensayo indicado: salir de la app durante la prealerta y reconectar después del plazo, sin reiniciar ni cortar la alimentación de la placa. Confirmamos su realización y conservamos la captura android_reconexion_alerta_20261119.png en evidencias/fase3/prealerta/.
+
+La pantalla muestra Conectado y avisos activados, Alerta de prueba confirmada, El plazo terminó y el control para finalizar el ensayo. En combinación con la confirmación del procedimiento, acreditamos que en este ensayo el vencimiento no se canceló por salir del cliente y que la app recuperó el estado de alerta de la ESP32 al volver a conectar. La imagen aislada muestra el estado final; no mide el intervalo desconectado ni prueba recuperación automática, funcionamiento en segundo plano o persistencia tras reiniciar la placa.
+
+Estado consolidado de este incremento: contamos con capturas de vigilancia, prealerta, cancelación confirmada, alerta por vencimiento, salida de la app y recuperación de alerta al reconectar. Confirmamos verbalmente que cancelar detiene el sonido y que el aviso de vencimiento dura cuatro segundos. Sigue sin registrarse una captura posterior al botón Finalizar ensayo que acredite el retorno manual a vigilancia. La detección física, el botón y las llamadas siguen pendientes; no consideramos los eventos de ensayo accidentes reales.
