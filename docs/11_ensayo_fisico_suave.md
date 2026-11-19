@@ -37,3 +37,11 @@ Para conservar datos físicos completos se puede usar la herramienta de captura 
 Las pruebas automatizadas usan entradas sintéticas y comprueban que una secuencia de 1.25 g y giro corregido de 40 grados/s activa únicamente el perfil suave, que giro aislado y aceleración sin giro no completan el patrón, que las recuperaciones conservan el perfil y que los mensajes E se distinguen de D/S/T y permiten cancelar. La ejecución física y las capturas del nuevo modo siguen pendientes hasta recibirlas.
 
 La práctica independiente de Bluetooth y el documento compartido no se modifican. Este registro alimentará la entrega final de fase 3 cuando concluya la integración.
+
+## Resultado del primer ensayo físico documentado
+
+Recibimos el 19 de noviembre un video de 85.784 s donde se observa movimiento manual de la base y la app conectada con el perfil suave. Los estados visibles incluyen candidato de aceleración y comprobación de inmovilidad. En el fotograma de 63 s se observa Prealerta de ensayo físico suave; en el de 65 s, Cancelación confirmada por la placa; en el de 67 s, Vigilancia. Conservamos video y fotogramas en evidencias/fase3/ensayo_fisico_suave/.
+
+El detector permanece activo tras cancelar y, después de nuevos movimientos, aparece otra prealerta al final (fotograma de 84 s). El video termina sin mostrar su resolución. Esta segunda activación no se presenta como un ensayo independiente con mediciones propias.
+
+Comprobamos visualmente el recorrido positivo con sensor real y perfil reducido, incluyendo cancelación y retorno a vigilancia. No contamos con CSV sincronizado para verificar amplitudes o tiempos del algoritmo ni cuantificar precisión. Los umbrales son configuración conocida; no son mediciones del movimiento filmado. La revisión visual no verifica audio. El perfil original y la detección de accidentes siguen sin validación física. No se requieren movimientos de mayor fuerza para cerrar esta comprobación de integración.
