@@ -99,3 +99,7 @@ Siguen pendientes detección física, cancelación remota/botón, llamada al con
 ## 19 de noviembre de 2026 — propuesta de identidad visual
 
 Preparamos un emblema personalizado de casco para SIDAM a solicitud del equipo. Usamos como referencia la forma deportiva de un casco e incorporamos un sensor y señal inalámbrica alusivos a la adquisición inercial y Bluetooth. Conservamos la propuesta original transparente y su descripción en assets/identidad/. No reemplazamos todavía el icono del APK 0.1 probado; la integración visual se realizará con el siguiente incremento de la aplicación. Este recurso es ilustrativo, no evidencia de funcionamiento del circuito.
+
+## 19 de noviembre de 2026 — práctica independiente de Bluetooth
+
+Elaboramos una práctica adicional sobre conexión BLE, lectura, escritura y notificaciones entre ESP32-C3 y Android, incluyendo app propia y audio de prueba. El documento de 14 páginas incorpora el logo aprobado, los fragmentos de código explicados y capturas reales. Se conserva en practicas/bluetooth/Practica_Bluetooth_ESP32_Android.docx. No modificamos el informe del anteproyecto; la integración final de fase 3 se realizará cuando estén terminadas sus funciones y pruebas.
