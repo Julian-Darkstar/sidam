@@ -113,3 +113,13 @@ Actualizamos la app a 0.2 e incorporamos el logo aprobado. La interfaz presenta 
 ### Carga y comprobación serial del incremento de prealerta
 
 Cargamos fase-3-prealert-03 en la ESP32 conectada y la herramienta verificó el hash escrito. En una ventana posterior de cinco segundos recibimos 250 muestras válidas; intervalo mediano 20.0 ms y máximo 20.0 ms. Guardamos el registro, el resumen, las compilaciones y la carga en evidencias/fase3/prealerta/. El APK 0.2 está en entregables/SIDAM-fase3-prealerta-0.2.apk con huella SHA-256. No declaramos comprobadas todavía las transiciones físicas ni la cancelación desde el teléfono. El emulador disponible ya había fallado en la versión anterior; la nueva interfaz requiere revisión en el Xiaomi.
+
+## 19 de noviembre de 2026 — prealerta y cancelación desde el Xiaomi
+
+Recibimos tres capturas originales de la app 0.2 en el Xiaomi. La primera muestra la conexión con avisos activados y vigilancia de ensayo; la segunda muestra prealerta con 13 segundos restantes y el botón Estoy bien y cancelar prealerta habilitado; la tercera muestra Cancelación confirmada por la placa. El logo aprobado aparece en la interfaz real.
+
+Conservamos los archivos en evidencias/fase3/prealerta/: android_vigilancia_20261119.png, android_prealerta_13s_20261119.png y android_cancelacion_confirmada_20261119.png. Acreditamos la visualización del estado inicial, una cuenta restante recibida y la confirmación de cancelación. Las imágenes fijas no miden la duración total del plazo ni demuestran sonido audible, detención del audio o retorno posterior a vigilancia; no declaramos esos resultados adicionales a partir de estas capturas.
+
+La etiqueta Último evento sin mensajes corresponde al diagnóstico TEST_EVENT separado; no niega que la prealerta de ensayo se haya iniciado y cancelado. No cambiamos la práctica Bluetooth independiente: estas evidencias pertenecen al incremento posterior.
+
+Quedan por verificar en el teléfono el vencimiento sin cancelar, el retorno manual desde alerta a vigilancia y la continuidad del plazo al desconectar/reconectar. La detección física, el botón de cancelación y las llamadas siguen sin implementar.

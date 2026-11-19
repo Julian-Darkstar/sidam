@@ -50,3 +50,7 @@ No se necesitan golpes ni caídas. El botón Detener sonido silencia localmente;
 Extraemos la máquina de estados a sidam_prealert.c, independiente de Bluetooth, para comprobar con un reloj controlado las transiciones, el límite de tiempo y comandos obsoletos. Las pruebas en firmware/tests/prealert_test.c se compilan con un compilador C del equipo; no son ensayos del sensor. En Java conservamos las 11 pruebas previas y añadimos 14 casos de formato de estado válido e inválido. Los resultados se guardan en evidencias/fase3/prealerta/.
 
 El logo aprobado se incorpora al encabezado y al icono de la app 0.2. No editamos el contenido de la práctica independiente para hacer parecer que ya mostraba estas nuevas funciones. No medimos precisión de detección ni capacidad de atención de emergencias.
+
+## Actualización de evidencia física del 19 de noviembre de 2026
+
+La primera prueba cuenta con capturas del Xiaomi: vigilancia, prealerta con 13 segundos y cancelación confirmada por la placa. Se conservan en evidencias/fase3/prealerta/. No se acreditan con estas imágenes el sonido, la duración total o el retorno posterior a vigilancia. Los ensayos de vencimiento y desconexión siguen pendientes. La práctica Bluetooth anterior permanece sin cambios.
