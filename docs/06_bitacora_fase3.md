@@ -139,3 +139,9 @@ Durante las pruebas en el Xiaomi confirmamos que el sonido se detuvo al cancelar
 La observación del vencimiento debe contrastarse antes de cerrar la verificación: en el código de app 0.2, PRE usa reproducción repetida, mientras que la entrada en ALERT solicita un aviso no repetido con el archivo de cuatro segundos. Volver a WATCH ejecuta stopSound. Por ello no damos por demostrado un bucle indefinido en ALERT ni modificamos la implementación a partir de una duración que no medimos. Conservamos el reporte de campo tal como fue comunicado y dejamos pendiente comprobar la duración después de cero sin tocar la pantalla.
 
 Acreditamos por reporte de la prueba la detención al cancelar y al regresar a vigilancia. Sigue pendiente el ensayo de desconexión y reconexión durante el plazo. No modificamos el APK ni la práctica independiente al registrar esta observación.
+
+## 19 de noviembre de 2026 — salida de la aplicación
+
+Confirmamos que el sonido se detiene al salir de la app. La captura android_salida_sesion_detenida_20261119.png muestra Sesión detenida al salir de la pantalla, ausencia de estado actualizado y disponibilidad de Buscar placa. Conservamos este resultado como verificación del cierre de sesión de la aplicación de primer plano.
+
+Esta observación no demuestra cancelación del ensayo en la ESP32 ni su estado posterior. También es distinta de comprobar cuánto dura el sonido después del vencimiento manteniendo la app abierta: esa duración sigue sin medirse. Para verificar la continuidad del plazo debemos reconectar y leer el estado vigente, sin reiniciar ni desconectar la alimentación de la placa.

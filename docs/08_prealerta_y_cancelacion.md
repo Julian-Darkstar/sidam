@@ -58,3 +58,7 @@ La primera prueba cuenta con capturas del Xiaomi: vigilancia, prealerta con 13 s
 ### Vencimiento observado
 
 Una captura posterior muestra Alerta de prueba confirmada y el botón para finalizar el ensayo. La evidencia está en evidencias/fase3/prealerta/android_plazo_agotado_20261119.png. Confirma el estado final mostrado por la app; no constituye una medición de los 15 segundos ni evidencia de una llamada. El retorno manual y el ensayo con desconexión siguen pendientes.
+
+### Salida de la pantalla observada
+
+Se confirmó la detención del sonido al salir y se recibió una captura con la sesión detenida. Falta reconectar para comprobar el estado que conservó la ESP32. Este resultado no equivale a cancelación ni a validación de ejecución en segundo plano.
