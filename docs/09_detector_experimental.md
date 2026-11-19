@@ -78,3 +78,7 @@ No damos por medidos precisión, sensibilidad, especificidad ni falsos positivos
 Recibimos 998 muestras válidas durante una observación de 10 s, con 9.99 s entre primera y última. El intervalo mediano fue 10 ms y el máximo 20 ms. No controlamos postura ni activamos la detección desde esta captura. Los valores corroboran el ritmo de adquisición recibido; no prueban ausencia absoluta de pérdida ni una detección de accidentes. Archivos: adquisicion_inicial_04.csv y resumen_adquisicion_04.json en evidencias/fase3/detector/.
 
 Para repetir las comprobaciones de software desde sidam: ejecutar `firmware/tests/run.sh`, `python3 firmware/tests/replay_rest.py` y `android/tests/run.sh` con compilador C, Python y JDK 17 disponibles.
+
+## Evidencia física recibida de la app 0.3
+
+El 19 de noviembre recibimos capturas de búsqueda, conexión, estimación de sesgo y detector activo. Se enviaron fuera de orden, según aclaración del equipo; no inferimos de su orden de envío un reinicio de la estimación. El estado listo está acreditado en android_detector_activo_20261119.png. Reposo prolongado, movimientos suaves y desactivación permanecen pendientes de registro.

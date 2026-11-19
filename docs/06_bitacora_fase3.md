@@ -175,3 +175,11 @@ Pasaron las pruebas sintéticas de detector, integración lógica, estado y prot
 Compilamos y cargamos fase-3-detector-04; la herramienta verificó el hash escrito. La app 0.3 se compiló y pasó Android Lint sin errores, con 42 avisos no bloqueantes conservados en el informe. En una observación serial de 10 s recibimos 998 filas válidas en 9.99 s entre primera y última, con intervalo mediano 10.0 ms y máximo 20.0 ms. Guardamos CSV, registro y resumen en evidencias/fase3/detector/. No controlamos la postura ni activamos el detector con la herramienta de captura; esta medición verifica adquisición, no reposo ni detección.
 
 La instalación y revisión de la interfaz 0.3, la estimación física de sesgo y los ensayos negativos con el detector activado requieren confirmación posterior en el Xiaomi. La práctica Bluetooth independiente y el documento compartido del anteproyecto permanecen sin cambios. El APK de prueba está en entregables/SIDAM-fase3-detector-0.3.apk, con huella registrada.
+
+## 19 de noviembre de 2026 — estimación de sesgo y detector listo en Android
+
+Recibimos tres capturas de la app 0.3: búsqueda con placa encontrada, Estimando sesgo y Detector experimental activo esperando una secuencia. El equipo aclaró que las imágenes se enviaron fuera de orden; no utilizamos su orden de recepción como prueba de una regresión desde listo a estimación ni como diagnóstico de falla.
+
+Conservamos android_busqueda_03_20261119.png, android_estimando_sesgo_posterior_20261119.png y android_detector_activo_20261119.png en evidencias/fase3/detector/. El nombre del segundo archivo es una denominación inicial de guardado, no acredita que el estado ocurriera después de listo. Acreditamos búsqueda, conexión con avisos y presencia de los estados de estimación y listo. Esto no equivale a una calibración completa del sensor ni a validación de detección de accidentes.
+
+No cambiamos código ni cargamos otra versión con motivo de estas capturas. Quedan pendientes reposo prolongado con detector activo, movimientos suaves sin prealerta y desactivación física. La práctica Bluetooth y el documento compartido permanecen sin cambios.
