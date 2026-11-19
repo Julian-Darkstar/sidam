@@ -43,3 +43,7 @@ Las pruebas C verifican el reconocimiento por sidam_detector_feed, origen T, can
 La compilación no acredita recepción en el teléfono. La prueba integrada física desde la app y su audio se registrarán cuando se reciba evidencia real. Aunque la placa y el celular participen físicamente, las entradas al algoritmo siguen siendo sintéticas: no se acreditan umbrales ni sensibilidad a impactos del sensor. La prueba positiva física del sensor continúa pendiente.
 
 La práctica independiente de Bluetooth y el anteproyecto compartido se conservan sin cambios. Este documento y la bitácora son el registro de trabajo previo al informe final de fase 3.
+
+## Resultado comunicado y evidencia recibida
+
+El 19 de noviembre completamos el ensayo en el Xiaomi y confirmamos su funcionamiento. Conservamos el video de 16.767 s en evidencias/fase3/prueba_integrada_sintetica/prueba_xiaomi_20261119.mp4. Los fotogramas de 6 y 14 s muestran, respectivamente, Prealerta por datos sintéticos con cuenta de 15 s y Cancelación confirmada por la placa. Las capturas están en la misma carpeta. La confirmación del equipo incluye el funcionamiento del audio; los fotogramas verifican únicamente la parte visual. Con esto cerramos el recorrido de prealerta y cancelación con datos sintéticos; permanece pendiente la detección positiva con el sensor físico.
