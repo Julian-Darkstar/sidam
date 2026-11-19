@@ -35,3 +35,13 @@ Fuente de implementación consultada: ejemplo bleprph y cabeceras NimBLE de la i
 Compilamos correctamente con ESP-IDF v6.1-beta1 y Python 3.12 aislado. Binario: 502096 bytes, dentro de la partición de aplicación de 1 MB. Cargamos el firmware fase-3-enlace-ble-01; la herramienta verificó el hash escrito y reinició la placa. Conservamos los registros de compilación y carga en evidencias/fase3/.
 
 Tras la carga recibimos 249 filas válidas durante una ventana de cinco segundos. El archivo arranque_ble_01.txt corresponde a esa lectura posterior: no contiene el arranque completo ni confirma por sí solo el anuncio de radio. La búsqueda, conexión y lectura desde Android siguen pendientes; no declaramos validado el enlace físico hasta observarlas.
+
+## 19 de noviembre de 2026 — conexión y lectura desde Android comprobadas
+
+Probamos el enlace con nRF Connect en el Xiaomi 12 Lite con Android 14. La captura original `evidencias/fase3/android_ble_lectura_20261119.png` muestra el dispositivo SIDAM-F3 conectado (CONNECTED), sin vínculo persistente de emparejamiento (NOT BONDED). Descubrimos el servicio 7a1d0001-8e10-4b7c-a321-19d8c0f2b601 y leímos su característica 7a1d0002-8e10-4b7c-a321-19d8c0f2b601, con propiedad READ. Recibimos los bytes 4C-49-4E-4B-5F-52-45-41-44-59, que representan el texto LINK_READY.
+
+**Resultado:** comprobamos conexión, descubrimiento del servicio y lectura de un mensaje desde el teléfono. La etiqueta «Unknown Service» de nRF Connect solo indica que el servicio propio no tiene un nombre reconocido por esa herramienta; la lectura coincide con nuestro diseño.
+
+La captura no acredita desconexión y reconexión, alcance, estabilidad prolongada, autenticación, recepción de notificaciones espontáneas ni funcionamiento con pantalla bloqueada. Esas pruebas siguen pendientes. Tampoco acredita todavía detección de accidentes, audio o llamadas. Las menciones anteriores a enlace pendiente describen el estado previo a esta prueba.
+
+**Siguiente incremento previsto:** incorporar notificaciones de eventos de prueba, para que el teléfono reciba cambios sin solicitar cada lectura, y distinguirlas claramente de una detección física. Después integraremos la aplicación y la cancelación.
