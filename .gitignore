@@ -13,3 +13,6 @@ __pycache__/
 informe/diagrama_conexiones/
 informe/rubrica/REVISION_RUBRICA.md
 informe/fase2_contenido_integrado.md
+
+.idf-venv/
+firmware/build-fase3/

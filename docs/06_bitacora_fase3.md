@@ -45,3 +45,15 @@ Probamos el enlace con nRF Connect en el Xiaomi 12 Lite con Android 14. La captu
 La captura no acredita desconexión y reconexión, alcance, estabilidad prolongada, autenticación, recepción de notificaciones espontáneas ni funcionamiento con pantalla bloqueada. Esas pruebas siguen pendientes. Tampoco acredita todavía detección de accidentes, audio o llamadas. Las menciones anteriores a enlace pendiente describen el estado previo a esta prueba.
 
 **Siguiente incremento previsto:** incorporar notificaciones de eventos de prueba, para que el teléfono reciba cambios sin solicitar cada lectura, y distinguirlas claramente de una detección física. Después integraremos la aplicación y la cancelación.
+
+## 19 de noviembre de 2026 — segundo incremento, notificaciones de prueba
+
+Añadimos a la característica de estado la posibilidad de enviar notificaciones y creamos una característica de escritura para TEST. El comando programa un aviso TEST_EVENT:n aproximadamente un segundo después en la cola de Bluetooth, sin detener la adquisición del sensor. Separar el evento de la respuesta de escritura permite comprobar que el teléfono recibe un aviso sin pedir una lectura.
+
+Documentamos el protocolo, las condiciones de rechazo y el procedimiento reproducible en docs/07_prueba_notificaciones_ble.md. Cancelamos eventos pendientes al perder conexión o suscripción. Los eventos son artificiales y no constituyen detecciones físicas. Conservamos como comprobada solo la conexión y lectura de la primera versión; la recepción de notificaciones en Android requiere una nueva captura.
+
+El entorno de Python 3.12 que utilizamos antes estaba en /tmp y ya no existía. Creamos .idf-venv dentro del proyecto, excluido del repositorio, con las versiones de dependencias requeridas por ESP-IDF. Usamos un directorio de compilación independiente, firmware/build-fase3, para no mezclar la configuración del entorno antiguo.
+
+### Verificación del segundo incremento
+
+Compilamos y cargamos fase-3-notify-02; la herramienta verificó el hash escrito. El binario ocupa 0x7ae40 bytes y cabe en la partición de 1 MB. Guardamos compilación y carga en notify_02_compilacion.txt y notify_02_carga.txt. En la lectura posterior de cinco segundos recibimos 249 muestras válidas, con intervalo mediano de 20.0 ms y máximo de 40.0 ms. Conservamos el registro serial y el resumen JSON en evidencias/fase3/. Esta lectura corta no sustituye la prueba prolongada ni la recepción de notificaciones en Android, todavía pendiente.

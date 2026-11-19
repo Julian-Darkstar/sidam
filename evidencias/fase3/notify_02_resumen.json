@@ -1,0 +1,7 @@
+{
+  "muestras_validas": 249,
+  "ventana_observacion_s": 5,
+  "intervalo_mediano_ms": 20.0,
+  "intervalo_maximo_ms": 40.0,
+  "alcance": "Lectura serial posterior a carga; no confirma recepcion BLE en Android."
+}

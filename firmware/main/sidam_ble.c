@@ -1,5 +1,7 @@
 #include "sidam_ble.h"
 #include <string.h>
+#include <stdio.h>
+#include "nimble/nimble_npl.h"
 #include "esp_log.h"
 #include "nvs_flash.h"
 #include "nimble/nimble_port.h"
@@ -14,10 +16,57 @@
 #define SIDAM_UUID(n) BLE_UUID128_INIT(0x01,0xb6,0xf2,0xc0,0xd8,0x19,0x21,0xa3,0x7c,0x4b,0x10,0x8e,n,0x00,0x1d,0x7a)
 static const ble_uuid128_t service_uuid = SIDAM_UUID(1);
 static const ble_uuid128_t status_uuid = SIDAM_UUID(2);
+static const ble_uuid128_t command_uuid = SIDAM_UUID(3);
 static uint8_t address_type;
+static uint16_t status_handle;
+static uint16_t active_connection = BLE_HS_CONN_HANDLE_NONE;
+static bool subscribed;
+static bool test_pending;
+static unsigned test_sequence;
+static struct ble_npl_callout test_callout;
 static const char *TAG = "SIDAM_BLE";
 static int gap_event(struct ble_gap_event *event, void *arg);
 
+// Ejecutado en la cola del host BLE, un segundo después de escribir TEST.
+// No se ejecuta desde la tarea de adquisición ni modifica los datos del sensor.
+static void send_test_event(struct ble_npl_event *event)
+{
+    test_pending = false;
+    if (!subscribed || active_connection == BLE_HS_CONN_HANDLE_NONE) return;
+    char value[20]; // Cabe en los 20 bytes útiles del MTU BLE mínimo.
+    unsigned sequence = (++test_sequence) % 1000000;
+    snprintf(value, sizeof(value), "TEST_EVENT:%u", sequence);
+    struct os_mbuf *message = ble_hs_mbuf_from_flat(value, strlen(value));
+    if (!message) {
+        ESP_LOGE(TAG, "Sin memoria para evento de prueba");
+        return;
+    }
+    int rc = ble_gatts_notify_custom(active_connection, status_handle, message);
+    // rc=0 indica entrega al stack, no confirma recepción en el teléfono.
+    ESP_LOGI(TAG, "Evento de prueba %s; envio rc=%d", value, rc);
+}
+static int write_command(uint16_t connection, uint16_t attribute,
+                         struct ble_gatt_access_ctxt *ctxt, void *arg)
+{
+    char command[4];
+    if (OS_MBUF_PKTLEN(ctxt->om) != sizeof(command))
+        return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+    if (ble_hs_mbuf_to_flat(ctxt->om, command, sizeof(command), NULL))
+        return BLE_ATT_ERR_UNLIKELY;
+    if (memcmp(command, "TEST", sizeof(command)))
+        return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+    if (!subscribed || connection != active_connection || test_pending)
+        return BLE_ATT_ERR_UNLIKELY;
+    test_pending = true;
+    ble_npl_time_t delay;
+    if (ble_npl_time_ms_to_ticks(1000, &delay) ||
+        ble_npl_callout_reset(&test_callout, delay)) {
+        test_pending = false;
+        return BLE_ATT_ERR_INSUFFICIENT_RES;
+    }
+    ESP_LOGI(TAG, "TEST aceptado: notificacion prevista en 1 s");
+    return 0;
+}
 static int read_status(uint16_t connection, uint16_t attribute,
                        struct ble_gatt_access_ctxt *ctxt, void *arg)
 {
@@ -30,7 +79,10 @@ static const struct ble_gatt_svc_def services[] = {
     {.type = BLE_GATT_SVC_TYPE_PRIMARY, .uuid = &service_uuid.u,
      .characteristics = (struct ble_gatt_chr_def[]) {
         {.uuid = &status_uuid.u, .access_cb = read_status,
-         .flags = BLE_GATT_CHR_F_READ}, {0}}}, {0}
+         .flags = BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_NOTIFY,
+         .val_handle = &status_handle},
+        {.uuid = &command_uuid.u, .access_cb = write_command,
+         .flags = BLE_GATT_CHR_F_WRITE}, {0}}}, {0}
 };
 static void advertise(void)
 {
@@ -60,10 +112,25 @@ static int gap_event(struct ble_gap_event *event, void *arg)
     case BLE_GAP_EVENT_CONNECT:
         ESP_LOGI(TAG, "Conexion status=%d", event->connect.status);
         if (event->connect.status) advertise();
+        else active_connection = event->connect.conn_handle;
         break;
     case BLE_GAP_EVENT_DISCONNECT:
         ESP_LOGI(TAG, "Desconexion reason=%d", event->disconnect.reason);
+        active_connection = BLE_HS_CONN_HANDLE_NONE;
+        subscribed = false;
+        test_pending = false;
+        ble_npl_callout_stop(&test_callout);
         advertise();
+        break;
+    case BLE_GAP_EVENT_SUBSCRIBE:
+        if (event->subscribe.attr_handle == status_handle) {
+            subscribed = event->subscribe.cur_notify;
+            if (!subscribed) {
+                ble_npl_callout_stop(&test_callout);
+                test_pending = false;
+            }
+            ESP_LOGI(TAG, "Notificaciones habilitadas=%d", subscribed);
+        }
         break;
     case BLE_GAP_EVENT_ADV_COMPLETE: advertise(); break;
     default: break;
@@ -88,6 +155,8 @@ esp_err_t sidam_ble_start(void)
     if (err != ESP_OK) return err; // No borrar NVS automaticamente.
     err = nimble_port_init();
     if (err != ESP_OK) return err;
+    if (ble_npl_callout_init(&test_callout, nimble_port_get_dflt_eventq(),
+                             send_test_event, NULL)) return ESP_FAIL;
     ble_hs_cfg.sync_cb = on_sync;
     ble_svc_gap_init();
     ble_svc_gatt_init();
