@@ -1,0 +1,7 @@
+Origen sensor y simulacion separados correctamente.
+Maquina de estados: inicio, plazo, cancelacion, reintento, ID obsoleto y reinicio correctos.
+Sin disparo con giro aislado ni movimiento sin reposo final.
+Detector: sesgo, reposo, secuencia positiva sintetica, enfriamiento, ausencia de giro, huecos, saturacion y NaN correctos.
+Integracion logica con entradas sinteticas: secuencia unica -> D:1:PRE:15 -> CANCEL:1 -> D:1:CANCEL:0.
+REPLAY: patron reconocido por sidam_detector_feed al procesar muestra 353, tiempo virtual 3520 ms; origen T, cancelacion, no repeticion y detencion correctos.
+Ensayo suave: umbrales separados, reposo/giro aislado/aceleracion sin giro sin disparo; recuperacion conserva perfil; origen E y cancelacion correctos. Entradas de estas pruebas son sinteticas.

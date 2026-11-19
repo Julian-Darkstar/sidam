@@ -9,3 +9,5 @@ Conservamos el logo aprobado y la misma composición de la versión 0.2. Se aña
 
 ## Prueba integrada sintética
 El nuevo control indica que el detector procesa datos ficticios. El mensaje de prealerta conserva ese origen y no lo denomina lectura del sensor. Durante el procesamiento se permite detener la secuencia, sin mezclarlo con cancelación de una prealerta ya iniciada.
+
+App 0.5: el control de activación se llama Activar ensayo físico suave; presenta parámetros reducidos y origen E en el estado y en los eventos. Conserva controles sintéticos y temporizador, sin cambios visuales de identidad.

@@ -75,3 +75,5 @@ Las imágenes guardadas durante captura en vivo pueden mostrar solo la ventana f
 - [TDK: mapa de registros MPU6500](https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6500-Register-Map2.pdf).
 
 Este repositorio documenta un prototipo educativo de fase 2. No constituye un dispositivo de seguridad validado.
+
+Ensayo físico suave: [procedimiento y parámetros](docs/11_ensayo_fisico_suave.md), firmware 06 y app 0.5.

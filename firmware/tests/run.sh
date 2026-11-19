@@ -12,3 +12,5 @@ cc -std=c11 -Wall -Wextra -Werror -Ifirmware/main firmware/main/sidam_detector.c
 
 cc -std=c11 -Wall -Wextra -Werror -Ifirmware/main firmware/main/sidam_detector.c firmware/main/sidam_replay.c firmware/main/sidam_prealert.c firmware/tests/replay_test.c -lm -o "$task_test_dir/replay"
 "$task_test_dir/replay"
+cc -std=c11 -Wall -Wextra -Werror -Ifirmware/main firmware/main/sidam_detector.c firmware/main/sidam_prealert.c firmware/tests/soft_profile_test.c -lm -o "$task_test_dir/soft"
+"$task_test_dir/soft"

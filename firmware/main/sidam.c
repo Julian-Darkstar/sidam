@@ -23,10 +23,10 @@ static void detector_step(const float *sample,uint64_t ms)
     static uint64_t last_valid;
     static detector_stage_t sent_stage=DET_OFF;
     static bool pending_trigger,queue_warned;
-    bool enabled;uint32_t generation;
-    sidam_ble_detector_config(&enabled,&generation);
+    bool enabled,soft;uint32_t generation;
+    sidam_ble_detector_config(&enabled,&generation,&soft);
     if(generation!=previous_generation) {
-        sidam_detector_reset(&detector);pending_trigger=false;queue_warned=false;
+        sidam_detector_reset_profile(&detector,soft);pending_trigger=false;queue_warned=false;
         previous_generation=generation;last_valid=ms;sent_stage=DET_OFF;
     }
     if(!enabled)return;

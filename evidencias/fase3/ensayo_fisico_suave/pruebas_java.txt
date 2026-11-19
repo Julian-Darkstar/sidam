@@ -1,0 +1,5 @@
+Origen E: mensajes validos e invalidos y separacion de D/S/T correctos.
+8 casos T correctos; la secuencia sintetica no se etiqueta como sensor fisico.
+6 casos de origen D y comprobacion de origen S correctos.
+14 casos de estado correctos; rangos, fases e identificadores validados.
+11 casos de protocolo correctos; solo eventos de prueba reconocidos activan la ruta de audio.

@@ -20,6 +20,11 @@ public class ProtocolCheck {
   String[] badSynthetic={"T:0:WATCH:0","T:1:PRE:0","T:1:PRE:16","T:1:BAD:0"};
   for(String s:synthetic){PrealertState v=PrealertState.parse(s.getBytes(StandardCharsets.US_ASCII));if(v==null || !v.fromSynthetic || v.fromDetector)throw new AssertionError(s);}
   for(String s:badSynthetic)if(PrealertState.parse(s.getBytes(StandardCharsets.US_ASCII))!=null)throw new AssertionError(s);
+  String[] softStates={"E:1:PRE:15","E:1:CANCEL:0","E:1:ALERT:0","E:1:WATCH:0"};
+  for(String v:softStates){PrealertState state=PrealertState.parse(v.getBytes(StandardCharsets.US_ASCII));if(state==null || !state.fromSoft || !state.fromDetector || state.fromSynthetic)throw new AssertionError(v);}
+  for(String v:new String[]{"E:0:WATCH:0","E:1:PRE:0","E:1:PRE:16","E:1:CANCEL:1"})if(PrealertState.parse(v.getBytes(StandardCharsets.US_ASCII))!=null)throw new AssertionError(v);
+  for(String v:new String[]{"D:1:PRE:15","S:1:PRE:15","T:1:PRE:15"})if(PrealertState.parse(v.getBytes(StandardCharsets.US_ASCII)).fromSoft)throw new AssertionError(v);
+  System.out.println("Origen E: mensajes validos e invalidos y separacion de D/S/T correctos.");
   System.out.println("8 casos T correctos; la secuencia sintetica no se etiqueta como sensor fisico.");
   System.out.println("6 casos de origen D y comprobacion de origen S correctos.");
   System.out.println("14 casos de estado correctos; rangos, fases e identificadores validados.");

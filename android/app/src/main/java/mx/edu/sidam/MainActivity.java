@@ -82,9 +82,9 @@ public class MainActivity extends Activity {
         devices=new LinearLayout(this); devices.setOrientation(LinearLayout.VERTICAL);body.addView(devices);
         disconnect=button(body,"Desconectar",() -> closeConnection("Desconectado por el usuario"));
         detectorText=text(body,"Detector desactivado hasta consultar la placa.",18);
-        arm=button(body,"Activar detección experimental",() -> writeStateCommand("ARM"));
+        arm=button(body,"Activar ensayo físico suave",() -> writeStateCommand("ARM_SOFT"));
         disarm=button(body,"Desactivar detección",() -> writeStateCommand("DISARM"));
-        text(body,"Al activar, deja el montaje inmóvil unos segundos. Usamos umbrales experimentales; no validamos accidentes reales. Desactivar el detector no cancela una prealerta ya iniciada.",16);
+        text(body,"Ensayo físico: 1.20 g y giro de 30 grados/s, seguidos de 1.5 s inmóvil. Al activar, deja el montaje quieto unos segundos. Mueve e inclina suavemente, sin golpes ni caídas. No valida accidentes reales. Desactivar el detector no cancela una prealerta ya iniciada.",16);
         replay=button(body,"Probar secuencia sintética en el detector",() -> writeStateCommand("REPLAY"));
         text(body,"Esta prueba procesa datos ficticios con el algoritmo de la placa. Desactiva el detector físico y espera vigilancia. El recorrido tarda unos cuatro segundos antes de la prealerta.",16);
         simulate=button(body,"Iniciar prealerta de prueba",() -> writeStateCommand("SIM"));
@@ -210,7 +210,7 @@ public class MainActivity extends Activity {
                 command=service.getCharacteristic(COMMAND);
                 detectorCharacteristic=service.getCharacteristic(DETECTOR);
                 if(stateCharacteristic==null || command==null || detectorCharacteristic==null){
-                    closeConnection("Esta app requiere el firmware de prueba integrada versión 05.");return;
+                    closeConnection("Esta app requiere el firmware de prueba integrada versión 06.");return;
                 }
                 subscribe(g,stateCharacteristic);
             });
@@ -291,12 +291,13 @@ public class MainActivity extends Activity {
     private void receive(BluetoothGatt source,byte[] value) {
         if(source!=gatt || !foreground)return;
         String message=new String(value,StandardCharsets.US_ASCII);
-        if(message.matches("R:(OFF|CAL|READY|IMPACT|QUIET|COOLDOWN|GAP|LIMIT|REPLAY|REPLAY_FAIL)")) {
+        if(message.matches("R:((E_)?(CAL|READY|IMPACT|QUIET|COOLDOWN|GAP|LIMIT)|OFF|REPLAY|REPLAY_FAIL)")) {
             String stage=message.substring(2);
             if(!stage.equals(detectorStatus))record("Detector: "+stage);
             detectorStatus=stage;
             disarm.setText(stage.equals("REPLAY")?"Detener secuencia sintética":stage.equals("REPLAY_FAIL")?"Cerrar prueba fallida":"Desactivar detección");
-            switch(stage) {
+            boolean soft=stage.startsWith("E_");
+            switch(soft?stage.substring(2):stage) {
             case "REPLAY_FAIL":detectorText.setText("La secuencia sintética no completó el ensayo. Puedes repetirla o cerrar la prueba; no se generó prealerta.");break;
             case "REPLAY":detectorText.setText("Procesando secuencia sintética · no son lecturas del sensor");break;
             case "OFF":detectorText.setText("Detector desactivado");break;
@@ -308,6 +309,7 @@ public class MainActivity extends Activity {
             case "LIMIT":detectorText.setText("Rango del sensor superado · necesitamos reposo de nuevo");break;
             default:detectorText.setText("Faltan datos del sensor · esperando recuperar la lectura");break;
             }
+            if(soft)detectorText.setText("Ensayo físico suave · "+detectorText.getText());
             updateButtons();return;
         }
         PrealertState snapshot=PrealertState.parse(value);
@@ -315,7 +317,7 @@ public class MainActivity extends Activity {
         String event=EventProtocol.parse(value);
         if(event==null){
             if(new String(value,StandardCharsets.US_ASCII).equals("LINK_READY"))
-                closeConnection("Esta app requiere el firmware de prueba integrada versión 05.");
+                closeConnection("Esta app requiere el firmware de prueba integrada versión 06.");
             else record("Mensaje no reconocido; no activamos sonido");return;
         }
         if(!events.add(event)){record("Evento repetido ignorado: "+event);return;}
@@ -325,14 +327,14 @@ public class MainActivity extends Activity {
     }
     private void applyState(PrealertState next) {
         currentState=next;int epoch=++stateEpoch;
-        String key=(next.fromSynthetic?"T:":next.fromDetector?"D:":"S:")+next.id+":"+next.phase;
+        String key=(next.fromSoft?"E:":next.fromSynthetic?"T:":next.fromDetector?"D:":"S:")+next.id+":"+next.phase;
         boolean changed=!key.equals(soundingState);
         cancel.setVisibility(next.phase.equals("PRE")?View.VISIBLE:View.GONE);
         reset.setVisibility(next.phase.equals("ALERT")?View.VISIBLE:View.GONE);
         switch(next.phase) {
         case "PRE":
-            stateText.setText((next.fromSynthetic?"Prealerta por datos sintéticos":next.fromDetector?"Posible evento del sensor":"Prealerta de prueba")+"\n¿Estás bien? Quedan "+next.seconds+" segundos");
-            if(changed)playSound(next.fromSynthetic?"Ensayo integrado con datos sintéticos":next.fromDetector?"Prealerta experimental del sensor":"Prealerta de ensayo",true);
+            stateText.setText((next.fromSoft?"Prealerta de ensayo físico suave":next.fromSynthetic?"Prealerta por datos sintéticos":next.fromDetector?"Posible evento del sensor":"Prealerta de prueba")+"\n¿Estás bien? Quedan "+next.seconds+" segundos");
+            if(changed)playSound(next.fromSoft?"Ensayo físico con umbrales reducidos":next.fromSynthetic?"Ensayo integrado con datos sintéticos":next.fromDetector?"Prealerta experimental del sensor":"Prealerta de ensayo",true);
             // La falta de avisos no equivale a vencimiento ni a cancelación.
             main.postDelayed(() -> {
                 if(foreground && gatt!=null && epoch==stateEpoch){
@@ -344,14 +346,14 @@ public class MainActivity extends Activity {
             stopSound();stateText.setText("Cancelación confirmada por la placa");break;
         case "ALERT":
             if(changed){stopSound();playSound("Plazo agotado en el ensayo");}
-            stateText.setText((next.fromSynthetic?"Alerta de ensayo con datos sintéticos":next.fromDetector?"Alerta experimental del sensor":"Alerta de prueba confirmada")+"\nEl plazo terminó. No se realizó ninguna llamada.");break;
+            stateText.setText((next.fromSoft?"Alerta de ensayo físico suave":next.fromSynthetic?"Alerta de ensayo con datos sintéticos":next.fromDetector?"Alerta experimental del sensor":"Alerta de prueba confirmada")+"\nEl plazo terminó. No se realizó ninguna llamada.");break;
         default:
             if(changed)stopSound();stateText.setText("Vigilancia\nPuedes activar el detector o simular una prealerta.");break;
         }
         if(changed && next.phase.equals("PRE"))
-            last.setText("Evento "+next.id+" · "+(next.fromSynthetic?"secuencia sintética":next.fromDetector?"patrón experimental del sensor":"prealerta iniciada por botón"));
+            last.setText("Evento "+next.id+" · "+(next.fromSoft?"sensor real con umbrales reducidos":next.fromSynthetic?"secuencia sintética":next.fromDetector?"patrón experimental del sensor":"prealerta iniciada por botón"));
         soundingState=key;
-        if(changed)record("Estado de la placa: "+next.phase+" · evento "+next.id+" · origen "+(next.fromSynthetic?"datos sintéticos procesados por el detector":next.fromDetector?"sensor experimental":"simulación directa"));
+        if(changed)record("Estado de la placa: "+next.phase+" · evento "+next.id+" · origen "+(next.fromSoft?"ensayo físico con umbrales reducidos":next.fromSynthetic?"datos sintéticos procesados por el detector":next.fromDetector?"sensor experimental":"simulación directa"));
         updateButtons();
     }
     private void closeConnection(String reason) {

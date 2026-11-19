@@ -9,6 +9,7 @@ typedef struct {
     sidam_phase_t phase;
     bool detector_source;
     bool synthetic_source;
+    bool soft_source;
     uint32_t id;
     uint64_t deadline_ms;
 } sidam_prealert_t;
@@ -18,4 +19,5 @@ bool sidam_prealert_format(sidam_prealert_t *s, uint64_t now, char *out, size_t 
 
 bool sidam_prealert_trigger(sidam_prealert_t *s,uint64_t now);
 
+bool sidam_prealert_trigger_soft(sidam_prealert_t *s,uint64_t now);
 bool sidam_prealert_trigger_synthetic(sidam_prealert_t *s,uint64_t now);

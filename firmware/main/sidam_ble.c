@@ -32,13 +32,13 @@ static sidam_replay_t replay;
 static uint64_t replay_started;
 static detector_stage_t replay_logged_stage=DET_OFF;
 static portMUX_TYPE config_lock=portMUX_INITIALIZER_UNLOCKED;
-static bool detector_enabled;
+static bool detector_enabled,detector_soft;
 static uint32_t detector_generation;
 typedef struct { uint32_t generation; detector_stage_t stage; bool trigger; } detector_message_t;
 static QueueHandle_t detector_queue;
-void sidam_ble_detector_config(bool *enabled,uint32_t *generation) {
+void sidam_ble_detector_config(bool *enabled,uint32_t *generation,bool *soft) {
  taskENTER_CRITICAL(&config_lock);
- *enabled=detector_enabled;*generation=detector_generation;
+ *enabled=detector_enabled;*generation=detector_generation;if(soft)*soft=detector_soft;
  taskEXIT_CRITICAL(&config_lock);
 }
 bool sidam_ble_detector_report(uint32_t generation,detector_stage_t stage,bool trigger) {
@@ -47,7 +47,7 @@ bool sidam_ble_detector_report(uint32_t generation,detector_stage_t stage,bool t
 }
 static void notify_detector(void) {
  if(!detector_subscribed || active_connection==BLE_HS_CONN_HANDLE_NONE)return;
- char value[20];snprintf(value,sizeof(value),"R:%s",replay.active?"REPLAY":replay.failed?"REPLAY_FAIL":sidam_detector_name(detector_stage));
+ char value[20];snprintf(value,sizeof(value),"R:%s%s",detector_enabled && detector_soft?"E_":"",replay.active?"REPLAY":replay.failed?"REPLAY_FAIL":sidam_detector_name(detector_stage));
  struct os_mbuf *data=ble_hs_mbuf_from_flat(value,strlen(value));
  if(data) { int rc=ble_gatts_notify_custom(active_connection,detector_handle,data);
   if(rc)ESP_LOGW("SIDAM_BLE","Estado detector no enviado rc=%d",rc); }
@@ -82,13 +82,13 @@ static void update_state(struct ble_npl_event *event)
 {
     detector_message_t message;
     bool enabled;uint32_t generation;
-    sidam_ble_detector_config(&enabled,&generation);
+    sidam_ble_detector_config(&enabled,&generation,NULL);
     while(xQueueReceive(detector_queue,&message,0)==pdTRUE) {
         if(!enabled || message.generation!=generation)continue;
         if(detector_stage!=message.stage){detector_stage=message.stage;notify_detector();}
         if(message.trigger) {
-            if(sidam_prealert_trigger(&prealert,now_ms()))
-                ESP_LOGW(TAG,"Patron experimental del sensor: inicia prealerta D");
+            if((detector_soft?sidam_prealert_trigger_soft(&prealert,now_ms()):sidam_prealert_trigger(&prealert,now_ms())))
+                ESP_LOGW(TAG,"Patron experimental del sensor: inicia prealerta %s",detector_soft?"E (ensayo fisico)":"D (original)");
             else ESP_LOGI(TAG,"Patron ignorado: ya existe un ensayo activo");
         }
     }
@@ -151,7 +151,7 @@ static int write_command(uint16_t connection, uint16_t attribute,
     if (!subscribed || connection != active_connection) return BLE_ATT_ERR_UNLIKELY;
     if(!strcmp(command,"REPLAY")) {
         bool enabled;uint32_t generation;
-        sidam_ble_detector_config(&enabled,&generation);
+        sidam_ble_detector_config(&enabled,&generation,NULL);
         sidam_prealert_update(&prealert,now_ms());
         if(enabled || replay.active || test_pending || prealert.phase!=SIDAM_WATCH)
             return BLE_ATT_ERR_UNLIKELY;
@@ -160,19 +160,20 @@ static int write_command(uint16_t connection, uint16_t attribute,
         notify_detector();return 0;
     }
     if(replay.active && strcmp(command,"DISARM"))return BLE_ATT_ERR_UNLIKELY;
-    if(!strcmp(command,"ARM") || !strcmp(command,"DISARM")) {
-        bool enable=!strcmp(command,"ARM");
+    if(!strcmp(command,"ARM") || !strcmp(command,"ARM_SOFT") || !strcmp(command,"DISARM")) {
+        bool enable=strcmp(command,"DISARM")!=0;
+        bool soft=!strcmp(command,"ARM_SOFT");
         sidam_prealert_update(&prealert,now_ms());
         if(enable && prealert.phase!=SIDAM_WATCH)return BLE_ATT_ERR_UNLIKELY;
         taskENTER_CRITICAL(&config_lock);
-        detector_enabled=enable;detector_generation++;
+        detector_enabled=enable;detector_soft=soft;detector_generation++;
         taskEXIT_CRITICAL(&config_lock);
         if(!enable && replay.active) {
             sidam_replay_stop(&replay);ESP_LOGI(TAG,"SYNTH detenido por comando DISARM");
         }
         replay.failed=false;
         detector_stage=enable?DET_CAL:DET_OFF;
-        ESP_LOGI(TAG,"Detector solicitado %s",enable?"CAL":"OFF");
+        ESP_LOGI(TAG,"Detector solicitado %s; perfil=%s aceleracion=%.2f g giro=%.1f grados/s",enable?"CAL":"OFF",soft?"ENSAYO_FISICO":"ORIGINAL",(double)(soft?SIDAM_SOFT_IMPACT_G:SIDAM_IMPACT_G),(double)(soft?SIDAM_SOFT_ROTATION_DPS:SIDAM_ROTATION_DPS));
         notify_detector();return 0;
     }
     if (test_pending && !strcmp(command, "SIM")) return BLE_ATT_ERR_UNLIKELY;
@@ -213,7 +214,7 @@ static int read_status(uint16_t connection, uint16_t attribute,
            ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
 }
 static int read_detector(uint16_t c,uint16_t a,struct ble_gatt_access_ctxt *ctxt,void *arg) {
- char value[20];snprintf(value,sizeof(value),"R:%s",replay.active?"REPLAY":replay.failed?"REPLAY_FAIL":sidam_detector_name(detector_stage));
+ char value[20];snprintf(value,sizeof(value),"R:%s%s",detector_enabled && detector_soft?"E_":"",replay.active?"REPLAY":replay.failed?"REPLAY_FAIL":sidam_detector_name(detector_stage));
  return os_mbuf_append(ctxt->om,value,strlen(value))==0?0:BLE_ATT_ERR_INSUFFICIENT_RES;
 }
 static const struct ble_gatt_svc_def services[] = {

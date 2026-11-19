@@ -1,3 +1,7 @@
+# Versión actual: 0.5 — ensayo físico suave
+
+Usar firmware fase-3-ensayo-06. El botón de activación envía ARM_SOFT: 1.20 g y 30 grados/s, seguidos de 1.5 s de reposo. Origen E identifica sensor real con parámetros reducidos; D/S/T mantienen sus significados. Véase [procedimiento](../docs/11_ensayo_fisico_suave.md). La prueba física queda pendiente de evidencia.
+
 # SIDAM Android — aplicaciones de pruebas
 
 ## Versión vigente 0.4
