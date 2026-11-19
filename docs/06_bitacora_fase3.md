@@ -183,3 +183,9 @@ Recibimos tres capturas de la app 0.3: búsqueda con placa encontrada, Estimando
 Conservamos android_busqueda_03_20261119.png, android_estimando_sesgo_posterior_20261119.png y android_detector_activo_20261119.png en evidencias/fase3/detector/. El nombre del segundo archivo es una denominación inicial de guardado, no acredita que el estado ocurriera después de listo. Acreditamos búsqueda, conexión con avisos y presencia de los estados de estimación y listo. Esto no equivale a una calibración completa del sensor ni a validación de detección de accidentes.
 
 No cambiamos código ni cargamos otra versión con motivo de estas capturas. Quedan pendientes reposo prolongado con detector activo, movimientos suaves sin prealerta y desactivación física. La práctica Bluetooth y el documento compartido permanecen sin cambios.
+
+## 19 de noviembre de 2026 — ensayo negativo comunicado con detector activo
+
+Tras indicar reposo sobre mesa durante 30 s y después inclinaciones y giros suaves, el equipo reportó que no apareció ninguna alerta y la app siguió mostrando Detector experimental activo esperando una secuencia. Registramos el resultado como ensayo negativo comunicado por quien realizó la prueba, asociado al procedimiento indicado. No contamos con cronometraje ni registro serial sincronizado para separar o medir exactamente cada tramo.
+
+El resultado es compatible con la regla diseñada: reposo o movimiento suave no satisfacen por sí solos aceleración alta, giro y reposo posterior. No inferimos precisión, tasa general de falsos positivos ni validación de accidentes. Los casos positivos ejecutados hasta ahora siguen siendo sintéticos. Queda por documentar la desactivación desde la app y realizar una prueba positiva controlada del sistema sin confundir simulación con evidencia del sensor.

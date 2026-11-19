@@ -82,3 +82,7 @@ Para repetir las comprobaciones de software desde sidam: ejecutar `firmware/test
 ## Evidencia física recibida de la app 0.3
 
 El 19 de noviembre recibimos capturas de búsqueda, conexión, estimación de sesgo y detector activo. Se enviaron fuera de orden, según aclaración del equipo; no inferimos de su orden de envío un reinicio de la estimación. El estado listo está acreditado en android_detector_activo_20261119.png. Reposo prolongado, movimientos suaves y desactivación permanecen pendientes de registro.
+
+### Resultado comunicado del ensayo negativo
+
+Después del procedimiento indicado de reposo y movimientos suaves, el equipo confirmó ausencia de alertas y permanencia en esperando una secuencia. Se registra como observación del ensayo, sin medición independiente de duración ni trazas sincronizadas de cada tramo. No acredita sensibilidad a impactos ni una tasa general de falsos positivos. La prueba positiva del detector continúa respaldada únicamente por entradas sintéticas de software.
