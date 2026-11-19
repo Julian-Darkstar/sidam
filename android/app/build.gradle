@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
     namespace 'mx.edu.sidam'
     compileSdk 35
-    defaultConfig { applicationId 'mx.edu.sidam'; minSdk 26; targetSdk 34; versionCode 3; versionName '0.3-detector' }
+    defaultConfig { applicationId 'mx.edu.sidam'; minSdk 26; targetSdk 34; versionCode 4; versionName '0.4-prueba-integrada' }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 dependencies { implementation 'com.google.android.material:material:1.12.0' }

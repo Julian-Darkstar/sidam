@@ -1,0 +1,1 @@
+REPLAY: patron reconocido por sidam_detector_feed al procesar muestra 353, tiempo virtual 3520 ms; origen T, cancelacion, no repeticion y detencion correctos.

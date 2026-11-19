@@ -1,6 +1,10 @@
 # SIDAM Android — aplicaciones de pruebas
 
-## Versión vigente 0.3
+## Versión vigente 0.4
+
+Añade [prueba integrada sintética](../docs/10_prueba_integrada_sintetica.md) con firmware fase-3-replay-05. En vigilancia y con el detector físico desactivado, Probar secuencia sintética en el detector procesa datos ficticios y espera reconocimiento antes de iniciar la prealerta. La app muestra el origen T explícitamente. No requiere golpes ni activa llamadas. La validación en el Xiaomi de esta ruta queda pendiente de nuevas evidencias.
+
+## Antecedente de la versión 0.3
 
 Añade activación explícita del detector experimental del sensor y su estado mediante una segunda suscripción BLE. Requiere firmware fase-3-detector-04. Inicia desactivado al arrancar la placa. Consultar [detector experimental](../docs/09_detector_experimental.md): primero reposo y movimientos suaves, sin golpes ni caídas. La pantalla distingue origen simulado de patrón experimental del sensor. La app conserva uso en primer plano, sin llamadas; salir no desactiva la detección en la placa.
 

@@ -6,3 +6,6 @@ La interfaz distingue «Solicitar evento de prueba», «Probar sonido» y «Dete
 
 ## Estado del detector en la pantalla
 Conservamos el logo aprobado y la misma composición de la versión 0.2. Se añade un bloque de estado y dos controles explícitos de activación/desactivación junto a los ensayos. La prealerta y la cancelación permanecen antes de esos controles para que sigan visibles al aparecer. El texto diferencia simulación de patrón experimental del sensor, sin afirmar accidente confirmado.
+
+## Prueba integrada sintética
+El nuevo control indica que el detector procesa datos ficticios. El mensaje de prealerta conserva ese origen y no lo denomina lectura del sensor. Durante el procesamiento se permite detener la secuencia, sin mezclarlo con cancelación de una prealerta ya iniciada.

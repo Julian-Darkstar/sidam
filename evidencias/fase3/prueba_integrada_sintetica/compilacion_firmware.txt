@@ -1,0 +1,30 @@
+[1/9] Performing build step for 'bootloader'
+[1/1] cd /home/darkstar/LenguajesDeInterfaz/sidam/firmware/build-fase3/bootloader && /home/darkstar/LenguajesDeInterfaz/sidam/.idf-venv/bin/python /home/darkstar/.espressif/v6.1-beta1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /home/darkstar/LenguajesDeInterfaz/sidam/firmware/build-fase3/bootloader/bootloader.bin
+Bootloader binary size 0x52e0 bytes. 0x2d20 bytes (35%) free.
+[2/9] No install step for 'bootloader'
+[3/9] Completed 'bootloader'
+[4/9] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/sidam_ble.c.obj
+[5/9] Linking C static library esp-idf/main/libmain.a
+[6/9] Generating esp-idf/esp_system/ld/sections.ld
+Skipping linker script generation, section names unchanged
+[7/9] Linking CXX executable sidam.elf
+[8/9] Generating binary image from built executable
+esptool v5.6.0
+Creating ESP32-C3 image...
+Merged 3 ELF sections.
+Successfully created ESP32-C3 image.
+Generated /home/darkstar/LenguajesDeInterfaz/sidam/firmware/build-fase3/sidam.bin
+[9/9] cd /home/darkstar/LenguajesDeInterfaz/sidam/firmware/build-fase3 && /home/darkstar/LenguajesDeInterfaz/sidam/.idf-venv/bin/python /home/darkstar/.espressif/v6.1-beta1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/darkstar/LenguajesDeInterfaz/sidam/firmware/build-fase3/partition_table/partition-table.bin /home/darkstar/LenguajesDeInterfaz/sidam/firmware/build-fase3/sidam.bin
+sidam.bin binary size 0x7cf70 bytes. Smallest app partition is 0x100000 bytes. 0x83090 bytes (51%) free.
+Executing action: all (aliases: build)
+Running ninja in directory /home/darkstar/LenguajesDeInterfaz/sidam/firmware/build-fase3
+Executing "ninja all"...
+
+Project build complete. To flash, run:
+ idf.py flash
+or
+ idf.py -p PORT flash
+or
+ python -m esptool --chip esp32c3 -b 460800 --before default-reset --after hard-reset write-flash --flash-mode dio --flash-size 2MB --flash-freq 80m 0x0 firmware/build-fase3/bootloader/bootloader.bin 0x8000 firmware/build-fase3/partition_table/partition-table.bin 0x10000 firmware/build-fase3/sidam.bin
+or from the "/home/darkstar/LenguajesDeInterfaz/sidam/firmware/build-fase3" directory
+ python -m esptool --chip esp32c3 -b 460800 --before default-reset --after hard-reset write-flash "@flash_args"

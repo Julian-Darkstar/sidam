@@ -1,4 +1,4 @@
 cmake_minimum_required(VERSION 3.22)
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
-set(PROJECT_VER "fase-3-detector-04")
+set(PROJECT_VER "fase-3-replay-05")
 project(sidam)

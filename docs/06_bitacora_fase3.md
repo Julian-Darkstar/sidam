@@ -193,3 +193,13 @@ El resultado es compatible con la regla diseñada: reposo o movimiento suave no 
 ## 19 de noviembre de 2026 — desactivación confirmada por el equipo
 
 Después de solicitar pulsar Desactivar detección y comprobar Detector desactivado, el equipo confirmó el resultado. Registramos la desactivación como observación comunicada de la app 0.3, sin captura adicional. Con las evidencias anteriores contamos con activación, estado listo, ensayo negativo comunicado y desactivación. Esto no completa la validación de detección física de accidentes: el caso positivo del detector continúa verificado con señales sintéticas y no se han integrado botón físico ni llamadas.
+
+## 19 de noviembre de 2026 — preparación de prueba integrada sintética
+
+Añadimos REPLAY para procesar muestras ficticias conocidas con una instancia del mismo detector que corre en la placa. Esta ruta no llama a SIM para forzar la prealerta: exige el reconocimiento del patrón por sidam_detector_feed. Las entradas del sensor real permanecen separadas y el detector físico debe estar desactivado. El nuevo origen T acompaña la prealerta, su cancelación y el estado posterior; D queda reservado al patrón físico y S al inicio directo.
+
+La secuencia se conserva en firmware/tests/fixtures/, generada por sidam_replay_sample. La prueba de software reconoció el patrón en la muestra 353, tiempo virtual 3520 ms. Comprobamos cancelación T y ausencia de repetición. Añadimos ocho casos de mensajes T en Java y mantuvimos la regresión anterior. El procesamiento por Bluetooth se reparte en ciclos y no sustituye las filas seriales físicas por datos artificiales.
+
+La guía completa está en docs/10_prueba_integrada_sintetica.md. La app 0.4 ofrece un botón explícito y muestra Prealerta por datos sintéticos. La recepción en el Xiaomi, el audio y la cancelación de esta ruta requieren evidencia nueva. No presentamos el caso como detección positiva del sensor físico ni como validación de accidentes.
+
+Compilamos firmware 05 y app 0.4 correctamente; la revisión Android terminó sin errores bloqueantes. Cargamos firmware 05 por USB y verificamos 300 filas físicas CSV durante aproximadamente tres segundos, sin iniciar REPLAY desde la computadora. Las comprobaciones C y Java pasaron. Conservamos los registros de compilación, carga, pruebas y la huella SHA-256 del APK en evidencias/fase3/prueba_integrada_sintetica/. El instalador está en entregables/SIDAM-fase3-prueba-integrada-0.4.apk. La validación de la nueva pantalla y del recorrido por radio en el Xiaomi queda pendiente de la prueba del equipo; no la damos por realizada.

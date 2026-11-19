@@ -16,6 +16,11 @@ public class ProtocolCheck {
   for(String s:detected){PrealertState state=PrealertState.parse(s.getBytes(StandardCharsets.US_ASCII));if(state==null || !state.fromDetector)throw new AssertionError(s);}
   for(String s:badDetected)if(PrealertState.parse(s.getBytes(StandardCharsets.US_ASCII))!=null)throw new AssertionError(s);
   if(PrealertState.parse("S:1:PRE:15".getBytes(StandardCharsets.US_ASCII)).fromDetector)throw new AssertionError("Origen simulado");
+  String[] synthetic={"T:1:PRE:15","T:1:CANCEL:0","T:999999:ALERT:0","T:1:WATCH:0"};
+  String[] badSynthetic={"T:0:WATCH:0","T:1:PRE:0","T:1:PRE:16","T:1:BAD:0"};
+  for(String s:synthetic){PrealertState v=PrealertState.parse(s.getBytes(StandardCharsets.US_ASCII));if(v==null || !v.fromSynthetic || v.fromDetector)throw new AssertionError(s);}
+  for(String s:badSynthetic)if(PrealertState.parse(s.getBytes(StandardCharsets.US_ASCII))!=null)throw new AssertionError(s);
+  System.out.println("8 casos T correctos; la secuencia sintetica no se etiqueta como sensor fisico.");
   System.out.println("6 casos de origen D y comprobacion de origen S correctos.");
   System.out.println("14 casos de estado correctos; rangos, fases e identificadores validados.");
   System.out.println("11 casos de protocolo correctos; solo eventos de prueba reconocidos activan la ruta de audio.");

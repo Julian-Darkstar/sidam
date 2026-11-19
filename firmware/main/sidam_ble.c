@@ -1,5 +1,6 @@
 #include "sidam_ble.h"
 #include "sidam_prealert.h"
+#include "sidam_replay.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
@@ -27,6 +28,9 @@ static uint16_t detector_handle;
 static uint16_t active_connection = BLE_HS_CONN_HANDLE_NONE;
 static bool detector_subscribed;
 static detector_stage_t detector_stage=DET_OFF;
+static sidam_replay_t replay;
+static uint64_t replay_started;
+static detector_stage_t replay_logged_stage=DET_OFF;
 static portMUX_TYPE config_lock=portMUX_INITIALIZER_UNLOCKED;
 static bool detector_enabled;
 static uint32_t detector_generation;
@@ -43,7 +47,7 @@ bool sidam_ble_detector_report(uint32_t generation,detector_stage_t stage,bool t
 }
 static void notify_detector(void) {
  if(!detector_subscribed || active_connection==BLE_HS_CONN_HANDLE_NONE)return;
- char value[20];snprintf(value,sizeof(value),"R:%s",sidam_detector_name(detector_stage));
+ char value[20];snprintf(value,sizeof(value),"R:%s",replay.active?"REPLAY":replay.failed?"REPLAY_FAIL":sidam_detector_name(detector_stage));
  struct os_mbuf *data=ble_hs_mbuf_from_flat(value,strlen(value));
  if(data) { int rc=ble_gatts_notify_custom(active_connection,detector_handle,data);
   if(rc)ESP_LOGW("SIDAM_BLE","Estado detector no enviado rc=%d",rc); }
@@ -88,6 +92,29 @@ static void update_state(struct ble_npl_event *event)
             else ESP_LOGI(TAG,"Patron ignorado: ya existe un ensayo activo");
         }
     }
+    if(replay.active) {
+        if(now_ms()-replay_started>10000) {
+            sidam_replay_stop(&replay);replay.failed=true;
+            ESP_LOGE(TAG,"SYNTH abortado por tiempo; no inicia prealerta");
+            notify_detector();
+        } else {
+            unsigned target=(unsigned)((now_ms()-replay_started)/SIDAM_REPLAY_PERIOD_MS)+1;
+            if(target>replay.index+20)target=replay.index+20;
+            bool recognized=sidam_replay_advance(&replay,target);
+            if(replay.detector.stage!=replay_logged_stage) {
+                replay_logged_stage=replay.detector.stage;
+                ESP_LOGI(TAG,"SYNTH muestras=%u fase=%s",replay.index,sidam_detector_name(replay_logged_stage));
+            }
+            if(recognized) {
+                if(sidam_prealert_trigger_synthetic(&prealert,now_ms()))
+                    ESP_LOGW(TAG,"SYNTH patron reconocido tras %u muestras; origen T",replay.index);
+                else ESP_LOGW(TAG,"SYNTH no inicia prealerta: estado incompatible");
+                notify_detector();
+            } else if(replay.failed) {
+                ESP_LOGE(TAG,"SYNTH sin patron; no inicia prealerta");notify_detector();
+            }
+        }
+    }
     publish_state();
     int rc=ble_npl_callout_reset(&state_callout,ble_npl_time_ms_to_ticks32(100));
     if(rc)ESP_LOGE(TAG,"Seguimiento detenido rc=%d",rc);
@@ -122,6 +149,17 @@ static int write_command(uint16_t connection, uint16_t attribute,
         return BLE_ATT_ERR_UNLIKELY;
     if (memchr(command, 0, length)) return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
     if (!subscribed || connection != active_connection) return BLE_ATT_ERR_UNLIKELY;
+    if(!strcmp(command,"REPLAY")) {
+        bool enabled;uint32_t generation;
+        sidam_ble_detector_config(&enabled,&generation);
+        sidam_prealert_update(&prealert,now_ms());
+        if(enabled || replay.active || test_pending || prealert.phase!=SIDAM_WATCH)
+            return BLE_ATT_ERR_UNLIKELY;
+        sidam_replay_start(&replay);replay_started=now_ms();replay_logged_stage=DET_OFF;
+        ESP_LOGI(TAG,"SYNTH inicio: datos ficticios separados del sensor fisico");
+        notify_detector();return 0;
+    }
+    if(replay.active && strcmp(command,"DISARM"))return BLE_ATT_ERR_UNLIKELY;
     if(!strcmp(command,"ARM") || !strcmp(command,"DISARM")) {
         bool enable=!strcmp(command,"ARM");
         sidam_prealert_update(&prealert,now_ms());
@@ -129,6 +167,10 @@ static int write_command(uint16_t connection, uint16_t attribute,
         taskENTER_CRITICAL(&config_lock);
         detector_enabled=enable;detector_generation++;
         taskEXIT_CRITICAL(&config_lock);
+        if(!enable && replay.active) {
+            sidam_replay_stop(&replay);ESP_LOGI(TAG,"SYNTH detenido por comando DISARM");
+        }
+        replay.failed=false;
         detector_stage=enable?DET_CAL:DET_OFF;
         ESP_LOGI(TAG,"Detector solicitado %s",enable?"CAL":"OFF");
         notify_detector();return 0;
@@ -163,7 +205,7 @@ static int write_command(uint16_t connection, uint16_t attribute,
 static int read_status(uint16_t connection, uint16_t attribute,
                        struct ble_gatt_access_ctxt *ctxt, void *arg)
 {
-    // Estado vigente, con prefijo S para simulación y D para patrón del sensor.
+    // Origen S: inicio directo, D: sensor físico, T: detector con datos sintéticos.
     char status[20];
     if (!sidam_prealert_format(&prealert, now_ms(), status, sizeof(status)))
         return BLE_ATT_ERR_UNLIKELY;
@@ -171,7 +213,7 @@ static int read_status(uint16_t connection, uint16_t attribute,
            ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
 }
 static int read_detector(uint16_t c,uint16_t a,struct ble_gatt_access_ctxt *ctxt,void *arg) {
- char value[20];snprintf(value,sizeof(value),"R:%s",sidam_detector_name(detector_stage));
+ char value[20];snprintf(value,sizeof(value),"R:%s",replay.active?"REPLAY":replay.failed?"REPLAY_FAIL":sidam_detector_name(detector_stage));
  return os_mbuf_append(ctxt->om,value,strlen(value))==0?0:BLE_ATT_ERR_INSUFFICIENT_RES;
 }
 static const struct ble_gatt_svc_def services[] = {
@@ -219,6 +261,7 @@ static int gap_event(struct ble_gap_event *event, void *arg)
     case BLE_GAP_EVENT_DISCONNECT:
         ESP_LOGI(TAG, "Desconexion reason=%d", event->disconnect.reason);
         active_connection = BLE_HS_CONN_HANDLE_NONE;
+        if(replay.active){sidam_replay_stop(&replay);ESP_LOGI(TAG,"SYNTH detenido al desconectar");}
         subscribed = false;detector_subscribed=false;
         test_pending = false;
         ble_npl_callout_stop(&test_callout);
@@ -229,6 +272,7 @@ static int gap_event(struct ble_gap_event *event, void *arg)
         if (event->subscribe.attr_handle == status_handle) {
             subscribed = event->subscribe.cur_notify;
             if (!subscribed) {
+                if(replay.active){sidam_replay_stop(&replay);notify_detector();}
                 ble_npl_callout_stop(&test_callout);
                 test_pending = false;
             }

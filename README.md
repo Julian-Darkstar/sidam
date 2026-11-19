@@ -2,6 +2,9 @@
 
 ## Trabajo actual en la rama fase-3
 
+El incremento más reciente añade una [prueba integrada con datos sintéticos](docs/10_prueba_integrada_sintetica.md), diferenciada de lecturas físicas y del botón que inicia directamente una prealerta. Requiere firmware 05 y app 0.4; la evidencia nueva se registra después del ensayo en el Xiaomi.
+
+
 Integramos la comunicación BLE, la app Android, la prealerta y su cancelación. El firmware actual añade un detector experimental que arranca desactivado y requiere estimación de sesgo en reposo. Sus rangos y tasa cambian a ±8 g, ±1000 grados/s y 100 Hz nominales. Consultar [detector y pruebas](docs/09_detector_experimental.md), [bitácora](docs/06_bitacora_fase3.md) y [app Android](android/README.md). Las pruebas físicas nuevas se documentan cuando se realizan; no afirmamos validación de accidentes ni llamadas. La etiqueta fase-2 conserva la entrega original.
 
 ## Antecedente de la entrega de fase 2

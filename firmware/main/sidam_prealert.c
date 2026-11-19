@@ -28,6 +28,7 @@ bool sidam_prealert_command(sidam_prealert_t *s, const char *cmd, uint64_t now)
         s->id = s->id % 999999 + 1;
         s->phase = SIDAM_PRE;
         s->detector_source = false;
+        s->synthetic_source = false;
         s->deadline_ms = now + SIDAM_CANCEL_WINDOW_MS;
         return true;
     }
@@ -52,13 +53,18 @@ bool sidam_prealert_format(sidam_prealert_t *s, uint64_t now, char *out, size_t 
                        s->phase == SIDAM_CANCELLED ? "CANCEL" :
                        s->phase == SIDAM_ALERT ? "ALERT" : "WATCH";
     unsigned seconds = s->phase == SIDAM_PRE ? (unsigned)((s->deadline_ms-now+999)/1000) : 0;
-    int count = snprintf(out, size, "%c:%u:%s:%u", s->detector_source ? 'D' : 'S', (unsigned)s->id, name, seconds);
+    int count = snprintf(out, size, "%c:%u:%s:%u", s->synthetic_source ? 'T' : s->detector_source ? 'D' : 'S', (unsigned)s->id, name, seconds);
     return count >= 0 && (size_t)count < size;
 }
 
 bool sidam_prealert_trigger(sidam_prealert_t *s,uint64_t now) {
  sidam_prealert_update(s,now);
  if(s->phase!=SIDAM_WATCH)return false;
- s->id=s->id%999999+1;s->phase=SIDAM_PRE;s->detector_source=true;
+ s->id=s->id%999999+1;s->phase=SIDAM_PRE;s->detector_source=true;s->synthetic_source=false;
  s->deadline_ms=now+SIDAM_CANCEL_WINDOW_MS;return true;
+}
+
+bool sidam_prealert_trigger_synthetic(sidam_prealert_t *s,uint64_t now) {
+ if(!sidam_prealert_trigger(s,now))return false;
+ s->detector_source=false;s->synthetic_source=true;return true;
 }
