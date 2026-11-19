@@ -57,3 +57,13 @@ El entorno de Python 3.12 que utilizamos antes estaba en /tmp y ya no existía. 
 ### Verificación del segundo incremento
 
 Compilamos y cargamos fase-3-notify-02; la herramienta verificó el hash escrito. El binario ocupa 0x7ae40 bytes y cabe en la partición de 1 MB. Guardamos compilación y carga en notify_02_compilacion.txt y notify_02_carga.txt. En la lectura posterior de cinco segundos recibimos 249 muestras válidas, con intervalo mediano de 20.0 ms y máximo de 40.0 ms. Conservamos el registro serial y el resumen JSON en evidencias/fase3/. Esta lectura corta no sustituye la prueba prolongada ni la recepción de notificaciones en Android, todavía pendiente.
+
+## 19 de noviembre de 2026 — recepción de notificaciones comprobada en Android
+
+Enviamos el comando TEST desde nRF Connect y observamos TEST_EVENT:2 y TEST_EVENT:3 en dos capturas del Xiaomi 12 Lite con Android 14. Ambas muestran SIDAM-F3 conectado, la característica 7a1d0002 con propiedades NOTIFY y READ, el descriptor de suscripción con «Notifications enabled» y TEST en la característica de escritura 7a1d0003.
+
+Conservamos las capturas originales en evidencias/fase3/android_notify_evento_2_20261119.png y android_notify_evento_3_20261119.png. Los mensajes visibles coinciden con el formato programado y tienen contadores consecutivos: acreditamos recepción de dos eventos de prueba diferentes en el teléfono con la suscripción habilitada. Son eventos solicitados por comando, no detecciones físicas de accidente.
+
+Esta evidencia completa la prueba positiva de notificaciones del segundo incremento. No permite medir el retardo de un segundo, pues no incluye marcas de tiempo precisas de escritura y recepción, ni demuestra estabilidad prolongada, reconexión, funcionamiento en segundo plano o rechazo de comandos inválidos. Esos ensayos continúan pendientes. El número 2 no implica pérdida del evento 1: las capturas aportadas documentan únicamente los eventos 2 y 3.
+
+Siguiente incremento propuesto: aplicación Android que se conecte al servicio y reciba estos eventos, inicialmente con señalización visual y audio de prueba. La detección física, la cancelación y las llamadas se verificarán por separado.

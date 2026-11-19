@@ -36,3 +36,7 @@ El icono de notificaciones puede variar según la versión de nRF Connect. «Unk
 ## Alcance
 
 Este incremento no activa audio, cuenta regresiva, cancelación, detección ni llamadas. Tampoco valida uso en segundo plano, alcance o seguridad de producción. Las pruebas del teléfono se documentan como pendientes hasta recibir evidencia real.
+
+## Resultado observado — 19 de noviembre de 2026
+
+Prueba positiva comprobada con capturas originales: recibimos TEST_EVENT:2 y TEST_EVENT:3 en el Xiaomi mediante nRF Connect. Consultar la bitácora y los archivos android_notify_evento_2_20261119.png y android_notify_evento_3_20261119.png en evidencias/fase3/. Los casos complementarios permanecen pendientes; este resultado no acredita detección de accidentes ni aplicación Android propia.
