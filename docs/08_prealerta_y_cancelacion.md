@@ -54,3 +54,7 @@ El logo aprobado se incorpora al encabezado y al icono de la app 0.2. No editamo
 ## Actualización de evidencia física del 19 de noviembre de 2026
 
 La primera prueba cuenta con capturas del Xiaomi: vigilancia, prealerta con 13 segundos y cancelación confirmada por la placa. Se conservan en evidencias/fase3/prealerta/. No se acreditan con estas imágenes el sonido, la duración total o el retorno posterior a vigilancia. Los ensayos de vencimiento y desconexión siguen pendientes. La práctica Bluetooth anterior permanece sin cambios.
+
+### Vencimiento observado
+
+Una captura posterior muestra Alerta de prueba confirmada y el botón para finalizar el ensayo. La evidencia está en evidencias/fase3/prealerta/android_plazo_agotado_20261119.png. Confirma el estado final mostrado por la app; no constituye una medición de los 15 segundos ni evidencia de una llamada. El retorno manual y el ensayo con desconexión siguen pendientes.

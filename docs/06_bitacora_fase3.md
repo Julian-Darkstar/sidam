@@ -123,3 +123,11 @@ Conservamos los archivos en evidencias/fase3/prealerta/: android_vigilancia_2026
 La etiqueta Último evento sin mensajes corresponde al diagnóstico TEST_EVENT separado; no niega que la prealerta de ensayo se haya iniciado y cancelado. No cambiamos la práctica Bluetooth independiente: estas evidencias pertenecen al incremento posterior.
 
 Quedan por verificar en el teléfono el vencimiento sin cancelar, el retorno manual desde alerta a vigilancia y la continuidad del plazo al desconectar/reconectar. La detección física, el botón de cancelación y las llamadas siguen sin implementar.
+
+## 19 de noviembre de 2026 — alerta de ensayo por vencimiento
+
+Recibimos una captura adicional de cancelación y una captura del estado Alerta de prueba confirmada con el texto El plazo terminó y No se realizó ninguna llamada. La pantalla conserva conexión con avisos activados y ofrece Finalizar ensayo y volver a vigilancia. Guardamos los archivos android_cancelacion_adicional_20261119.png y android_plazo_agotado_20261119.png en evidencias/fase3/prealerta/.
+
+Acreditamos la visualización del estado de alerta por vencimiento en la app propia. Las capturas no miden la duración exacta del plazo ni muestran todavía el retorno posterior a vigilancia, el sonido o una desconexión durante la cuenta regresiva. La primera imagen corresponde a cancelación y la segunda a alerta; no inferimos que sean estados sucesivos de un mismo ensayo, pues el código exige iniciar un nuevo ensayo después de cancelar.
+
+Quedan pendientes la continuidad del plazo sin conexión, la comprobación del retorno manual y la confirmación del comportamiento sonoro al cancelar. La práctica Bluetooth independiente y el informe compartido permanecen sin cambios.
