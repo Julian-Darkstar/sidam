@@ -95,3 +95,7 @@ En la grabación observamos la interfaz en modo oscuro con la tipografía config
 Actualizamos el estado anterior de «pendiente en Xiaomi»: contamos ya con evidencia de la interfaz física, conexión/suscripción, recepción del evento de prueba y confirmación de audio. La prueba local de sonido y el audio disparado por recepción están identificados por separado. El control Detener sonido aparece habilitado durante la reproducción y deshabilitado al finalizar; la grabación por sí sola no permite asegurar si el final observado fue manual o automático.
 
 Siguen pendientes detección física, cancelación remota/botón, llamada al contacto, identificación de la salida de audio, funcionamiento en segundo plano y estabilidad prolongada. No consideramos TEST_EVENT una detección de accidente. El siguiente incremento será definir la máquina de estados de detección/prealerta/cancelación y su protocolo con la app, conservando una ruta explícita de ensayos sin llamadas.
+
+## 19 de noviembre de 2026 — propuesta de identidad visual
+
+Preparamos un emblema personalizado de casco para SIDAM a solicitud del equipo. Usamos como referencia la forma deportiva de un casco e incorporamos un sensor y señal inalámbrica alusivos a la adquisición inercial y Bluetooth. Conservamos la propuesta original transparente y su descripción en assets/identidad/. No reemplazamos todavía el icono del APK 0.1 probado; la integración visual se realizará con el siguiente incremento de la aplicación. Este recurso es ilustrativo, no evidencia de funcionamiento del circuito.
