@@ -189,3 +189,7 @@ No cambiamos código ni cargamos otra versión con motivo de estas capturas. Que
 Tras indicar reposo sobre mesa durante 30 s y después inclinaciones y giros suaves, el equipo reportó que no apareció ninguna alerta y la app siguió mostrando Detector experimental activo esperando una secuencia. Registramos el resultado como ensayo negativo comunicado por quien realizó la prueba, asociado al procedimiento indicado. No contamos con cronometraje ni registro serial sincronizado para separar o medir exactamente cada tramo.
 
 El resultado es compatible con la regla diseñada: reposo o movimiento suave no satisfacen por sí solos aceleración alta, giro y reposo posterior. No inferimos precisión, tasa general de falsos positivos ni validación de accidentes. Los casos positivos ejecutados hasta ahora siguen siendo sintéticos. Queda por documentar la desactivación desde la app y realizar una prueba positiva controlada del sistema sin confundir simulación con evidencia del sensor.
+
+## 19 de noviembre de 2026 — desactivación confirmada por el equipo
+
+Después de solicitar pulsar Desactivar detección y comprobar Detector desactivado, el equipo confirmó el resultado. Registramos la desactivación como observación comunicada de la app 0.3, sin captura adicional. Con las evidencias anteriores contamos con activación, estado listo, ensayo negativo comunicado y desactivación. Esto no completa la validación de detección física de accidentes: el caso positivo del detector continúa verificado con señales sintéticas y no se han integrado botón físico ni llamadas.

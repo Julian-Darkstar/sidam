@@ -86,3 +86,7 @@ El 19 de noviembre recibimos capturas de búsqueda, conexión, estimación de se
 ### Resultado comunicado del ensayo negativo
 
 Después del procedimiento indicado de reposo y movimientos suaves, el equipo confirmó ausencia de alertas y permanencia en esperando una secuencia. Se registra como observación del ensayo, sin medición independiente de duración ni trazas sincronizadas de cada tramo. No acredita sensibilidad a impactos ni una tasa general de falsos positivos. La prueba positiva del detector continúa respaldada únicamente por entradas sintéticas de software.
+
+### Desactivación confirmada
+
+El equipo confirmó el estado Detector desactivado después de pulsar el control correspondiente. Se registra por confirmación textual, sin captura nueva. La validación positiva física, la precisión de detección y la integración de llamadas siguen pendientes.
