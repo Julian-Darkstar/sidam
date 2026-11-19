@@ -40,3 +40,7 @@ Usamos Java, Android Views y componentes Material para mantener pocas dependenci
 ## Estado de verificación de esta entrega
 
 Compilación y Android Lint ejecutados; pruebas de protocolo correctas. Quedan avisos no bloqueantes de traducción de textos, compatibilidad futura y versiones de dependencias. La inspección visual en emulador no pudo completarse por fallos de arranque del dispositivo virtual disponible. La instalación, BLE, audio, salida al intercomunicador y comportamiento al salir siguen pendientes de verificar en el Xiaomi. No presentamos la evidencia de nRF Connect como evidencia de esta app.
+
+### Actualización de la prueba física
+
+El 19 de noviembre se recibió video de la app en el Xiaomi: se observa suscripción, recepción de TEST_EVENT:4 tras solicitar TEST y ejecución de audio; el usuario confirmó el funcionamiento sonoro. Video y fotogramas se conservan en evidencias/fase3/android/. La salida concreta (altavoz/intercomunicador), la detención manual y el segundo plano siguen pendientes de caracterizar. Esta evidencia actualiza el estado de validación física indicado anteriormente.
