@@ -131,3 +131,11 @@ Recibimos una captura adicional de cancelación y una captura del estado Alerta 
 Acreditamos la visualización del estado de alerta por vencimiento en la app propia. Las capturas no miden la duración exacta del plazo ni muestran todavía el retorno posterior a vigilancia, el sonido o una desconexión durante la cuenta regresiva. La primera imagen corresponde a cancelación y la segunda a alerta; no inferimos que sean estados sucesivos de un mismo ensayo, pues el código exige iniciar un nuevo ensayo después de cancelar.
 
 Quedan pendientes la continuidad del plazo sin conexión, la comprobación del retorno manual y la confirmación del comportamiento sonoro al cancelar. La práctica Bluetooth independiente y el informe compartido permanecen sin cambios.
+
+## 19 de noviembre de 2026 — confirmación del comportamiento sonoro
+
+Durante las pruebas en el Xiaomi confirmamos que el sonido se detuvo al cancelar la prealerta. También reportamos que, al llegar a cero, el sonido permaneció hasta regresar a vigilancia. Esto complementa las capturas con una observación sonora del ensayo; no disponemos de una medición de cuánto tiempo transcurrió entre el vencimiento y el retorno.
+
+La observación del vencimiento debe contrastarse antes de cerrar la verificación: en el código de app 0.2, PRE usa reproducción repetida, mientras que la entrada en ALERT solicita un aviso no repetido con el archivo de cuatro segundos. Volver a WATCH ejecuta stopSound. Por ello no damos por demostrado un bucle indefinido en ALERT ni modificamos la implementación a partir de una duración que no medimos. Conservamos el reporte de campo tal como fue comunicado y dejamos pendiente comprobar la duración después de cero sin tocar la pantalla.
+
+Acreditamos por reporte de la prueba la detención al cancelar y al regresar a vigilancia. Sigue pendiente el ensayo de desconexión y reconexión durante el plazo. No modificamos el APK ni la práctica independiente al registrar esta observación.
