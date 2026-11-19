@@ -159,3 +159,19 @@ Realizamos el ensayo indicado: salir de la app durante la prealerta y reconectar
 La pantalla muestra Conectado y avisos activados, Alerta de prueba confirmada, El plazo terminó y el control para finalizar el ensayo. En combinación con la confirmación del procedimiento, acreditamos que en este ensayo el vencimiento no se canceló por salir del cliente y que la app recuperó el estado de alerta de la ESP32 al volver a conectar. La imagen aislada muestra el estado final; no mide el intervalo desconectado ni prueba recuperación automática, funcionamiento en segundo plano o persistencia tras reiniciar la placa.
 
 Estado consolidado de este incremento: contamos con capturas de vigilancia, prealerta, cancelación confirmada, alerta por vencimiento, salida de la app y recuperación de alerta al reconectar. Confirmamos verbalmente que cancelar detiene el sonido y que el aviso de vencimiento dura cuatro segundos. Sigue sin registrarse una captura posterior al botón Finalizar ensayo que acredite el retorno manual a vigilancia. La detección física, el botón y las llamadas siguen pendientes; no consideramos los eventos de ensayo accidentes reales.
+
+## 19 de noviembre de 2026 — primera lógica experimental del sensor
+
+Implementamos un detector temporal en C separado del transporte BLE. Utiliza aceleración, giro corregido y un intervalo de baja variación antes de solicitar la prealerta. Parte desactivado; ARM pide estimación de sesgo en reposo y DISARM detiene nuevas detecciones. No conectamos aún botón, no implementamos llamadas y no realizamos pruebas sobre una persona.
+
+Cambiamos adquisición a ±8 g, ±1000 grados/s y 100 Hz nominales, con factores de conversión 4096 y 32.8. Los 19 campos CSV permanecen, pero no son intercambiables los factores crudos de fase 2. El detector usa valores físicos antes de EMA. Parámetros, criterios de huecos/saturación y limitaciones se explican en docs/09_detector_experimental.md.
+
+La comunicación distingue S para simulaciones y D para patrones experimentales del sensor. Una característica adicional informa si el detector está desactivado, estimando sesgo, listo o revisando un candidato. La app 0.3 permite activarlo y muestra el origen de la prealerta. La placa sigue siendo responsable del plazo y de confirmar cancelaciones.
+
+Pasaron las pruebas sintéticas de detector, integración lógica, estado y protocolo Java. Reprodujimos las 1497 muestras de reposo_02.csv (29.920 s) y obtuvimos cero eventos en esa captura anterior; no la presentamos como ensayo físico nuevo ni como validación de impactos. Conservamos las salidas en evidencias/fase3/detector/. La interfaz, activación y pruebas negativas físicas de este incremento requieren evidencia nueva del Xiaomi.
+
+### Carga y adquisición del firmware del detector
+
+Compilamos y cargamos fase-3-detector-04; la herramienta verificó el hash escrito. La app 0.3 se compiló y pasó Android Lint sin errores, con 42 avisos no bloqueantes conservados en el informe. En una observación serial de 10 s recibimos 998 filas válidas en 9.99 s entre primera y última, con intervalo mediano 10.0 ms y máximo 20.0 ms. Guardamos CSV, registro y resumen en evidencias/fase3/detector/. No controlamos la postura ni activamos el detector con la herramienta de captura; esta medición verifica adquisición, no reposo ni detección.
+
+La instalación y revisión de la interfaz 0.3, la estimación física de sesgo y los ensayos negativos con el detector activado requieren confirmación posterior en el Xiaomi. La práctica Bluetooth independiente y el documento compartido del anteproyecto permanecen sin cambios. El APK de prueba está en entregables/SIDAM-fase3-detector-0.3.apk, con huella registrada.

@@ -1,6 +1,10 @@
 # SIDAM Android — aplicaciones de pruebas
 
-## Versión vigente 0.2
+## Versión vigente 0.3
+
+Añade activación explícita del detector experimental del sensor y su estado mediante una segunda suscripción BLE. Requiere firmware fase-3-detector-04. Inicia desactivado al arrancar la placa. Consultar [detector experimental](../docs/09_detector_experimental.md): primero reposo y movimientos suaves, sin golpes ni caídas. La pantalla distingue origen simulado de patrón experimental del sensor. La app conserva uso en primer plano, sin llamadas; salir no desactiva la detección en la placa.
+
+## Antecedente de la versión 0.2
 
 Incluye prealerta de ensayo y cancelación confirmada por la ESP32. Requiere firmware fase-3-prealert-03. Consultar [procedimiento de prealerta](../docs/08_prealerta_y_cancelacion.md) para los nuevos controles y pruebas. Al conectar lee S:n:estado:segundos. Conserva el evento TEST anterior, disponible en vigilancia. El logo aprobado aparece en el encabezado y el icono. Las transiciones físicas de esta versión se mantienen pendientes hasta recibir evidencia del Xiaomi.
 

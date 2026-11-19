@@ -1,4 +1,13 @@
-# SIDAM — Fase 2
+# SIDAM
+
+## Trabajo actual en la rama fase-3
+
+Integramos la comunicación BLE, la app Android, la prealerta y su cancelación. El firmware actual añade un detector experimental que arranca desactivado y requiere estimación de sesgo en reposo. Sus rangos y tasa cambian a ±8 g, ±1000 grados/s y 100 Hz nominales. Consultar [detector y pruebas](docs/09_detector_experimental.md), [bitácora](docs/06_bitacora_fase3.md) y [app Android](android/README.md). Las pruebas físicas nuevas se documentan cuando se realizan; no afirmamos validación de accidentes ni llamadas. La etiqueta fase-2 conserva la entrega original.
+
+## Antecedente de la entrega de fase 2
+
+Los apartados siguientes conservan el resumen de esa entrega histórica. Sus rangos, tasas y estado de validación no sustituyen los del incremento actual.
+
 
 Sistema Integrado de Detección de Accidentes para Cascos de Motocicleta. En esta entrega implementamos y probamos la adquisición inercial, el filtrado y la visualización. Las capturas se realizaron el 15 de octubre de 2026.
 

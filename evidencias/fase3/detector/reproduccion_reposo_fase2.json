@@ -1,0 +1,13 @@
+{
+  "fuente": "evidencias/reposo_02.csv",
+  "sha256": "3984d6cb71d41d7347a53a756691c8cc216f3a5578bfc687a5d1d09379516c29",
+  "muestras": 1497,
+  "duracion_s": 29.92,
+  "eventos": 0,
+  "sesgo_inicial_estimado_dps": [
+    0.19240479171276093,
+    2.0629773139953613,
+    0.38606899976730347
+  ],
+  "tipo": "Reproduccion offline de reposo real de fase 2; no valida deteccion de impactos ni equivale a nuevo ensayo fisico."
+}

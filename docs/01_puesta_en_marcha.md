@@ -1,5 +1,7 @@
 # Conexión y ejecución
 
+Guía histórica de la fase 2. Para el firmware actual de la rama fase-3, consultar [detector experimental](09_detector_experimental.md), donde se explican los rangos, la frecuencia y los nuevos controles. Las conexiones físicas se mantienen.
+
 ## 1. Identificar y conectar
 
 Usar la ESP32-C3 SuperMini y un módulo MPU6050 con sus pines identificados. Los GPIO propuestos son 4 y 5, modificables en `firmware/main/sidam.c`. Comprobar las etiquetas y el esquema de la versión física de la placa: SuperMini no identifica un único fabricante.

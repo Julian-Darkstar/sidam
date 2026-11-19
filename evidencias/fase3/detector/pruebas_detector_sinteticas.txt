@@ -1,0 +1,2 @@
+Sin disparo con giro aislado ni movimiento sin reposo final.
+Detector: sesgo, reposo, secuencia positiva sintetica, enfriamiento, ausencia de giro, huecos, saturacion y NaN correctos.

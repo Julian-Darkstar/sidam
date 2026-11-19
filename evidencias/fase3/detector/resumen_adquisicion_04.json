@@ -1,0 +1,10 @@
+{
+  "muestras_validas": 998,
+  "ventana_observacion_s": 10,
+  "duracion_entre_muestras_s": 9.99,
+  "intervalo_mediano_ms": 10.0,
+  "intervalo_maximo_ms": 20.0,
+  "intervalos_mayores_20ms": 0,
+  "magnitud_mediana_g": 1.020389840911517,
+  "alcance": "Captura de adquisicion tras cargar firmware 04; sin postura controlada ni activacion del detector desde esta herramienta. No es validacion de impactos."
+}

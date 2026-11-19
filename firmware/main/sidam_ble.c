@@ -1,6 +1,9 @@
 #include "sidam_ble.h"
 #include "sidam_prealert.h"
 #include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
+#include "freertos/task.h"
 #include <string.h>
 #include <stdio.h>
 #include "nimble/nimble_npl.h"
@@ -19,9 +22,34 @@
 static const ble_uuid128_t service_uuid = SIDAM_UUID(1);
 static const ble_uuid128_t status_uuid = SIDAM_UUID(2);
 static const ble_uuid128_t command_uuid = SIDAM_UUID(3);
+static const ble_uuid128_t detector_uuid = SIDAM_UUID(4);
+static uint16_t detector_handle;
+static uint16_t active_connection = BLE_HS_CONN_HANDLE_NONE;
+static bool detector_subscribed;
+static detector_stage_t detector_stage=DET_OFF;
+static portMUX_TYPE config_lock=portMUX_INITIALIZER_UNLOCKED;
+static bool detector_enabled;
+static uint32_t detector_generation;
+typedef struct { uint32_t generation; detector_stage_t stage; bool trigger; } detector_message_t;
+static QueueHandle_t detector_queue;
+void sidam_ble_detector_config(bool *enabled,uint32_t *generation) {
+ taskENTER_CRITICAL(&config_lock);
+ *enabled=detector_enabled;*generation=detector_generation;
+ taskEXIT_CRITICAL(&config_lock);
+}
+bool sidam_ble_detector_report(uint32_t generation,detector_stage_t stage,bool trigger) {
+ detector_message_t m={generation,stage,trigger};
+ return detector_queue && xQueueSend(detector_queue,&m,0)==pdTRUE;
+}
+static void notify_detector(void) {
+ if(!detector_subscribed || active_connection==BLE_HS_CONN_HANDLE_NONE)return;
+ char value[20];snprintf(value,sizeof(value),"R:%s",sidam_detector_name(detector_stage));
+ struct os_mbuf *data=ble_hs_mbuf_from_flat(value,strlen(value));
+ if(data) { int rc=ble_gatts_notify_custom(active_connection,detector_handle,data);
+  if(rc)ESP_LOGW("SIDAM_BLE","Estado detector no enviado rc=%d",rc); }
+}
 static uint8_t address_type;
 static uint16_t status_handle;
-static uint16_t active_connection = BLE_HS_CONN_HANDLE_NONE;
 static bool subscribed;
 static bool test_pending;
 static unsigned test_sequence;
@@ -38,7 +66,7 @@ static void publish_state(void)
     if (!sidam_prealert_format(&prealert, now_ms(), value, sizeof(value))) return;
     if (!strcmp(value, previous_snapshot)) return;
     strcpy(previous_snapshot, value);
-    ESP_LOGI(TAG, "Estado de ensayo %s", value);
+    ESP_LOGI(TAG, "Estado de prealerta %s", value);
     if (!subscribed || active_connection == BLE_HS_CONN_HANDLE_NONE) return;
     struct os_mbuf *message = ble_hs_mbuf_from_flat(value, strlen(value));
     if (message) {
@@ -48,11 +76,21 @@ static void publish_state(void)
 }
 static void update_state(struct ble_npl_event *event)
 {
-    publish_state();
-    if (prealert.phase == SIDAM_PRE || prealert.phase == SIDAM_CANCELLED) {
-        int rc = ble_npl_callout_reset(&state_callout, ble_npl_time_ms_to_ticks32(250));
-        if (rc) ESP_LOGE(TAG, "No se pudo programar seguimiento rc=%d", rc);
+    detector_message_t message;
+    bool enabled;uint32_t generation;
+    sidam_ble_detector_config(&enabled,&generation);
+    while(xQueueReceive(detector_queue,&message,0)==pdTRUE) {
+        if(!enabled || message.generation!=generation)continue;
+        if(detector_stage!=message.stage){detector_stage=message.stage;notify_detector();}
+        if(message.trigger) {
+            if(sidam_prealert_trigger(&prealert,now_ms()))
+                ESP_LOGW(TAG,"Patron experimental del sensor: inicia prealerta D");
+            else ESP_LOGI(TAG,"Patron ignorado: ya existe un ensayo activo");
+        }
     }
+    publish_state();
+    int rc=ble_npl_callout_reset(&state_callout,ble_npl_time_ms_to_ticks32(100));
+    if(rc)ESP_LOGE(TAG,"Seguimiento detenido rc=%d",rc);
 }
 static int gap_event(struct ble_gap_event *event, void *arg);
 
@@ -84,6 +122,17 @@ static int write_command(uint16_t connection, uint16_t attribute,
         return BLE_ATT_ERR_UNLIKELY;
     if (memchr(command, 0, length)) return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
     if (!subscribed || connection != active_connection) return BLE_ATT_ERR_UNLIKELY;
+    if(!strcmp(command,"ARM") || !strcmp(command,"DISARM")) {
+        bool enable=!strcmp(command,"ARM");
+        sidam_prealert_update(&prealert,now_ms());
+        if(enable && prealert.phase!=SIDAM_WATCH)return BLE_ATT_ERR_UNLIKELY;
+        taskENTER_CRITICAL(&config_lock);
+        detector_enabled=enable;detector_generation++;
+        taskEXIT_CRITICAL(&config_lock);
+        detector_stage=enable?DET_CAL:DET_OFF;
+        ESP_LOGI(TAG,"Detector solicitado %s",enable?"CAL":"OFF");
+        notify_detector();return 0;
+    }
     if (test_pending && !strcmp(command, "SIM")) return BLE_ATT_ERR_UNLIKELY;
     if (strcmp(command, "TEST")) {
         sidam_prealert_update(&prealert, now_ms());
@@ -114,12 +163,16 @@ static int write_command(uint16_t connection, uint16_t attribute,
 static int read_status(uint16_t connection, uint16_t attribute,
                        struct ble_gatt_access_ctxt *ctxt, void *arg)
 {
-    // Diagnóstico de enlace, no estado de detección ni alarma real.
+    // Estado vigente, con prefijo S para simulación y D para patrón del sensor.
     char status[20];
     if (!sidam_prealert_format(&prealert, now_ms(), status, sizeof(status)))
         return BLE_ATT_ERR_UNLIKELY;
     return os_mbuf_append(ctxt->om, status, strlen(status)) == 0
            ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
+}
+static int read_detector(uint16_t c,uint16_t a,struct ble_gatt_access_ctxt *ctxt,void *arg) {
+ char value[20];snprintf(value,sizeof(value),"R:%s",sidam_detector_name(detector_stage));
+ return os_mbuf_append(ctxt->om,value,strlen(value))==0?0:BLE_ATT_ERR_INSUFFICIENT_RES;
 }
 static const struct ble_gatt_svc_def services[] = {
     {.type = BLE_GATT_SVC_TYPE_PRIMARY, .uuid = &service_uuid.u,
@@ -128,7 +181,10 @@ static const struct ble_gatt_svc_def services[] = {
          .flags = BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_NOTIFY,
          .val_handle = &status_handle},
         {.uuid = &command_uuid.u, .access_cb = write_command,
-         .flags = BLE_GATT_CHR_F_WRITE}, {0}}}, {0}
+         .flags = BLE_GATT_CHR_F_WRITE},
+        {.uuid=&detector_uuid.u,.access_cb=read_detector,
+         .flags=BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_NOTIFY,
+         .val_handle=&detector_handle}, {0}}}, {0}
 };
 static void advertise(void)
 {
@@ -163,12 +219,13 @@ static int gap_event(struct ble_gap_event *event, void *arg)
     case BLE_GAP_EVENT_DISCONNECT:
         ESP_LOGI(TAG, "Desconexion reason=%d", event->disconnect.reason);
         active_connection = BLE_HS_CONN_HANDLE_NONE;
-        subscribed = false;
+        subscribed = false;detector_subscribed=false;
         test_pending = false;
         ble_npl_callout_stop(&test_callout);
         advertise();
         break;
     case BLE_GAP_EVENT_SUBSCRIBE:
+        if(event->subscribe.attr_handle==detector_handle)detector_subscribed=event->subscribe.cur_notify;
         if (event->subscribe.attr_handle == status_handle) {
             subscribed = event->subscribe.cur_notify;
             if (!subscribed) {
@@ -189,6 +246,7 @@ static void on_sync(void)
     if (!rc) rc = ble_hs_id_infer_auto(0, &address_type);
     if (rc) { ESP_LOGE(TAG, "Direccion BLE rc=%d", rc); return; }
     advertise();
+    update_state(NULL);
 }
 static void host_task(void *arg)
 {
@@ -197,6 +255,8 @@ static void host_task(void *arg)
 }
 esp_err_t sidam_ble_start(void)
 {
+    detector_queue=xQueueCreate(16,sizeof(detector_message_t));
+    if(!detector_queue)return ESP_ERR_NO_MEM;
     esp_err_t err = nvs_flash_init();
     if (err != ESP_OK) return err; // No borrar NVS automaticamente.
     err = nimble_port_init();

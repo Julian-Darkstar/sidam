@@ -1,0 +1,1 @@
+Integracion logica con entradas sinteticas: secuencia unica -> D:1:PRE:15 -> CANCEL:1 -> D:1:CANCEL:0.

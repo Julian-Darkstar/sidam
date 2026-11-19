@@ -11,6 +11,12 @@ public class ProtocolCheck {
   String[] badStates={"S:0:PRE:15","S:1:PRE:0","S:1:PRE:16","S:1:ALERT:1","S:1:WATCH:3","S:0:CANCEL:0","S:1:BAD:0","S:1000000:PRE:1","S:1:PRE:1\n"};
   for(String s:states)if(PrealertState.parse(s.getBytes(StandardCharsets.US_ASCII))==null)throw new AssertionError(s);
   for(String s:badStates)if(PrealertState.parse(s.getBytes(StandardCharsets.US_ASCII))!=null)throw new AssertionError(s);
+  String[] detected={"D:1:PRE:15","D:1:ALERT:0","D:999999:WATCH:0"};
+  String[] badDetected={"D:0:WATCH:0","D:1:PRE:0","D:1:CANCEL:1"};
+  for(String s:detected){PrealertState state=PrealertState.parse(s.getBytes(StandardCharsets.US_ASCII));if(state==null || !state.fromDetector)throw new AssertionError(s);}
+  for(String s:badDetected)if(PrealertState.parse(s.getBytes(StandardCharsets.US_ASCII))!=null)throw new AssertionError(s);
+  if(PrealertState.parse("S:1:PRE:15".getBytes(StandardCharsets.US_ASCII)).fromDetector)throw new AssertionError("Origen simulado");
+  System.out.println("6 casos de origen D y comprobacion de origen S correctos.");
   System.out.println("14 casos de estado correctos; rangos, fases e identificadores validados.");
   System.out.println("11 casos de protocolo correctos; solo eventos de prueba reconocidos activan la ruta de audio.");
  }

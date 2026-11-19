@@ -25,5 +25,14 @@ int main(void) {
  assert(sidam_prealert_command(&s,"RESET:2",35002));assert(s.phase==SIDAM_WATCH);
  assert(!sidam_prealert_format(&s,35003,value,3));
  s.id=999999; assert(sidam_prealert_command(&s,"SIM",40000));assert(s.id==1);
+ sidam_prealert_t sensor={0};
+ assert(sidam_prealert_trigger(&sensor,100));
+ assert(sensor.detector_source);
+ assert(sidam_prealert_format(&sensor,100,value,sizeof(value)) && !strcmp(value,"D:1:PRE:15"));
+ assert(!sidam_prealert_trigger(&sensor,101));
+ assert(sidam_prealert_command(&sensor,"CANCEL:1",200));
+ sidam_prealert_update(&sensor,2200);
+ assert(sidam_prealert_command(&sensor,"SIM",2300));assert(!sensor.detector_source);
+ puts("Origen sensor y simulacion separados correctamente.");
  puts("Maquina de estados: inicio, plazo, cancelacion, reintento, ID obsoleto y reinicio correctos.");
 }

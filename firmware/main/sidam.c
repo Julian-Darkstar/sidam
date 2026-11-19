@@ -11,11 +11,45 @@
 // GPIO propuestos: comprobar las etiquetas de la placa antes de conectar.
 #define SDA_GPIO 4
 #define SCL_GPIO 5
-#define PERIOD_MS 20
+#define PERIOD_MS 10
 #define ALPHA 0.2f
 static const char *TAG = "SIDAM";
 static i2c_master_dev_handle_t imu;
 
+static void detector_step(const float *sample,uint64_t ms)
+{
+    static sidam_detector_t detector;
+    static uint32_t previous_generation=UINT32_MAX;
+    static uint64_t last_valid;
+    static detector_stage_t sent_stage=DET_OFF;
+    static bool pending_trigger,queue_warned;
+    bool enabled;uint32_t generation;
+    sidam_ble_detector_config(&enabled,&generation);
+    if(generation!=previous_generation) {
+        sidam_detector_reset(&detector);pending_trigger=false;queue_warned=false;
+        previous_generation=generation;last_valid=ms;sent_stage=DET_OFF;
+    }
+    if(!enabled)return;
+    if(sample) {
+        bool calibrated=detector.calibrated;
+        pending_trigger|=sidam_detector_feed(&detector,sample,ms);
+        last_valid=ms;
+        if(!calibrated && detector.calibrated)
+            ESP_LOGI(TAG,"Sesgo giro estimado: %.4f %.4f %.4f grados/s",
+                     (double)detector.bias[0],(double)detector.bias[1],(double)detector.bias[2]);
+    }else if(ms-last_valid>100 && detector.stage!=DET_GAP) {
+        sidam_detector_gap(&detector);pending_trigger=false;
+    }
+    if(pending_trigger || detector.stage!=sent_stage) {
+        if(sidam_ble_detector_report(generation,detector.stage,pending_trigger)) {
+            ESP_LOGI(TAG,"Detector %s%s",sidam_detector_name(detector.stage),
+                     pending_trigger?"; patron experimental completo":"");
+            sent_stage=detector.stage;pending_trigger=false;queue_warned=false;
+        }else if(!queue_warned) {
+            ESP_LOGW(TAG,"Cola detector ocupada; se reintentara publicar");queue_warned=true;
+        }
+    }
+}
 static esp_err_t read_regs(uint8_t reg, uint8_t *out, size_t len)
 {
     return i2c_master_transmit_receive(imu, &reg, 1, out, len, 100);
@@ -74,9 +108,9 @@ static esp_err_t init_imu(void)
     const uint8_t settings[][2] = {
         {0x6B, 0x01}, {0x6C, 0x00},
         {0x1A, 0x03}, // DLPF de giro; en MPU6050 también configura aceleración.
-        {0x19, 19},   // 1 kHz / (1 + 19) = 50 Hz.
-        {0x1B, 0x00}, // +/-250 grados/s, 131 LSB/(grado/s).
-        {0x1C, 0x00}, // +/-2 g, 16384 LSB/g.
+        {0x19, 9},    // 1 kHz / (1 + 9) = 100 Hz.
+        {0x1B, 0x10}, // +/-1000 grados/s, 32.8 LSB/(grado/s).
+        {0x1C, 0x10}, // +/-8 g, 4096 LSB/g.
     };
     for (size_t i = 0; i < sizeof(settings)/sizeof(settings[0]); ++i) {
         if ((err = write_reg(settings[i][0], settings[i][1])) != ESP_OK) return err;
@@ -110,11 +144,13 @@ void app_main(void)
         return;
     }
     ESP_ERROR_CHECK(sidam_ble_start());
+    ESP_LOGI(TAG,"Adquisicion 100 Hz nominales; +/-8 g, +/-1000 grados/s; detector OFF hasta ARM");
     puts("t_ms,ax_raw,ay_raw,az_raw,gx_raw,gy_raw,gz_raw,ax_g,ay_g,az_g,gx_dps,gy_dps,gz_dps,ax_f_g,ay_f_g,az_f_g,gx_f_dps,gy_f_dps,gz_f_dps");
     float filtered[6] = {0};
     bool first = true;
     TickType_t wake = xTaskGetTickCount();
     while (true) {
+        bool delivered=false;
         // INT_STATUS DATA_RDY evita publicar dos veces la misma muestra.
         uint8_t status;
         err = read_regs(0x3A, &status, 1);
@@ -127,10 +163,12 @@ void app_main(void)
                 for (int i = 0; i < 6; ++i) {
                     int offset = i < 3 ? i * 2 : (i + 1) * 2; // omitir temperatura
                     raw[i] = signed_word(bytes + offset);
-                    scaled[i] = raw[i] / (i < 3 ? 16384.0f : 131.0f);
+                    scaled[i] = raw[i] / (i < 3 ? 4096.0f : 32.8f);
                     filtered[i] = first ? scaled[i] : ALPHA * scaled[i] + (1 - ALPHA) * filtered[i];
                 }
                 first = false;
+                detector_step(scaled,(uint64_t)(esp_timer_get_time()/1000));
+                delivered=true;
                 printf("%lld", (long long)(esp_timer_get_time()/1000));
                 for (int i = 0; i < 6; ++i) printf(",%d", raw[i]);
                 for (int i = 0; i < 6; ++i) printf(",%.5f", (double)scaled[i]);
@@ -138,6 +176,7 @@ void app_main(void)
                 putchar('\n');
             }
         }
+        if(!delivered)detector_step(NULL,(uint64_t)(esp_timer_get_time()/1000));
         if (err != ESP_OK) {
             ESP_LOGW(TAG, "Lectura omitida: %s", esp_err_to_name(err));
             first = true; // no arrastrar el filtro tras un intervalo sin datos

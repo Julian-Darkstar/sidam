@@ -1,0 +1,2 @@
+Origen sensor y simulacion separados correctamente.
+Maquina de estados: inicio, plazo, cancelacion, reintento, ID obsoleto y reinicio correctos.
