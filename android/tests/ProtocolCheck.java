@@ -1,4 +1,5 @@
 import mx.edu.sidam.EventProtocol;
+import mx.edu.sidam.PrealertState;
 import java.nio.charset.StandardCharsets;
 public class ProtocolCheck {
  public static void main(String[] args) {
@@ -6,6 +7,11 @@ public class ProtocolCheck {
   String[] invalid={"LINK_READY","TEST_EVENT:","TEST_EVENT:-1","TEST_EVENT:1000000","TEST_EVENT:2\n","ALERT"," TEST_EVENT:1","TEST_EVENT:1abc"};
   for(String s:valid)if(EventProtocol.parse(s.getBytes(StandardCharsets.US_ASCII))==null)throw new AssertionError(s);
   for(String s:invalid)if(EventProtocol.parse(s.getBytes(StandardCharsets.US_ASCII))!=null)throw new AssertionError(s);
+  String[] states={"S:0:WATCH:0","S:1:PRE:15","S:1:PRE:1","S:1:CANCEL:0","S:999999:ALERT:0"};
+  String[] badStates={"S:0:PRE:15","S:1:PRE:0","S:1:PRE:16","S:1:ALERT:1","S:1:WATCH:3","S:0:CANCEL:0","S:1:BAD:0","S:1000000:PRE:1","S:1:PRE:1\n"};
+  for(String s:states)if(PrealertState.parse(s.getBytes(StandardCharsets.US_ASCII))==null)throw new AssertionError(s);
+  for(String s:badStates)if(PrealertState.parse(s.getBytes(StandardCharsets.US_ASCII))!=null)throw new AssertionError(s);
+  System.out.println("14 casos de estado correctos; rangos, fases e identificadores validados.");
   System.out.println("11 casos de protocolo correctos; solo eventos de prueba reconocidos activan la ruta de audio.");
  }
 }

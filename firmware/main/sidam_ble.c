@@ -1,4 +1,6 @@
 #include "sidam_ble.h"
+#include "sidam_prealert.h"
+#include "esp_timer.h"
 #include <string.h>
 #include <stdio.h>
 #include "nimble/nimble_npl.h"
@@ -25,6 +27,33 @@ static bool test_pending;
 static unsigned test_sequence;
 static struct ble_npl_callout test_callout;
 static const char *TAG = "SIDAM_BLE";
+// Estado y temporizadores se usan únicamente en la cola del host BLE.
+static sidam_prealert_t prealert;
+static struct ble_npl_callout state_callout;
+static char previous_snapshot[20];
+static uint64_t now_ms(void) { return (uint64_t)(esp_timer_get_time()/1000); }
+static void publish_state(void)
+{
+    char value[20];
+    if (!sidam_prealert_format(&prealert, now_ms(), value, sizeof(value))) return;
+    if (!strcmp(value, previous_snapshot)) return;
+    strcpy(previous_snapshot, value);
+    ESP_LOGI(TAG, "Estado de ensayo %s", value);
+    if (!subscribed || active_connection == BLE_HS_CONN_HANDLE_NONE) return;
+    struct os_mbuf *message = ble_hs_mbuf_from_flat(value, strlen(value));
+    if (message) {
+        int rc = ble_gatts_notify_custom(active_connection, status_handle, message);
+        if (rc) ESP_LOGW(TAG, "Estado no enviado rc=%d; consultar mediante READ", rc);
+    }
+}
+static void update_state(struct ble_npl_event *event)
+{
+    publish_state();
+    if (prealert.phase == SIDAM_PRE || prealert.phase == SIDAM_CANCELLED) {
+        int rc = ble_npl_callout_reset(&state_callout, ble_npl_time_ms_to_ticks32(250));
+        if (rc) ESP_LOGE(TAG, "No se pudo programar seguimiento rc=%d", rc);
+    }
+}
 static int gap_event(struct ble_gap_event *event, void *arg);
 
 // Ejecutado en la cola del host BLE, un segundo después de escribir TEST.
@@ -48,15 +77,30 @@ static void send_test_event(struct ble_npl_event *event)
 static int write_command(uint16_t connection, uint16_t attribute,
                          struct ble_gatt_access_ctxt *ctxt, void *arg)
 {
-    char command[4];
-    if (OS_MBUF_PKTLEN(ctxt->om) != sizeof(command))
-        return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
-    if (ble_hs_mbuf_to_flat(ctxt->om, command, sizeof(command), NULL))
+    char command[20] = {0};
+    uint16_t length = OS_MBUF_PKTLEN(ctxt->om);
+    if (!length || length >= sizeof(command)) return BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
+    if (ble_hs_mbuf_to_flat(ctxt->om, command, length, NULL))
         return BLE_ATT_ERR_UNLIKELY;
-    if (memcmp(command, "TEST", sizeof(command)))
-        return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
-    if (!subscribed || connection != active_connection || test_pending)
-        return BLE_ATT_ERR_UNLIKELY;
+    if (memchr(command, 0, length)) return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+    if (!subscribed || connection != active_connection) return BLE_ATT_ERR_UNLIKELY;
+    if (test_pending && !strcmp(command, "SIM")) return BLE_ATT_ERR_UNLIKELY;
+    if (strcmp(command, "TEST")) {
+        sidam_prealert_update(&prealert, now_ms());
+        sidam_prealert_t before = prealert;
+        if (!sidam_prealert_command(&prealert, command, now_ms())) {
+            publish_state();
+            return BLE_ATT_ERR_VALUE_NOT_ALLOWED;
+        }
+        if ((prealert.phase == SIDAM_PRE || prealert.phase == SIDAM_CANCELLED) &&
+            ble_npl_callout_reset(&state_callout, ble_npl_time_ms_to_ticks32(250))) {
+            prealert = before;
+            return BLE_ATT_ERR_INSUFFICIENT_RES;
+        }
+        publish_state();
+        return 0;
+    }
+    if (test_pending || prealert.phase != SIDAM_WATCH) return BLE_ATT_ERR_UNLIKELY;
     test_pending = true;
     ble_npl_time_t delay;
     if (ble_npl_time_ms_to_ticks(1000, &delay) ||
@@ -71,7 +115,9 @@ static int read_status(uint16_t connection, uint16_t attribute,
                        struct ble_gatt_access_ctxt *ctxt, void *arg)
 {
     // Diagnóstico de enlace, no estado de detección ni alarma real.
-    const char *status = "LINK_READY";
+    char status[20];
+    if (!sidam_prealert_format(&prealert, now_ms(), status, sizeof(status)))
+        return BLE_ATT_ERR_UNLIKELY;
     return os_mbuf_append(ctxt->om, status, strlen(status)) == 0
            ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
 }
@@ -157,6 +203,8 @@ esp_err_t sidam_ble_start(void)
     if (err != ESP_OK) return err;
     if (ble_npl_callout_init(&test_callout, nimble_port_get_dflt_eventq(),
                              send_test_event, NULL)) return ESP_FAIL;
+    if (ble_npl_callout_init(&state_callout, nimble_port_get_dflt_eventq(),
+                             update_state, NULL)) return ESP_FAIL;
     ble_hs_cfg.sync_cb = on_sync;
     ble_svc_gap_init();
     ble_svc_gatt_init();

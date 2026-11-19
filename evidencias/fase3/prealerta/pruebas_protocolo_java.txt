@@ -1,0 +1,2 @@
+14 casos de estado correctos; rangos, fases e identificadores validados.
+11 casos de protocolo correctos; solo eventos de prueba reconocidos activan la ruta de audio.

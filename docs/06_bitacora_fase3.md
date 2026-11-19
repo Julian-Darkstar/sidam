@@ -103,3 +103,13 @@ Preparamos un emblema personalizado de casco para SIDAM a solicitud del equipo. 
 ## 19 de noviembre de 2026 — práctica independiente de Bluetooth
 
 Elaboramos una práctica adicional sobre conexión BLE, lectura, escritura y notificaciones entre ESP32-C3 y Android, incluyendo app propia y audio de prueba. El documento de 14 páginas incorpora el logo aprobado, los fragmentos de código explicados y capturas reales. Se conserva en practicas/bluetooth/Practica_Bluetooth_ESP32_Android.docx. No modificamos el informe del anteproyecto; la integración final de fase 3 se realizará cuando estén terminadas sus funciones y pruebas.
+
+## 19 de noviembre de 2026 — prealerta controlada por la placa
+
+Implementamos una máquina de estados independiente para vigilancia, prealerta de ensayo, cancelación confirmada y alerta de prueba. La placa mide 15 segundos y valida el identificador al cancelar. El tiempo continúa sin conexión; la app consulta el estado al reconectar. No vinculamos aún el inicio con el sensor ni habilitamos llamadas. Las decisiones y el procedimiento de pruebas se encuentran en docs/08_prealerta_y_cancelacion.md.
+
+Actualizamos la app a 0.2 e incorporamos el logo aprobado. La interfaz presenta el tiempo informado por la placa y espera su confirmación para cancelar. Conservamos TEST como diagnóstico breve. Añadimos 14 casos de protocolo de estados en Java a los 11 casos previos; las pruebas C verifican límites, cancelación y reinicio de ensayo. Ambas compilaciones y la revisión Android Lint terminaron correctamente. La revisión visual y las transiciones físicas en el Xiaomi requieren evidencia nueva; las capturas anteriores acreditan la versión anterior.
+
+### Carga y comprobación serial del incremento de prealerta
+
+Cargamos fase-3-prealert-03 en la ESP32 conectada y la herramienta verificó el hash escrito. En una ventana posterior de cinco segundos recibimos 250 muestras válidas; intervalo mediano 20.0 ms y máximo 20.0 ms. Guardamos el registro, el resumen, las compilaciones y la carga en evidencias/fase3/prealerta/. El APK 0.2 está en entregables/SIDAM-fase3-prealerta-0.2.apk con huella SHA-256. No declaramos comprobadas todavía las transiciones físicas ni la cancelación desde el teléfono. El emulador disponible ya había fallado en la versión anterior; la nueva interfaz requiere revisión en el Xiaomi.

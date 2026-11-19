@@ -28,12 +28,16 @@ public class MainActivity extends Activity {
     private BluetoothAdapter adapter;
     private BluetoothLeScanner scanner;
     private BluetoothGatt gatt;
-    private BluetoothGattCharacteristic command;
+    private BluetoothGattCharacteristic command, stateCharacteristic;
+    private PrealertState currentState;
+    private boolean busy;
+    private int stateEpoch, operationEpoch;
+    private String soundingState="";
     private boolean ready, scanning, foreground;
     private int scanEpoch;
     private LinearLayout devices;
-    private TextView status, last, audioStatus, log;
-    private MaterialButton search, disconnect, test, silence;
+    private TextView status, last, audioStatus, log, stateText;
+    private MaterialButton search, disconnect, test, silence, simulate, cancel, reset, refresh;
     private MediaPlayer player;
     private AudioManager audio;
     private AudioFocusRequest focus;
@@ -58,13 +62,30 @@ public class MainActivity extends Activity {
         ScrollView scroll = new ScrollView(this);
         LinearLayout body = new LinearLayout(this); body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(24),dp(24),dp(24),dp(28)); scroll.addView(body); setContentView(scroll);
-        text(body,"SIDAM",32);
-        text(body,"Prueba de enlace y sonido",22);
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.sidam_logo);
+        logo.setContentDescription("Logo SIDAM con casco amarillo y negro");
+        LinearLayout.LayoutParams logoSize = new LinearLayout.LayoutParams(-1,dp(130));
+        logoSize.bottomMargin=dp(12); body.addView(logo,logoSize);
+        text(body,"Prealerta y cancelación de prueba",22);
         text(body,"Mantén esta pantalla abierta. Al salir, detenemos el sonido y desconectamos la placa. Esta versión no realiza llamadas.",16);
         status=text(body,"Sin conexión",20); status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        stateText=text(body,"Conecta la placa para consultar el estado del ensayo.",24);
+        stateText.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        cancel=button(body,"Estoy bien · cancelar prealerta",() -> {
+            if(currentState!=null)writeStateCommand("CANCEL:"+currentState.id);
+        });
+        cancel.setVisibility(View.GONE);
         search=button(body,"Buscar placa",this::permissionsAndSearch);
         devices=new LinearLayout(this); devices.setOrientation(LinearLayout.VERTICAL);body.addView(devices);
         disconnect=button(body,"Desconectar",() -> closeConnection("Desconectado por el usuario"));
+        simulate=button(body,"Iniciar prealerta de prueba",() -> writeStateCommand("SIM"));
+        reset=button(body,"Finalizar ensayo y volver a vigilancia",() -> {
+            if(currentState!=null)writeStateCommand("RESET:"+currentState.id);
+        });
+        reset.setVisibility(View.GONE);
+        refresh=button(body,"Consultar estado de la placa",this::readState);
+        text(body,"La placa cuenta 15 segundos. Cancelar exige confirmación de la placa; perder la conexión no cancela el ensayo.",16);
         text(body,"Último evento",22);
         last=text(body,"Todavía no recibimos eventos de prueba.",18);
         last.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -89,7 +110,14 @@ public class MainActivity extends Activity {
     }
     private void updateButtons() {
         search.setEnabled(adapter!=null && gatt==null && !scanning);
-        disconnect.setEnabled(gatt!=null);test.setEnabled(ready);silence.setEnabled(player!=null);
+        disconnect.setEnabled(gatt!=null);
+        boolean watch=currentState!=null && currentState.phase.equals("WATCH");
+        test.setEnabled(ready && !busy && watch);silence.setEnabled(player!=null);
+        if(simulate!=null)simulate.setEnabled(ready && !busy && currentState!=null &&
+            (watch || currentState.phase.equals("CANCEL")));
+        if(cancel!=null)cancel.setEnabled(ready && !busy && currentState!=null && currentState.phase.equals("PRE"));
+        if(reset!=null)reset.setEnabled(ready && !busy && currentState!=null && currentState.phase.equals("ALERT"));
+        if(refresh!=null)refresh.setEnabled(ready && !busy);
     }
     private boolean permitted() {
         if(Build.VERSION.SDK_INT>=31) return checkSelfPermission(Manifest.permission.BLUETOOTH_SCAN)==PackageManager.PERMISSION_GRANTED
@@ -146,7 +174,7 @@ public class MainActivity extends Activity {
         scanning=false;scanEpoch++;if(search!=null)updateButtons();
     }
     private void connect(BluetoothDevice device) {
-        stopScan();devices.removeAllViews();events.clear();
+        stopScan();devices.removeAllViews();events.clear();currentState=null;soundingState="";busy=false;
         status.setText("Conectando…");record("Iniciamos conexión a SIDAM-F3");
         try {gatt=device.connectGatt(this,false,callback,BluetoothDevice.TRANSPORT_LE);}
         catch(SecurityException ex){status.setText("Falta permiso de conexión Bluetooth.");return;}
@@ -167,6 +195,7 @@ public class MainActivity extends Activity {
                 BluetoothGattService service=g.getService(SERVICE);
                 if(code!=BluetoothGatt.GATT_SUCCESS || service==null){closeConnection("El servicio SIDAM no está disponible.");return;}
                 BluetoothGattCharacteristic state=service.getCharacteristic(STATUS);
+                stateCharacteristic=state;
                 command=service.getCharacteristic(COMMAND);
                 BluetoothGattDescriptor descriptor=state==null?null:state.getDescriptor(CCCD);
                 if(state==null || command==null || descriptor==null || (state.getProperties()&BluetoothGattCharacteristic.PROPERTY_NOTIFY)==0){closeConnection("Actualiza el firmware: faltan notificaciones o comandos.");return;}
@@ -182,7 +211,7 @@ public class MainActivity extends Activity {
         @Override public void onDescriptorWrite(BluetoothGatt g,BluetoothGattDescriptor d,int code){main.post(() -> {
             if(g!=gatt || !CCCD.equals(d.getUuid()))return;
             if(code!=BluetoothGatt.GATT_SUCCESS){closeConnection("La placa no aceptó la suscripción.");return;}
-            ready=true;status.setText("Conectado · avisos activados");record("Suscripción confirmada");updateButtons();
+            ready=true;status.setText("Conectado · avisos activados");record("Suscripción confirmada");updateButtons();readState();
         });}
         @Override public void onCharacteristicChanged(BluetoothGatt g,BluetoothGattCharacteristic c,byte[] value){
             if(STATUS.equals(c.getUuid()))main.post(() -> receive(g,value));
@@ -190,37 +219,100 @@ public class MainActivity extends Activity {
         @SuppressWarnings("deprecation") @Override public void onCharacteristicChanged(BluetoothGatt g,BluetoothGattCharacteristic c){
             if(Build.VERSION.SDK_INT<33 && STATUS.equals(c.getUuid())){byte[] v=c.getValue();if(v!=null){byte[] copy=v.clone();main.post(() -> receive(g,copy));}}
         }
+        @Override public void onCharacteristicRead(BluetoothGatt g,BluetoothGattCharacteristic c,byte[] value,int code){
+            main.post(() -> completeRead(g,value,code));
+        }
+        @SuppressWarnings("deprecation") @Override public void onCharacteristicRead(BluetoothGatt g,BluetoothGattCharacteristic c,int code){
+            if(Build.VERSION.SDK_INT<33){byte[] value=c.getValue();main.post(() -> completeRead(g,value,code));}
+        }
         @Override public void onCharacteristicWrite(BluetoothGatt g,BluetoothGattCharacteristic c,int code){main.post(() -> {
             if(g!=gatt)return;
-            record(code==BluetoothGatt.GATT_SUCCESS?"TEST aceptado; esperando aviso":"La escritura TEST falló ("+code+")");
-            test.setEnabled(ready);
+            record(code==BluetoothGatt.GATT_SUCCESS?"Comando aceptado; consultamos estado":"La placa rechazó el comando ("+code+"). Consultamos estado vigente.");
+            busy=false;updateButtons();readState();
         });}
     };
-    private void requestTest() {
-        if(!ready || gatt==null || command==null)return;
-        byte[] bytes="TEST".getBytes(StandardCharsets.US_ASCII);boolean queued;
+    private void requestTest() { writeStateCommand("TEST"); }
+    private void writeStateCommand(String value) {
+        if(!ready || busy || gatt==null || command==null)return;
+        byte[] bytes=value.getBytes(StandardCharsets.US_ASCII);boolean queued;
         try {
-        if(Build.VERSION.SDK_INT>=33)queued=gatt.writeCharacteristic(command,bytes,BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT)==BluetoothStatusCodes.SUCCESS;
-        else {command.setWriteType(BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT);command.setValue(bytes);queued=gatt.writeCharacteristic(command);}
-        } catch(SecurityException ex){closeConnection("Se perdió el permiso Bluetooth.");return;}
-        if(queued){test.setEnabled(false);record("Solicitamos evento de prueba");
-            BluetoothGatt current=gatt;main.postDelayed(() -> {if(gatt==current && ready)test.setEnabled(true);},4000);
-        }else record("No pudimos escribir TEST. Vuelve a intentar.");
+            if(Build.VERSION.SDK_INT>=33)queued=gatt.writeCharacteristic(command,bytes,BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT)==BluetoothStatusCodes.SUCCESS;
+            else {command.setWriteType(BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT);command.setValue(bytes);queued=gatt.writeCharacteristic(command);}
+        }catch(SecurityException ex){closeConnection("Se perdió el permiso Bluetooth.");return;}
+        if(queued){busy=true;updateButtons();record("Enviamos "+value+"; esperamos respuesta de la placa");operationTimeout();}
+        else record("No pudimos enviar el comando. Vuelve a intentar.");
+    }
+    private void operationTimeout() {
+        BluetoothGatt expected=gatt;int token=++operationEpoch;
+        main.postDelayed(() -> {if(gatt==expected && busy && token==operationEpoch)closeConnection("La placa no respondió. Reconecta para consultar el estado vigente.");},6000);
+    }
+    private void readState() {
+        if(!ready || busy || gatt==null || stateCharacteristic==null)return;
+        try {
+            if(gatt.readCharacteristic(stateCharacteristic)){busy=true;updateButtons();operationTimeout();}
+            else record("No pudimos consultar estado; vuelve a intentar.");
+        }catch(SecurityException ex){closeConnection("Se perdió el permiso Bluetooth.");}
+    }
+    private void completeRead(BluetoothGatt g,byte[] value,int code) {
+        if(g!=gatt)return;
+        busy=false;updateButtons();
+        if(code==BluetoothGatt.GATT_SUCCESS && value!=null)receive(g,value);
+        else record("No pudimos leer el estado de la placa ("+code+")");
     }
     private void receive(BluetoothGatt source,byte[] value) {
         if(source!=gatt || !foreground)return;
+        PrealertState snapshot=PrealertState.parse(value);
+        if(snapshot!=null){applyState(snapshot);return;}
         String event=EventProtocol.parse(value);
-        if(event==null){record("Mensaje no reconocido; no activamos sonido");return;}
+        if(event==null){
+            if(new String(value,StandardCharsets.US_ASCII).equals("LINK_READY"))
+                closeConnection("Esta app requiere el firmware de prealerta versión 03.");
+            else record("Mensaje no reconocido; no activamos sonido");return;
+        }
         if(!events.add(event)){record("Evento repetido ignorado: "+event);return;}
         if(events.size()>1000){events.clear();events.add(event);}
-        last.setText("Evento de prueba recibido\n"+event);record("Recibimos "+event);playSound("Aviso de prueba recibido");
+        last.setText("Evento de prueba recibido\n"+event);record("Recibimos "+event);
+        if(currentState==null || currentState.phase.equals("WATCH"))playSound("Aviso de prueba recibido");
+    }
+    private void applyState(PrealertState next) {
+        currentState=next;int epoch=++stateEpoch;
+        String key=next.id+":"+next.phase;
+        boolean changed=!key.equals(soundingState);
+        cancel.setVisibility(next.phase.equals("PRE")?View.VISIBLE:View.GONE);
+        reset.setVisibility(next.phase.equals("ALERT")?View.VISIBLE:View.GONE);
+        switch(next.phase) {
+        case "PRE":
+            stateText.setText("Prealerta de prueba\n¿Estás bien? Quedan "+next.seconds+" segundos");
+            if(changed)playSound("Prealerta de ensayo",true);
+            // La falta de avisos no equivale a vencimiento ni a cancelación.
+            main.postDelayed(() -> {
+                if(foreground && gatt!=null && epoch==stateEpoch){
+                    stopSound();stateText.setText("El estado dejó de actualizarse. Consulta la placa.");readState();
+                }
+            },3500);
+            break;
+        case "CANCEL":
+            stopSound();stateText.setText("Cancelación confirmada por la placa");break;
+        case "ALERT":
+            if(changed){stopSound();playSound("Plazo agotado en el ensayo");}
+            stateText.setText("Alerta de prueba confirmada\nEl plazo terminó. No se realizó ninguna llamada.");break;
+        default:
+            if(changed)stopSound();stateText.setText("Vigilancia de ensayo\nPuedes iniciar una prealerta de prueba.");break;
+        }
+        soundingState=key;
+        if(changed)record("Estado de la placa: "+next.phase+" · ensayo "+next.id);
+        updateButtons();
     }
     private void closeConnection(String reason) {
-        ready=false;command=null;BluetoothGatt old=gatt;gatt=null;
+        ready=false;busy=false;operationEpoch++;command=null;stateCharacteristic=null;BluetoothGatt old=gatt;gatt=null;
+        currentState=null;stateEpoch++;soundingState="";
+        if(cancel!=null)cancel.setVisibility(View.GONE);if(reset!=null)reset.setVisibility(View.GONE);
+        if(stateText!=null)stateText.setText("Sin estado actualizado. El ensayo en la placa puede continuar; reconecta para consultarlo.");
         if(old!=null){try{old.disconnect();}catch(SecurityException ignored){}try{old.close();}catch(SecurityException ignored){}}
         stopSound();status.setText(reason);updateButtons();record(reason);
     }
-    private void playSound(String reason) {
+    private void playSound(String reason) { playSound(reason,false); }
+    private void playSound(String reason, boolean loop) {
         stopSound();if(!foreground)return;
         AudioAttributes attr=new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
         focus=new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(attr)
@@ -230,7 +322,7 @@ public class MainActivity extends Activity {
             player=MediaPlayer.create(this,mx.edu.sidam.R.raw.aviso,attr,0);
             if(player==null)throw new IllegalStateException("Sin reproductor");
             player.setOnCompletionListener(p -> stopSound());player.setOnErrorListener((p,w,e)->{stopSound();audioStatus.setText("No pudimos reproducir el sonido.");return true;});
-            player.start();audioStatus.setText(reason+" · sonido de 4 segundos");updateButtons();
+            player.setLooping(loop);player.start();audioStatus.setText(loop?reason:reason+" · sonido de 4 segundos");updateButtons();
             record("Iniciamos audio de prueba; salida elegida por Android");
         }catch(RuntimeException ex){stopSound();audioStatus.setText("No pudimos reproducir el sonido.");}
     }

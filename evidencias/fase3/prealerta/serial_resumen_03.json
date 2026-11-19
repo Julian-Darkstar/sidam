@@ -1,0 +1,7 @@
+{
+  "muestras_validas": 250,
+  "ventana_s": 5,
+  "intervalo_mediano_ms": 20.0,
+  "intervalo_maximo_ms": 20.0,
+  "alcance": "Adquisicion serial posterior a carga; prealerta y cancelacion fisicas pendientes en Xiaomi."
+}

@@ -1,4 +1,12 @@
-# SIDAM Android — primera aplicación de pruebas
+# SIDAM Android — aplicaciones de pruebas
+
+## Versión vigente 0.2
+
+Incluye prealerta de ensayo y cancelación confirmada por la ESP32. Requiere firmware fase-3-prealert-03. Consultar [procedimiento de prealerta](../docs/08_prealerta_y_cancelacion.md) para los nuevos controles y pruebas. Al conectar lee S:n:estado:segundos. Conserva el evento TEST anterior, disponible en vigilancia. El logo aprobado aparece en el encabezado y el icono. Las transiciones físicas de esta versión se mantienen pendientes hasta recibir evidencia del Xiaomi.
+
+## Antecedente de la versión 0.1
+
+El procedimiento siguiente describe la prueba inicial de enlace y sonido que ya comprobamos; sus capturas y APK se conservan como historial.
 
 Aplicación nativa para comprobar el enlace Bluetooth y un aviso sonoro con el firmware fase-3-notify-02. Teléfono de referencia: Xiaomi 12 Lite con Android 14. No solicita acceso a contactos ni permisos de llamada; no realiza llamadas, no detecta accidentes y no envía mensajes.
 

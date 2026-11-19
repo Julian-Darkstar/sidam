@@ -1,0 +1,1 @@
+Maquina de estados: inicio, plazo, cancelacion, reintento, ID obsoleto y reinicio correctos.
