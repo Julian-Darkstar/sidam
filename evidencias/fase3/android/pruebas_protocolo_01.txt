@@ -1,0 +1,1 @@
+11 casos de protocolo correctos; solo eventos de prueba reconocidos activan la ruta de audio.

@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Sidam" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#285D50</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#193E35</item>
+    </style>
+</resources>

@@ -1,0 +1,156 @@
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/build.gradle:5: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+    defaultConfig { applicationId 'mx.edu.sidam'; minSdk 26; targetSdk 34; versionCode 1; versionName '0.1-fase3' }
+                                                             ~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application or sdk runs on a version of Android that is more
+   recent than your targetSdkVersion specifies that it has been tested with,
+   various compatibility modes kick in. This ensures that your application
+   continues to work, but it may look out of place. For example, if the
+   targetSdkVersion is less than 14, your app may get an option button in the
+   UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/AndroidManifest.xml:6: Warning: Attribute usesPermissionFlags is only used in API level 31 and higher (current min is 26) [UnusedAttribute]
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/build.gradle:8: Warning: A newer version of com.google.android.material:material than 1.12.0 is available: 1.14.0 [GradleDependency]
+dependencies { implementation 'com.google.android.material:material:1.12.0' }
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/AndroidManifest.xml:8: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+    <application android:icon="@drawable/ic_sidam" android:theme="@style/Theme.Sidam" android:label="SIDAM · Pruebas" android:allowBackup="false" android:supportsRtl="true">
+                                                                                                                                           ~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:100: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        if(adapter==null) { status.setText("Este dispositivo no dispone de Bluetooth.");return; }
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:106: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            status.setText("Activa Bluetooth y vuelve a buscar.");
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:108: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            catch(SecurityException ex){status.setText("Falta permiso para activar Bluetooth.");} return;
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:116: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            else status.setText("Necesitamos permiso para dispositivos cercanos. Puedes concederlo en los ajustes de la app.");
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:126: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                status.setText("Placa encontrada. Selecciona la que deseas conectar.");
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:130: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            main.post(() -> {stopScan();status.setText("No pudimos buscar ("+code+"). Espera y vuelve a intentar.");});
+                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:130: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            main.post(() -> {stopScan();status.setText("No pudimos buscar ("+code+"). Espera y vuelve a intentar.");});
+                                                       ~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:130: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            main.post(() -> {stopScan();status.setText("No pudimos buscar ("+code+"). Espera y vuelve a intentar.");});
+                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:135: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        if(scanner==null){status.setText("Bluetooth no está disponible. Actívalo y vuelve a intentar.");return;}
+                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:136: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        scanning=true;int epoch=++scanEpoch;status.setText("Buscando SIDAM-F3 durante 12 segundos…");updateButtons();
+                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:142: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        } catch(SecurityException|IllegalStateException ex){stopScan();status.setText("No pudimos iniciar la búsqueda. Revisa Bluetooth y permisos.");}
+                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:150: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        status.setText("Conectando…");record("Iniciamos conexión a SIDAM-F3");
+                       ~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:152: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        catch(SecurityException ex){status.setText("Falta permiso de conexión Bluetooth.");return;}
+                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:161: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                if(state==BluetoothProfile.STATE_CONNECTED){status.setText("Conectado. Preparando recepción…");try { if(!g.discoverServices())closeConnection("No pudimos consultar los servicios."); } catch(SecurityException ex){closeConnection("Se perdió el permiso Bluetooth.");}}
+                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:185: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            ready=true;status.setText("Conectado · avisos activados");record("Suscripción confirmada");updateButtons();
+                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:216: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        last.setText("Evento de prueba recibido\n"+event);record("Recibimos "+event);playSound("Aviso de prueba recibido");
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:228: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        if(audio.requestAudioFocus(focus)!=AudioManager.AUDIOFOCUS_REQUEST_GRANTED){audioStatus.setText("Android no concedió audio. El evento sí quedó en el registro.");return;}
+                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:232: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            player.setOnCompletionListener(p -> stopSound());player.setOnErrorListener((p,w,e)->{stopSound();audioStatus.setText("No pudimos reproducir el sonido.");return true;});
+                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:233: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            player.start();audioStatus.setText(reason+" · sonido de 4 segundos");updateButtons();
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:233: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            player.start();audioStatus.setText(reason+" · sonido de 4 segundos");updateButtons();
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:235: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        }catch(RuntimeException ex){stopSound();audioStatus.setText("No pudimos reproducir el sonido.");}
+                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/darkstar/LenguajesDeInterfaz/sidam/android/app/src/main/java/mx/edu/sidam/MainActivity.java:240: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        if(audioStatus!=null)audioStatus.setText("Sonido detenido");if(silence!=null)updateButtons();
+                                                 ~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+0 errors, 26 warnings

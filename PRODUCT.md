@@ -1,0 +1,13 @@
+# SIDAM
+
+## Platform
+android
+
+## Users and purpose
+Equipo académico que prueba el enlace de un sensor con un Xiaomi 12 Lite, Android 14. El sistema final prevé alertas y contacto de emergencia; este incremento solo prueba comunicación y audio.
+
+## Confirmed scope
+Una pantalla de pruebas en español, aprobada el 19 de noviembre de 2026: conexión, último evento y control para detener alarma. Firmware SIDAM-F3 probado con nRF Connect. No realizar llamadas en este incremento. Mantener el reporte y distinguir evidencia física de simulación.
+
+## Implementation
+Aplicación nativa Android; elegimos Java y Android Views como decisión de implementación para usar directamente las API BLE y facilitar lectura del código. Uso en primer plano; desconecta y detiene audio al salir. Fondo y funcionamiento con pantalla bloqueada quedan fuera de este incremento.

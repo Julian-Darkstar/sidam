@@ -67,3 +67,21 @@ Conservamos las capturas originales en evidencias/fase3/android_notify_evento_2_
 Esta evidencia completa la prueba positiva de notificaciones del segundo incremento. No permite medir el retardo de un segundo, pues no incluye marcas de tiempo precisas de escritura y recepción, ni demuestra estabilidad prolongada, reconexión, funcionamiento en segundo plano o rechazo de comandos inválidos. Esos ensayos continúan pendientes. El número 2 no implica pérdida del evento 1: las capturas aportadas documentan únicamente los eventos 2 y 3.
 
 Siguiente incremento propuesto: aplicación Android que se conecte al servicio y reciba estos eventos, inicialmente con señalización visual y audio de prueba. La detección física, la cancelación y las llamadas se verificarán por separado.
+
+## 19 de noviembre de 2026 — aplicación Android de primer plano
+
+Aprobamos una pantalla de pruebas en español y construimos una app nativa con Java y componentes Material. Busca el identificador del servicio SIDAM, permite elegir la placa y confirma la suscripción antes de habilitar TEST. Al recibir TEST_EVENT:n muestra el evento y reproduce cuatro segundos de sonido; podemos detenerlo manualmente. También permite probar el audio local, claramente identificado para no confundirlo con recepción Bluetooth.
+
+Mantenemos el funcionamiento en primer plano: al salir se detienen el audio, la búsqueda y la conexión. No implementamos llamadas, contactos, cancelación remota ni detección en este incremento. La ruta de audio depende de Android; la salida por intercomunicador requiere un ensayo físico separado.
+
+La compilación del APK de depuración fue correcta. Ejecutamos 11 casos de validación de mensajes (válidos e inválidos); los resultados fueron correctos. Estas pruebas no demuestran comunicación desde la app ni sonido audible en el Xiaomi. Conservamos las evidencias de nRF Connect por separado: acreditan el firmware, no esta aplicación.
+
+Utilizamos JDK 17 aislado para compatibilidad con Gradle 8.11.1 y Android Gradle Plugin 8.9.2. El SDK disponible incluye Android 35, suficiente para compilar con objetivo Android 14. La guía de uso y compilación se encuentra en android/README.md. Primer intento del emulador falló durante el arranque; reintentamos con gráficos simplificados, sin presentar capturas reconstruidas como evidencia.
+
+### Verificación de la aplicación y límites de la evidencia
+
+La revisión Android Lint terminó sin errores. Quedan avisos de compatibilidad con versiones futuras, textos por trasladar a recursos para traducción y actualización opcional de dependencias; conservamos el informe completo. Corregimos los errores de manejo de permisos antes de generar la entrega. Comprobamos que el manifiesto del APK no declara permisos de llamada, contactos ni Internet.
+
+No completamos la inspección visual en emulador: los intentos con el dispositivo virtual API 37 fallaron al arrancar o permanecieron fuera de línea, incluso con gráficos simplificados y sin aceleración. No generamos una imagen sustituta de la interfaz. La presentación, la conexión real y el audio se dejan pendientes de validar en el Xiaomi; este límite se comunicará al entregar el APK.
+
+El paquete de depuración local se entrega como entregables/SIDAM-fase3-pruebas-0.1.apk. Guardamos la huella SHA-256, resultados del protocolo y registros de compilación/Lint en evidencias/fase3/android/. El APK es un archivo generado y no se incluye en el historial de código; el proyecto Android y su lanzador Gradle permiten reconstruirlo. No cargamos cambios nuevos en la ESP32 para este incremento.

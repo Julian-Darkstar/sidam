@@ -16,3 +16,8 @@ informe/fase2_contenido_integrado.md
 
 .idf-venv/
 firmware/build-fase3/
+android/.gradle/
+android/**/build/
+android/local.properties
+
+entregables/*.apk
