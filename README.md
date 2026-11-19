@@ -77,3 +77,7 @@ Las imágenes guardadas durante captura en vivo pueden mostrar solo la ventana f
 Este repositorio documenta un prototipo educativo de fase 2. No constituye un dispositivo de seguridad validado.
 
 Ensayo físico suave: [procedimiento y parámetros](docs/11_ensayo_fisico_suave.md), firmware 06 y app 0.5.
+
+## Entrega de fase 3
+
+[Informe integrado](informe/fase3/SIDAM_Informe_Fases_2_y_3.docx) y [app Android 0.5](entregables/SIDAM-fase3-ensayo-fisico-0.5.apk). El APK es de pruebas, firmado para depuración y sin llamadas; funciona en primer plano. [Documento compartido](https://docs.google.com/document/d/1VrFIIseQZHrPw1isYGquEYo4Gi6WPzpArz0Bq-Bs8J8/edit). Las evidencias completas están en evidencias/fase3; los ensayos con datos ficticios y con sensor real se documentan por separado.

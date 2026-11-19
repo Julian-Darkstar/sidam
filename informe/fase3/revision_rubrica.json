@@ -1,0 +1,56 @@
+{
+  "fecha": "2026-11-19",
+  "documento": "Google Docs exportado después de edición",
+  "paginas": 44,
+  "apartados": {
+    "a Portada": {
+      "encabezado": "SIDAM Informe de avance Fases 2 y 3",
+      "paginas": [
+        1
+      ]
+    },
+    "b Planteamiento": {
+      "encabezado": "3.1 Planteamiento de la solución",
+      "paginas": [
+        31
+      ]
+    },
+    "c Elaboración": {
+      "encabezado": "3.2 Elaboración del sistema",
+      "paginas": [
+        32
+      ]
+    },
+    "d Revisión": {
+      "encabezado": "3.3 Revisión y plan de pruebas",
+      "paginas": [
+        37
+      ]
+    },
+    "e Experimentación": {
+      "encabezado": "3.4 Experimentación con un cliente BLE genérico",
+      "paginas": [
+        38
+      ]
+    },
+    "f Resultados": {
+      "encabezado": "3.5 Resultados e interpretación",
+      "paginas": [
+        41
+      ]
+    },
+    "g Conclusiones": {
+      "encabezado": "3.6 Conclusiones limitaciones y trabajo posterior",
+      "paginas": [
+        42
+      ]
+    },
+    "h Referencias": {
+      "encabezado": "Referencias bibliográficas",
+      "paginas": [
+        43
+      ]
+    }
+  },
+  "alcance": "Cobertura de los apartados de la rubrica, no garantia de calificacion ni validacion de accidentes."
+}
