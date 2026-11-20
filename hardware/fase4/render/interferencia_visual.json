@@ -2,20 +2,20 @@
   "ok": true,
   "path": "74c99d1f-4ef8-5af9-ba9d-fadc0068d9c4",
   "findings": [],
-  "summary": "OK SIDAM_visual_cerrado_NO_FABRICAR: no two parts share volume (46 parts at 1 pose, the boxes of 75 pairs met: 71 kept, 4 measured, in 4.82 s)",
+  "summary": "OK SIDAM_visual_cerrado_NO_FABRICAR: no two parts share volume (50 parts at 1 pose, the boxes of 83 pairs met: 37 apart, 31 kept, 15 measured, in 2.37 s)",
   "measurements": {
     "name": "SIDAM_visual_cerrado_NO_FABRICAR",
-    "parts": 46,
+    "parts": 50,
     "skipped": 0,
     "poses": [
       "as built"
     ],
     "pairs": {
-      "boxes_meet": 75,
-      "distinct": 75,
-      "kept": 71,
-      "apart": 0,
-      "measured": 4
+      "boxes_meet": 83,
+      "distinct": 83,
+      "kept": 31,
+      "apart": 37,
+      "measured": 15
     },
     "overlaps": [],
     "fits": [],
@@ -23,35 +23,35 @@
     "slowest": [
       {
         "between": [
-          "SIDAM_visual_cerrado_NO_FABRICAR/Tapa_cerrada",
-          "SIDAM_visual_cerrado_NO_FABRICAR/Tornillo_-27_-14"
+          "SIDAM_visual_cerrado_NO_FABRICAR/PCB_portadora_56x32_4_agujeros_sin_ruteo",
+          "SIDAM_visual_cerrado_NO_FABRICAR/Tornillo_PCB_24_-13"
         ],
-        "seconds": 4.74
+        "seconds": 2.27
       },
       {
         "between": [
-          "SIDAM_visual_cerrado_NO_FABRICAR/Tapa_cerrada",
-          "SIDAM_visual_cerrado_NO_FABRICAR/Tornillo_27_-14"
+          "SIDAM_visual_cerrado_NO_FABRICAR/PCB_portadora_56x32_4_agujeros_sin_ruteo",
+          "SIDAM_visual_cerrado_NO_FABRICAR/Tornillo_PCB_-24_-13"
         ],
-        "seconds": 4.31
+        "seconds": 2.15
       },
       {
         "between": [
-          "SIDAM_visual_cerrado_NO_FABRICAR/Tapa_cerrada",
-          "SIDAM_visual_cerrado_NO_FABRICAR/Tornillo_-27_14"
+          "SIDAM_visual_cerrado_NO_FABRICAR/ESP32_C3_SuperMini_18x22_SUPUESTO",
+          "SIDAM_visual_cerrado_NO_FABRICAR/ESP_chip"
         ],
-        "seconds": 3.75
+        "seconds": 2.14
       },
       {
         "between": [
-          "SIDAM_visual_cerrado_NO_FABRICAR/Tapa_cerrada",
-          "SIDAM_visual_cerrado_NO_FABRICAR/Tornillo_27_14"
+          "SIDAM_visual_cerrado_NO_FABRICAR/ESP32_C3_SuperMini_18x22_SUPUESTO",
+          "SIDAM_visual_cerrado_NO_FABRICAR/Antena_ESP"
         ],
-        "seconds": 3.66
+        "seconds": 2.14
       }
     ],
     "partial": false,
-    "seconds": 4.82,
+    "seconds": 2.37,
     "resolved": {
       "poses": [],
       "fits": [],
