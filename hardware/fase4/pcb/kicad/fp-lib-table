@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "SIDAM_Draft")(type "KiCad")(uri "${KIPRJMOD}/SIDAM_Draft.pretty")(options "")(descr "Huellas nominales preliminares; verificar modulos reales"))
+)

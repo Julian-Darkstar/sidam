@@ -1,0 +1,261 @@
+{
+  "scope": "BORRADOR USB + I2C; NO FABRICAR; bateria y boton no definidos",
+  "parts": {
+    "J1": [
+      "Header_1x08",
+      [
+        6.11,
+        8.38
+      ],
+      90,
+      "ESP fila superior"
+    ],
+    "J2": [
+      "Header_1x08",
+      [
+        6.11,
+        23.62
+      ],
+      90,
+      "ESP fila inferior"
+    ],
+    "J3": [
+      "Header_1x08",
+      [
+        33.11,
+        22
+      ],
+      90,
+      "IMU 8 pines"
+    ],
+    "J4": [
+      "Wire_Link_12p7",
+      [
+        35.65,
+        25
+      ],
+      0,
+      "PUENTE GND-AD0"
+    ],
+    "J5": [
+      "Header_1x02",
+      [
+        44,
+        6
+      ],
+      90,
+      "BOTON RESERVA"
+    ]
+  },
+  "nets": {
+    "3V3": [
+      [
+        "J2",
+        "6"
+      ],
+      [
+        "J3",
+        "1"
+      ]
+    ],
+    "GND": [
+      [
+        "J2",
+        "7"
+      ],
+      [
+        "J3",
+        "2"
+      ],
+      [
+        "J4",
+        "1"
+      ]
+    ],
+    "SCL_GPIO5": [
+      [
+        "J1",
+        "8"
+      ],
+      [
+        "J3",
+        "3"
+      ]
+    ],
+    "SDA_GPIO4": [
+      [
+        "J2",
+        "5"
+      ],
+      [
+        "J3",
+        "4"
+      ]
+    ],
+    "AD0_GND_JUMPER": [
+      [
+        "J3",
+        "7"
+      ],
+      [
+        "J4",
+        "2"
+      ]
+    ]
+  },
+  "routes": [
+    [
+      "3V3",
+      0.8,
+      [
+        [
+          18.81,
+          23.62
+        ],
+        [
+          18.81,
+          26
+        ],
+        [
+          29.11,
+          26
+        ],
+        [
+          33.11,
+          22
+        ]
+      ]
+    ],
+    [
+      "SDA_GPIO4",
+      0.5,
+      [
+        [
+          16.27,
+          23.62
+        ],
+        [
+          16.27,
+          28.2
+        ],
+        [
+          39,
+          28.2
+        ],
+        [
+          40.73,
+          26.47
+        ],
+        [
+          40.73,
+          22
+        ]
+      ]
+    ],
+    [
+      "SCL_GPIO5",
+      0.5,
+      [
+        [
+          23.89,
+          8.38
+        ],
+        [
+          26,
+          10.49
+        ],
+        [
+          26,
+          16
+        ],
+        [
+          32.19,
+          16
+        ],
+        [
+          38.19,
+          22
+        ]
+      ]
+    ],
+    [
+      "GND",
+      0.8,
+      [
+        [
+          21.35,
+          23.62
+        ],
+        [
+          21.35,
+          21
+        ],
+        [
+          23.35,
+          19
+        ],
+        [
+          32.65,
+          19
+        ],
+        [
+          35.65,
+          22
+        ],
+        [
+          35.65,
+          25
+        ]
+      ]
+    ],
+    [
+      "AD0_GND_JUMPER",
+      0.5,
+      [
+        [
+          48.35,
+          22
+        ],
+        [
+          48.35,
+          25
+        ]
+      ]
+    ]
+  ],
+  "copper_tracks_layer": "B.Cu",
+  "board_mm": [
+    56,
+    32,
+    1.6
+  ],
+  "holes_mm": {
+    "diameter": 2.4,
+    "centers": [
+      [
+        4,
+        3
+      ],
+      [
+        52,
+        3
+      ],
+      [
+        52,
+        29
+      ],
+      [
+        4,
+        29
+      ]
+    ]
+  },
+  "assumptions": [
+    "Paso 2.54 mm",
+    "Separacion filas ESP15.24 mm",
+    "Pinout de la imagen del usuario; verificar continuidad real",
+    "Sin huella definitiva de TP4056 ni regulador",
+    "J5 aislado, reserva sin GPIO asignado",
+    "J4 se monta con alambre en la cara de componentes"
+  ]
+}

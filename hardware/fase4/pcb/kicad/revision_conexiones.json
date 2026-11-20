@@ -1,0 +1,149 @@
+{
+  "pcb_sha256": "348f6134969611337a0c48b60648ce90dc900307e4022b70b3712fa95f298d3c",
+  "verified_net_nodes": [
+    {
+      "reference": "J2",
+      "pin": "6",
+      "net": "3V3",
+      "xy_mm": [
+        18.81,
+        23.62
+      ]
+    },
+    {
+      "reference": "J3",
+      "pin": "1",
+      "net": "3V3",
+      "xy_mm": [
+        33.11,
+        22.0
+      ]
+    },
+    {
+      "reference": "J2",
+      "pin": "7",
+      "net": "GND",
+      "xy_mm": [
+        21.35,
+        23.62
+      ]
+    },
+    {
+      "reference": "J3",
+      "pin": "2",
+      "net": "GND",
+      "xy_mm": [
+        35.65,
+        22.0
+      ]
+    },
+    {
+      "reference": "J4",
+      "pin": "1",
+      "net": "GND",
+      "xy_mm": [
+        35.65,
+        25.0
+      ]
+    },
+    {
+      "reference": "J1",
+      "pin": "8",
+      "net": "SCL_GPIO5",
+      "xy_mm": [
+        23.89,
+        8.38
+      ]
+    },
+    {
+      "reference": "J3",
+      "pin": "3",
+      "net": "SCL_GPIO5",
+      "xy_mm": [
+        38.19,
+        22.0
+      ]
+    },
+    {
+      "reference": "J2",
+      "pin": "5",
+      "net": "SDA_GPIO4",
+      "xy_mm": [
+        16.27,
+        23.62
+      ]
+    },
+    {
+      "reference": "J3",
+      "pin": "4",
+      "net": "SDA_GPIO4",
+      "xy_mm": [
+        40.73,
+        22.0
+      ]
+    },
+    {
+      "reference": "J3",
+      "pin": "7",
+      "net": "AD0_GND_JUMPER",
+      "xy_mm": [
+        48.35,
+        22.0
+      ]
+    },
+    {
+      "reference": "J4",
+      "pin": "2",
+      "net": "AD0_GND_JUMPER",
+      "xy_mm": [
+        48.349999999999994,
+        25.0
+      ]
+    }
+  ],
+  "tracks_layer": "B.Cu",
+  "tracks_count": 17,
+  "min_track_mm": 0.5,
+  "off_45_degree_segments": [],
+  "mounting_holes": [
+    {
+      "at": [
+        52.0,
+        29.0
+      ],
+      "diameter": 2.4,
+      "part": "H3"
+    },
+    {
+      "at": [
+        52.0,
+        3.0
+      ],
+      "diameter": 2.4,
+      "part": "H2"
+    },
+    {
+      "at": [
+        4.0,
+        3.0
+      ],
+      "diameter": 2.4,
+      "part": "H1"
+    },
+    {
+      "at": [
+        4.0,
+        29.0
+      ],
+      "diameter": 2.4,
+      "part": "H4"
+    }
+  ],
+  "limits": [
+    "Huellas y pinout fisico sin verificar",
+    "Reglas CNC sin confirmar",
+    "Sin esquema para ERC; especificacion explicita y netlist",
+    "Boton y bateria no incluidos electricamente",
+    "Ninguna aprobacion de fabricacion"
+  ]
+}
