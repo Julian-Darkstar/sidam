@@ -43,3 +43,24 @@ Espressif Systems. PCB Layout Design, ESP32-C3 Hardware Design Guidelines. https
 ## Medidas comunicadas del equipo
 
 Confirmamos que usaremos la batería de 400 mAh y el TP4056 adquiridos. La batería mide aproximadamente 30 × 20 × 7 mm, según la medición comunicada. Se indicó que el módulo mide 0.2 cm menos; pedimos confirmar si significa 28 × 18 mm y su grosor con USB, sin convertir esa frase en una huella definitiva. El modelo y talla del casco siguen pendientes.
+
+
+## Cambio de interfaz de montaje a base comercial tipo GoPro
+
+A propuesta del equipo reutilizaremos bases comerciales con acople deslizante tipo GoPro, como las seis fotografías aportadas. Esta decisión sustituye la base curva diseñada específicamente para el casco de la revisión 01. La nueva revisión 02 conserva la carcasa compacta y propone un patín macho reemplazable fijado a ella; la base comercial queda en el casco. No añadimos el brazo articulado ni el tornillo de orientación de una cámara. El dibujo sigue siendo conceptual, sin huellas o encajes fabricables.
+
+GoPro documenta el uso de mounting buckles y bases adhesivas curvas/planas. Es una interfaz comercial ampliamente utilizada; no encontramos en las fuentes consultadas un plano oficial completo con tolerancias de esta pareja concreta. Hay diseños públicos OpenSCAD de terceros que sirven de referencia y requieren revisar geometría, licencia y ajuste. No convertimos ninguna cota interna de esos modelos en medida garantizada de nuestro clip. No atribuimos las fotos a GoPro original sin verificar fabricante y no prometemos compatibilidad universal con todo su catálogo.
+
+El equipo dispone de regla, no de vernier. Primero pediremos medidas exteriores y fotos con regla en el mismo plano de la pieza. Después fabricaremos únicamente una probeta del patín para probar deslizamiento, bloqueo, liberación y holgura en las dos bases existentes. La flexión de las pestañas depende del material, de la orientación de impresión y del proceso: no cerraremos el enganche ni lo integraremos definitivamente a la carcasa antes de probarlo. Podemos reutilizar el clip comercial existente como alternativa si reproducir sus pestañas no proporciona un resultado repetible; primero habrá que revisar cómo está unido y qué tornillos tiene.
+
+Conservar el patín como pieza reemplazable permite ajustar o cambiar el enganche sin reimprimir la carcasa ni montar electrónica en cada intento. La carcasa debe permitir alcanzar las pestañas de liberación y no invadir el recorrido de entrada. El espacio de antena y las rutas de alimentación se verificarán también con el patín y sus tornillos. La selección de una base comercial no elimina la comprobación de contacto con la curvatura del casco, adhesión, espacio con nuca/chaqueta o retención mecánica. Cualquier juego entre clip y base puede introducir movimiento del sensor y requiere verificación.
+
+Confirmamos además el TP4056 como aproximadamente 28 × 18 mm a partir de la aclaración del equipo; siguen pendientes su grosor incluyendo USB y la huella de pines. La batería sigue siendo de aproximadamente 30 × 20 × 7 mm. Estas medidas son de distribución preliminar y no se usarán para taladrar una placa sin contrastarlas.
+
+Fuentes adicionales:
+
+GoPro. Universal Adhesive Mount. Compatibilidad con mounting buckle estándar y recomendaciones de montaje. https://gopro.com/en/lc/shop/mounts-accessories/universal-adhesive-mounts/AACFT-011.html
+
+GoPro. Curved + Flat Adhesive Mounts. https://gopro.com/en/re/shop/mounts-accessories/curved-plus-flat-adhesive-mounts/AACFT-001.html
+
+Jay Abbott. GoPro Mounts [Modelos OpenSCAD de terceros; referencia pendiente de adaptación y validación]. https://github.com/j-h-a/go-pro-mounts

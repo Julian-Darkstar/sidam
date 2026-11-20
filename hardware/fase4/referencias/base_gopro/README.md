@@ -1,0 +1,1 @@
+Fotografías aportadas por el equipo el 20 de noviembre de 2026. Se conservan sin modificaciones como referencia de las bases y del clip existentes. No permiten deducir cotas exactas ni certifican compatibilidad con todas las bases GoPro.
