@@ -39,3 +39,7 @@ Steren. Micro switch de push horizontal, con 2 terminales, chásis y vástago me
 Steren. Micro switch con palanca de lámina y rodaja. https://www.steren.com.mx/micro-switch-con-palanca-de-lamina-y-rodaja.html
 
 Espressif Systems. PCB Layout Design, ESP32-C3 Hardware Design Guidelines. https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/pcb-layout-design.html
+
+## Medidas comunicadas del equipo
+
+Confirmamos que usaremos la batería de 400 mAh y el TP4056 adquiridos. La batería mide aproximadamente 30 × 20 × 7 mm, según la medición comunicada. Se indicó que el módulo mide 0.2 cm menos; pedimos confirmar si significa 28 × 18 mm y su grosor con USB, sin convertir esa frase en una huella definitiva. El modelo y talla del casco siguen pendientes.
