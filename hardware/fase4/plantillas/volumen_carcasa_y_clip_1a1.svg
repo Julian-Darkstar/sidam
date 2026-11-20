@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<defs><style>text{font-family:Arial,sans-serif;fill:#111}.t{font-size:5px;font-weight:bold}.p{font-size:3.5px}.s{font-size:3px}.outline{fill:none;stroke:#111;stroke-width:.3}.guide{fill:none;stroke:#777;stroke-width:.25;stroke-dasharray:2 1}</style></defs>
+<rect width="210" height="297" fill="white"/>
+<text x="16" y="20" class="t">SIDAM Plantilla de volumen a escala 1 a 1</text>
+<text x="16" y="28" class="p">Imprimir al 100 %, sin ajustar a página. No es un plano del encaje.</text>
+<text x="16" y="35" class="p">Comprobar primero que la línea inferior mide exactamente 100 mm.</text>
+<text x="16" y="49" class="t">Carcasa objetivo y reserva del clip</text>
+<rect x="24" y="57" width="70" height="45" rx="10" class="outline"/>
+<rect x="44" y="57" width="30" height="45" rx="2" class="guide"/>
+<text x="112" y="66" class="p">Carcasa: 70 × 45 mm.</text>
+<text x="112" y="74" class="p">Reserva central: 30 × 45 mm.</text>
+<text x="112" y="82" class="s">Posición provisional del clip.</text>
+<text x="112" y="89" class="s">Dejar acceso a sus pestañas.</text>
+<text x="24" y="111" class="s">Vista sobre la cara posterior de la carcasa.</text>
+<text x="16" y="130" class="t">Volumen exterior del patín aportado</text>
+<rect x="24" y="139" width="45" height="30" rx="1" class="outline"/>
+<text x="83" y="148" class="p">45 × 30 mm aproximadamente.</text>
+<text x="83" y="156" class="s">Rectángulo envolvente, no forma de las pestañas.</text>
+<text x="83" y="164" class="s">No reproduce guías, ganchos ni tornillos.</text>
+<text x="16" y="189" class="t">Espesores para comprobar espacio</text>
+<rect x="24" y="198" width="70" height="22" rx="2" class="outline"/>
+<rect x="36.5" y="220" width="45" height="6" class="guide"/>
+<text x="112" y="205" class="p">Carcasa objetivo: 22 mm.</text>
+<text x="112" y="213" class="p">Clip existente: ~6 mm sin brazo.</text>
+<text x="112" y="221" class="s">Espesor de base y holguras adicionales.</text>
+<text x="16" y="242" class="s">Las dimensiones del clip se recibieron con regla. No garantizan compatibilidad.</text>
+<text x="16" y="249" class="s">Usar esta hoja para comprobar volumen; validar encaje con una pieza impresa aparte.</text>
+<path d="M24 265V271M24 268H124M124 265V271" class="outline"/>
+<text x="58" y="279" class="p">Control de escala: 100 mm</text>
+<text x="16" y="291" class="s">SIDAM · Fase 4 · Revisión de volumen 01 · 20 de noviembre de 2026</text>
+</svg>

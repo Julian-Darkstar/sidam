@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-11-20",
+  "pieza": "patin del clip tipo GoPro mostrado por el equipo",
+  "largo_mm_aprox": 45,
+  "ancho_mm_aprox": 30,
+  "grosor_mm_aprox": 6,
+  "excluye": "brazo elevado de sujecion de camara",
+  "metodo": "regla y dimensiones comunicadas por el equipo",
+  "pendiente": [
+    "geometria y altura de guias",
+    "forma y flexion de pestanas",
+    "topes y recorrido de entrada",
+    "posicion y rosca de tornillos"
+  ],
+  "alcance": "envolvente aproximada; no cotas de fabricacion del encaje"
+}

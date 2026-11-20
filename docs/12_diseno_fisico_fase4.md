@@ -64,3 +64,10 @@ GoPro. Universal Adhesive Mount. Compatibilidad con mounting buckle estándar y 
 GoPro. Curved + Flat Adhesive Mounts. https://gopro.com/en/re/shop/mounts-accessories/curved-plus-flat-adhesive-mounts/AACFT-001.html
 
 Jay Abbott. GoPro Mounts [Modelos OpenSCAD de terceros; referencia pendiente de adaptación y validación]. https://github.com/j-h-a/go-pro-mounts
+
+
+## Envolvente del patín medida con regla
+
+Recibimos cuatro fotografías adicionales y medidas aproximadas de 45 × 30 × 6 mm sin el brazo elevado del clip. Conservamos originales y medidas comunicadas en hardware/fase4/referencias/base_gopro. No extraemos cotas con decimales ni posiciones de tornillos de imágenes con perspectiva. La envolvente cabe nominalmente bajo el objetivo de carcasa de 70 × 45 mm; eso no verifica que las pestañas puedan accionarse ni que el conjunto quepa en el casco.
+
+Preparamos hardware/fase4/plantillas/volumen_carcasa_y_clip_1a1.svg como plantilla de papel al 100 %, con control de escala de 100 mm. Dibuja solo la envolvente del clip y de la carcasa, no las guías o el bloqueo. Los 22 mm propuestos siguen siendo del cuerpo de la carcasa: el clip, la base comercial y sus holguras añaden altura. Los 6 mm comunicados no son la dimensión de una base adhesiva completa ni el espesor definitivo de un patín nuevo. Antes de imprimir el enganche, debemos conocer material y proceso disponibles y contrastar una geometría de referencia con las dos bases.
