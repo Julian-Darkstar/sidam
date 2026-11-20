@@ -71,3 +71,27 @@ Jay Abbott. GoPro Mounts [Modelos OpenSCAD de terceros; referencia pendiente de 
 Recibimos cuatro fotografías adicionales y medidas aproximadas de 45 × 30 × 6 mm sin el brazo elevado del clip. Conservamos originales y medidas comunicadas en hardware/fase4/referencias/base_gopro. No extraemos cotas con decimales ni posiciones de tornillos de imágenes con perspectiva. La envolvente cabe nominalmente bajo el objetivo de carcasa de 70 × 45 mm; eso no verifica que las pestañas puedan accionarse ni que el conjunto quepa en el casco.
 
 Preparamos hardware/fase4/plantillas/volumen_carcasa_y_clip_1a1.svg como plantilla de papel al 100 %, con control de escala de 100 mm. Dibuja solo la envolvente del clip y de la carcasa, no las guías o el bloqueo. Los 22 mm propuestos siguen siendo del cuerpo de la carcasa: el clip, la base comercial y sus holguras añaden altura. Los 6 mm comunicados no son la dimensión de una base adhesiva completa ni el espesor definitivo de un patín nuevo. Antes de imprimir el enganche, debemos conocer material y proceso disponibles y contrastar una geometría de referencia con las dos bases.
+
+## Herramientas y servicio de impresión
+
+El equipo instaló text-to-cad y EasyGerber. La impresión se contratará a un servicio externo; no hay una impresora ni perfil de máquina propios. PLA es una posibilidad para maqueta de ajuste. TPU y PLA flexible siguen sujetos a disponibilidad; no conocemos marca, grado ni dureza Shore. No definimos tolerancias del enganche como si la impresora o el material ya estuvieran confirmados.
+
+Para una carcasa rígida de uso exterior consultaremos también PETG o ASA. TPU puede ser candidato para tecla o junta, pero el clip necesita retención y rigidez controlada, no simplemente máxima flexibilidad. Una maqueta PLA no valida resistencia al calor, exposición al sol o durabilidad del enganche. Antes de cotizar la versión funcional se pedirán material exacto, tecnología, tolerancias de encaje y orientación de impresión.
+
+Verificamos los catálogos disponibles de EasyGerber: no encontramos la SuperMini exacta en las búsquedas realizadas y no adoptamos los MINI/WROOM diferentes que devolvió la primera búsqueda. El Gerber es el formato de entrega de fabricación, no obliga a diseñar directamente dentro de un archivo Gerber. text-to-cad con KiCad es otra ruta para preparar huellas verificadas y exportar ese mismo formato. Los requisitos pendientes del maquinado se conservan en hardware/fase4/pcb/REQUISITOS_FABRICACION.md.
+
+Fuentes para materiales:
+
+Prusa Research. PLA. https://help.prusa3d.com/article/pla_2062
+
+Prusa Research. PETG. https://help.prusa3d.com/article/petg_2059
+
+Prusa Research. Flexible materials. https://help.prusa3d.com/article/flexible-materials_2057
+
+## Primer modelo CAD y comprobación de maqueta
+
+Construimos con text-to-cad 0.11.12 una maqueta paramétrica inicial en hardware/fase4/cad/carcasa_volumen.py. El cuerpo mide 70 × 45 × 20 mm, con piso y paredes de 2 mm y tapa separada de 2 mm. Incluimos postes y taladros preliminares M2 y reservas geométricas de la batería y del clip. El enganche GoPro real, electrónica y puertos todavía no forman parte de esa geometría. La envolvente de 70 × 105 × 26 mm que informa la vista de estudio corresponde a tapa colocada a un lado y bloque de clip por debajo, no al volumen de una carcasa cerrada final.
+
+Las comprobaciones genéricas FDM con PLA devolvieron estado ok en cuerpo y tapa, pared mínima de 2 mm y sin voladizos menores de 45 grados detectados. La tapa informa posible reducción de agujeros por expansión de primeras capas. El ensamblaje de estudio no tiene solapamientos en su única pose; el resultado no cubre componentes que aún no modelamos ni retención del clip, resistencia, calor o agua. Conservamos los resultados completos y la imagen revisada en hardware/fase4/cad. No exportamos todavía archivos para pedir impresión.
+
+El equipo confirmó fabricación de PCB por fresado CNC. Antes de cerrar las pistas y exportar Gerber necesitamos diámetros de herramienta/taladro y separaciones mínimas del taller. La regulación y protección de alimentación y las huellas verificadas de módulos siguen pendientes. No se creó ni se exportó una PCB final en esta revisión.

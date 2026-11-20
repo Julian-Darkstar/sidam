@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "path": "85ac49bc-2cfb-5c4d-a681-cf39edf1263c",
+  "findings": [],
+  "summary": "OK SIDAM_estudio_volumen_sin_encaje_verificado: no two parts share volume (4 parts at 1 pose, the boxes of 2 pairs met: 1 apart, 1 measured, in 1.43 s)",
+  "measurements": {
+    "name": "SIDAM_estudio_volumen_sin_encaje_verificado",
+    "parts": 4,
+    "skipped": 0,
+    "poses": [
+      "as built"
+    ],
+    "pairs": {
+      "boxes_meet": 2,
+      "distinct": 2,
+      "kept": 0,
+      "apart": 1,
+      "measured": 1
+    },
+    "overlaps": [],
+    "fits": [],
+    "unmeasured": [],
+    "slowest": [
+      {
+        "between": [
+          "SIDAM_estudio_volumen_sin_encaje_verificado/Cuerpo_maqueta_PLA_no_final",
+          "SIDAM_estudio_volumen_sin_encaje_verificado/RESERVA_clip_45x30x6_sin_brazo_NO_ENGANCHE"
+        ],
+        "seconds": 1.39
+      }
+    ],
+    "partial": false,
+    "seconds": 1.43,
+    "resolved": {
+      "poses": [],
+      "fits": [],
+      "min_volume": 0.001
+    },
+    "measured_in": "engine"
+  },
+  "status": "ok",
+  "reason": null
+}
