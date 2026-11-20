@@ -23,3 +23,7 @@ Esta ficha establece requisitos; no es un esquema revisado, una PCB trazada ni u
 ## Proceso confirmado
 
 El equipo confirmó fresado CNC para la fabricación local. Quedan por confirmar diámetros de fresa y taladro, anchos y separaciones mínimos, espesor y material de placa, origen/unidades y tratamiento del espejo en su programa CAM. El diseño de una cara no asumirá metalizado de agujeros ni vías entre capas.
+
+## Aclaracion sobre puentes
+
+Los puentes de alambre son una decision de nuestro diseño y montaje, no requieren permiso del fabricante si nosotros los soldamos. Solo corresponde consultar si el servicio incluye el montaje o si el presupuesto debe incluirlos. La consulta enviada puede omitir esa pregunta. Se prioriza costo bajo; confirmar si cobra por area, tiempo o minimo antes de forzar una miniaturizacion que complique el fresado.

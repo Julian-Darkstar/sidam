@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "path": "74c99d1f-4ef8-5af9-ba9d-fadc0068d9c4",
+  "findings": [],
+  "summary": "OK SIDAM_visual_cerrado_NO_FABRICAR: no two parts share volume (46 parts at 1 pose, the boxes of 75 pairs met: 71 kept, 4 measured, in 4.82 s)",
+  "measurements": {
+    "name": "SIDAM_visual_cerrado_NO_FABRICAR",
+    "parts": 46,
+    "skipped": 0,
+    "poses": [
+      "as built"
+    ],
+    "pairs": {
+      "boxes_meet": 75,
+      "distinct": 75,
+      "kept": 71,
+      "apart": 0,
+      "measured": 4
+    },
+    "overlaps": [],
+    "fits": [],
+    "unmeasured": [],
+    "slowest": [
+      {
+        "between": [
+          "SIDAM_visual_cerrado_NO_FABRICAR/Tapa_cerrada",
+          "SIDAM_visual_cerrado_NO_FABRICAR/Tornillo_-27_-14"
+        ],
+        "seconds": 4.74
+      },
+      {
+        "between": [
+          "SIDAM_visual_cerrado_NO_FABRICAR/Tapa_cerrada",
+          "SIDAM_visual_cerrado_NO_FABRICAR/Tornillo_27_-14"
+        ],
+        "seconds": 4.31
+      },
+      {
+        "between": [
+          "SIDAM_visual_cerrado_NO_FABRICAR/Tapa_cerrada",
+          "SIDAM_visual_cerrado_NO_FABRICAR/Tornillo_-27_14"
+        ],
+        "seconds": 3.75
+      },
+      {
+        "between": [
+          "SIDAM_visual_cerrado_NO_FABRICAR/Tapa_cerrada",
+          "SIDAM_visual_cerrado_NO_FABRICAR/Tornillo_27_14"
+        ],
+        "seconds": 3.66
+      }
+    ],
+    "partial": false,
+    "seconds": 4.82,
+    "resolved": {
+      "poses": [],
+      "fits": [],
+      "min_volume": 0.001
+    },
+    "measured_in": "engine"
+  },
+  "status": "ok",
+  "reason": null
+}
