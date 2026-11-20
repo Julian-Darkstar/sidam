@@ -27,6 +27,7 @@ scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value=.45
 center=model.center.copy()
 # Use a more overhead view for seeing into the case.
 direction=Vector((1,-1.45,1.45 if shot=='abierto' else 1.05)).normalized()
+if shot in ('pcb_propuesta','clip_propuesta'): direction=Vector((.6,-1.25,1.8)).normalized()
 if shot=='capas': direction=Vector((1,-1.7,1.45)).normalized()
 aim=bpy.data.objects.new('aim',None); aim.location=center
 scene.collection.objects.link(aim)
@@ -50,6 +51,15 @@ if shot=='cerrado':
     bpy.ops.object.text_add(location=(-.018,-.004,.0221))
     t=bpy.context.object; t.name='SIDAM_marca'; t.data.body='SIDAM'; t.data.size=.008; t.data.extrude=.00003
     tm=bpy.data.materials.new('Marca_amarilla'); tm.diffuse_color=(1,.72,.015,1); t.data.materials.append(tm)
+if shot=='pcb_propuesta':
+    def label(body,pos,size,rotation=0):
+        bpy.ops.object.text_add(location=pos)
+        t=bpy.context.object; t.data.body=body; t.data.size=size; t.rotation_euler.z=rotation
+        m=bpy.data.materials.get('Serigrafia') or bpy.data.materials.new('Serigrafia')
+        m.diffuse_color=(.95,.97,1,1); t.data.materials.append(m)
+    label('SIDAM - PROPUESTA',(-.018,.013,.00163),.0014)
+    for k,name in enumerate(('VCC','GND','SCL','SDA','XDA','XCL','AD0','INT')):
+        label(name,((14+(k-3.5)*2.54)*.001,-.0047,.00323),.00075,math.pi/2)
 scene.render.filepath=str(HERE/(shot+('_final' if final else '_borrador')+'.png'))
 print('RENDER',shot,'CPU',scene.cycles.samples,flush=True)
 bpy.ops.render.render(write_still=True)

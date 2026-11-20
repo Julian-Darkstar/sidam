@@ -7,6 +7,7 @@ No fabricar ni inferir tolerancias, estanqueidad o resistencia de este modelo.
 import build123d as bd
 from cad import model
 from bd_materials import plastics
+from clip_referencia import clip_adaptado
 
 PUNTOS_PCB=((-24,-13),(24,-13),(24,13),(-24,13))
 PUNTOS_TAPA=((-30,-17),(30,-17),(30,17),(-30,17))
@@ -39,11 +40,22 @@ def electronics():
     for x in (-22.5,-7.5):
         for y in (-8,-5.5,-3,-.5,2,4.5,7,9.5):
             p.append(paint(bd.Pos(x,y,14.7)*bd.Cylinder(.65,.15,align=(bd.Align.CENTER,bd.Align.CENTER,bd.Align.MIN)),f'Pad_ESP_{x}_{y}','#d1ad52'))
-    p.append(box('IMU_20x16_SUPUESTO',17,1,13.5,20,16,1.2,'#265bb5'))
-    p.append(box('IMU_sensor',17,1,14.7,4,4,1,'#151a24'))
-    p.append(box('IMU_capacitor',23,1,14.7,3,2,1.5,'#d7aa27'))
-    for y in (-5,-2.5,0,2.5,5,7.5):
-        p.append(paint(bd.Pos(9,y,14.7)*bd.Cylinder(.65,.15,align=(bd.Align.CENTER,bd.Align.CENTER,bd.Align.MIN)),f'Pad_IMU_{y}','#d1ad52'))
+    # Misma familia de modulo de la foto: 8 terminales en un borde y 2 agujeros.
+    # Envolvente/paso/agujeros nominales para visualizar, pendientes de medir.
+    imu=bd.Pos(17,1,13.5)*bd.Box(20,16,1.2,align=(bd.Align.CENTER,bd.Align.CENTER,bd.Align.MIN))
+    for hx in (10,24):
+        imu=imu-bd.Pos(hx,5.8,13)*bd.Cylinder(1.5,3,align=(bd.Align.CENTER,bd.Align.CENTER,bd.Align.MIN))
+    for k in range(8):
+        hx=17+(k-3.5)*2.54
+        imu=imu-bd.Pos(hx,-5,13)*bd.Cylinder(.45,3,align=(bd.Align.CENTER,bd.Align.CENTER,bd.Align.MIN))
+        pad=bd.Pos(hx,-5,14.7)*bd.extrude(bd.Circle(.8)-bd.Circle(.45),amount=.12)
+        p.append(paint(pad,f'Pad_IMU_{k+1}_'+('VCC','GND','SCL','SDA','XDA','XCL','AD0','INT')[k],'#d1ad52'))
+    p.append(paint(imu,'IMU_modulo_8_pines_2_agujeros_20x16_APROX','#265bb5'))
+    p.append(box('IMU_sensor',17,.3,14.7,4,4,1,'#151a24'))
+    p.append(box('IMU_capacitor',17,5,14.7,3.5,2,1.5,'#d7aa27'))
+    p.append(box('IMU_regulador',10.2,-.5,14.7,2.5,3,1,'#151a24'))
+    for k,(rx,ry) in enumerate(((12.8,1),(12.8,-1.8),(21,-1.8),(23,-1.8),(21,1),(23,1))):
+        p.append(box(f'IMU_pasivo_{k}',rx,ry,14.7,1.1,2,.5,'#c3b39d'))
     for i,part in enumerate(p):
         if part.label.startswith(('ESP','Antena','Pad_ESP')):
             p[i]=bd.Pos(-13,0,0)*bd.Rot(0,0,90)*bd.Pos(15,0,0)*part
@@ -63,6 +75,8 @@ def cuerpo_visual():
             body=body-bd.Pos(x,y,2)*bd.Cylinder(.8,top,align=(bd.Align.CENTER,bd.Align.CENTER,bd.Align.MIN))
     body=body-bd.Pos(34,0,6)*bd.Box(8,10,5)
     body=body-bd.Pos(8,-22,15)*bd.Box(14,6,7)
+    for x,y in PUNTOS_CLIP:
+        body=body-bd.Pos(x,y,-1)*bd.Cylinder(1.2,4,align=(bd.Align.CENTER,bd.Align.CENTER,bd.Align.MIN))
     assert len(body.solids())==1 and body.is_valid
     body.material=plastics.pla()
     return paint(body,'Carcasa_con_soportes_PCB_independientes','#252e38')
@@ -82,12 +96,16 @@ def exterior_parts():
     body=cuerpo_visual().shape
     p.append(paint(body,'Carcasa_propuesta','#252e38'))
     p.append(box('Boton_cancelar_lateral_propuesto',8,-22.5,12,12,3,6,'#f4cd20'))
-    # Placa y guias ilustran solamente el volumen del adaptador, no su ajuste.
-    clip=bd.Pos(0,0,-3)*bd.extrude(bd.RectangleRounded(45,30,4),amount=3)
-    p.append(paint(clip,'Adaptador_clip_ILUSTRATIVO','#202630'))
-    for y in (-11,11):
-        p.append(box('Guia_clip_ILUSTRATIVA_'+str(y),0,y,-6,34,3,3,'#202630'))
+    p.append(clip_visual().shape)
     return p
+
+# Interfaz macho derivada de STEP publico MIT; ver clip_referencia.py.
+# No se ha verificado en la base del usuario. Tres tornillos en suplemento propio.
+PUNTOS_CLIP=((-14,-8),(-14,8),(-8,0))
+
+@model
+def clip_visual():
+    return clip_adaptado().shape
 
 @model
 def producto_cerrado():

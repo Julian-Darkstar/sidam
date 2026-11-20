@@ -1,0 +1,2004 @@
+{
+  "ok": true,
+  "path": "eaf86914-d3f1-5a07-a27d-35d9a82e08ba",
+  "findings": [
+    {
+      "severity": "warning",
+      "code": "printing.overhang_angle",
+      "message": "down-facing surface angle from horizontal 0 deg is under the 45 deg recommended minimum",
+      "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 18",
+      "hint": "support it, chamfer it to at least 45 deg from horizontal, or turn the part",
+      "items": [],
+      "rule": "printing.overhang_angle",
+      "value": 0.0,
+      "limit": 45.0,
+      "unit": "deg",
+      "op": "min",
+      "source": "Protolabs Network (Hubs), How to design parts for FDM 3D printing",
+      "refs": [
+        "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 18"
+      ]
+    },
+    {
+      "severity": "info",
+      "code": "overhangs",
+      "message": "118.62 mm2 (3.3% of the surface) faces down at under 45 deg from horizontal, off the plate, 1 faces: printing.overhang_angle judges each",
+      "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 18",
+      "hint": "support it, chamfer the undersides to the angle or steeper, or turn the part (--candidates ranks the orientations; turn it in the model)",
+      "items": [],
+      "rule": null,
+      "value": null,
+      "limit": null,
+      "unit": null,
+      "op": null,
+      "source": null,
+      "refs": []
+    },
+    {
+      "severity": "info",
+      "code": "rules_general",
+      "message": "the verdicts are cad general rules (version 2026-11-10): general practice drawn from published design guides, and cad's own floors where no guide states a limit (each labelled by its source), no shop's limits",
+      "location": "rules",
+      "hint": "for a named shop, compare the measurements with its own published limits",
+      "items": [],
+      "rule": null,
+      "value": null,
+      "limit": null,
+      "unit": null,
+      "op": null,
+      "source": null,
+      "refs": []
+    }
+  ],
+  "summary": "OK eaf86914-d3f1-5a07-a27d-35d9a82e08ba: 1 warning(s); printing fdm: 6114.91 mm3, 1 body(ies); overhangs under 45 deg 118.62 mm2; walls min 1.7, p05 2.1407, median 10 mm; support ~1120.03 mm3",
+  "measurements": {
+    "process": "printing",
+    "source": {
+      "type": "model",
+      "measured_as": "brep",
+      "document": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos"
+    },
+    "document": {
+      "name": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos",
+      "part_count": 1,
+      "occurrence_count": 1,
+      "solid_count": 1,
+      "volume_mm3": 6114.9082,
+      "units": "mm",
+      "empty_parts": []
+    },
+    "bodies": [
+      {
+        "name": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos",
+        "owner": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos",
+        "occurrences": 1,
+        "paths": [
+          "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos"
+        ],
+        "placements_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "material": null,
+        "material_table": null,
+        "process": null,
+        "bbox_mm": [
+          36.9358,
+          31.9692,
+          13.0
+        ],
+        "bbox_min_mm": [
+          -18.5,
+          -15.9842,
+          -13.0
+        ],
+        "volume_mm3": 6114.9082,
+        "area_mm2": 3639.3152,
+        "solid_count": 1,
+        "face_count": 58,
+        "edge_count": 151
+      }
+    ],
+    "technology": "fdm",
+    "solid": {
+      "items": [
+        {
+          "part": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos",
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 1",
+          "faulty_faces": [],
+          "xyz": [
+            -0.0321,
+            0.0004,
+            -6.5
+          ],
+          "solids": 1,
+          "shells": 1,
+          "closed": true,
+          "inner_shells": 0,
+          "sound": true,
+          "issues": [],
+          "check": "boolean",
+          "volume_mm3": 6114.908,
+          "area_mm2": 3639.315,
+          "occurrences": 1
+        }
+      ],
+      "part_count": 1,
+      "body_count": 1,
+      "sound_budget_faces": 1000,
+      "volume_mm3": 6114.908,
+      "watertight": true,
+      "sound": true,
+      "bbox_mm": [
+        36.9358,
+        31.9692,
+        13.0
+      ]
+    },
+    "scale": {
+      "bbox_diagonal_mm": 50.5498,
+      "units_suspect": false,
+      "note": "it reads 50.55 mm across: a plausible size"
+    },
+    "overhangs": {
+      "items": [
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 18",
+          "xyz": [
+            -17.2488,
+            -12.7487,
+            -3.0
+          ],
+          "angle_deg": 0.0,
+          "area_mm2": 118.622,
+          "area_below_limit_mm2": 118.622,
+          "height_mm": 10.0,
+          "max_height_mm": 10.0,
+          "kind": "cantilever",
+          "surface": "plane",
+          "reach_mm": 3.626534292,
+          "counted": true
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 21",
+          "xyz": [
+            8.9402,
+            -1.8082,
+            -10.5
+          ],
+          "angle_deg": 0.0,
+          "area_mm2": 109.55,
+          "area_below_limit_mm2": 109.55,
+          "height_mm": 2.5,
+          "max_height_mm": 2.5,
+          "kind": "bridge",
+          "surface": "plane",
+          "reach_mm": 2.034618071,
+          "counted": true
+        }
+      ],
+      "count": 2,
+      "angle_limit_used_deg": 45.0,
+      "down_facing_area_below_limit_mm2": 118.62,
+      "down_facing_area_below_limit_pct": 3.3,
+      "face_count_below_limit": 1,
+      "down_facing_angle_histogram_mm2": {
+        "0-10deg": 228.17
+      },
+      "largest_faces_below_limit": [
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 18",
+          "location_xyz": [
+            -17.2488,
+            -12.7487,
+            -3.0
+          ],
+          "surface_angle_deg": 0.0,
+          "area_mm2": 118.622
+        }
+      ],
+      "plate_band_mm": 1.0,
+      "area_floor_mm2": 1.0,
+      "reach_floor_mm": 0.4,
+      "method": "each down-facing face's angle from horizontal off the plate; a slope, ceiling or cantilever under area_floor_mm2 below the limit, or a cantilever reaching under reach_floor_mm (the nozzle given, else one bead), is listed with counted false and judged by no rule: cad's own floors, no guide states them"
+    },
+    "bridges": {
+      "items": [
+        {
+          "kind": "bridge",
+          "length_mm": 4.069236142,
+          "reach_mm": 2.034618071,
+          "supporting_edges": 2,
+          "area_mm2": 109.55,
+          "refined": true,
+          "height_mm": 2.5,
+          "angle_deg": 0.0,
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 21",
+          "xyz": [
+            8.5671,
+            0.0004,
+            -10.5
+          ]
+        },
+        {
+          "kind": "cantilever",
+          "length_mm": 3.626534292,
+          "reach_mm": 3.626534292,
+          "supporting_edges": 3,
+          "area_mm2": 118.622,
+          "refined": true,
+          "height_mm": 10.0,
+          "angle_deg": 0.0,
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 18",
+          "xyz": [
+            -18.5,
+            -13.0,
+            -3.0
+          ]
+        }
+      ],
+      "count": 2,
+      "flat_within_deg": 5.0,
+      "bridge_count": 1,
+      "longest_bridge_mm": 4.069236142
+    },
+    "wall_thickness": {
+      "items": [
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 35",
+          "xyz": [
+            -5.5,
+            0.0,
+            0.0
+          ],
+          "thickness_mm": 1.7,
+          "median_mm": 13.0,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 55",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 55"
+          ],
+          "supported": true,
+          "joined_sides": 2,
+          "samples": 42,
+          "sampled": true,
+          "refined": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 6",
+          "xyz": [
+            16.7403,
+            10.485,
+            -8.6667
+          ],
+          "thickness_mm": 2.0,
+          "median_mm": 2.691,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 11",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 11"
+          ],
+          "supported": true,
+          "joined_sides": 4,
+          "samples": 99,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 12",
+          "xyz": [
+            7.4358,
+            8.485,
+            -13.0
+          ],
+          "thickness_mm": 2.0,
+          "median_mm": 2.4752,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 6",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 6"
+          ],
+          "supported": true,
+          "joined_sides": 4,
+          "samples": 46,
+          "sampled": true,
+          "refined": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 26",
+          "xyz": [
+            11.0808,
+            -10.4842,
+            -6.2
+          ],
+          "thickness_mm": 2.0,
+          "median_mm": 2.691,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 41",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 41"
+          ],
+          "supported": true,
+          "joined_sides": 4,
+          "samples": 99,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 40",
+          "xyz": [
+            7.4358,
+            -8.4842,
+            -13.0
+          ],
+          "thickness_mm": 2.0,
+          "median_mm": 2.4752,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 26",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 26"
+          ],
+          "supported": true,
+          "joined_sides": 4,
+          "samples": 46,
+          "sampled": true,
+          "refined": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 10",
+          "xyz": [
+            17.5105,
+            8.4878,
+            -8.3333
+          ],
+          "thickness_mm": 2.002804043,
+          "median_mm": 2.1547,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 6",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 6"
+          ],
+          "supported": true,
+          "joined_sides": 4,
+          "samples": 5,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 42",
+          "xyz": [
+            17.5848,
+            -8.4954,
+            -8.3333
+          ],
+          "thickness_mm": 2.011295333,
+          "median_mm": 6.5621,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 26",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 26"
+          ],
+          "supported": true,
+          "joined_sides": 4,
+          "samples": 2,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 14",
+          "xyz": [
+            9.7215,
+            5.035,
+            -12.0714
+          ],
+          "thickness_mm": 3.0,
+          "median_mm": 10.0692,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 16",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 16"
+          ],
+          "supported": true,
+          "joined_sides": 2,
+          "samples": 83,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 18",
+          "xyz": [
+            -17.2488,
+            -12.7487,
+            -3.0
+          ],
+          "thickness_mm": 3.0,
+          "median_mm": 3.0,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 52",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 52"
+          ],
+          "supported": true,
+          "joined_sides": 3,
+          "samples": 65,
+          "sampled": true,
+          "lying": true
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 22",
+          "xyz": [
+            8.641,
+            -2.0342,
+            -12.3333
+          ],
+          "thickness_mm": 3.0,
+          "median_mm": 3.0,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 32",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 32"
+          ],
+          "supported": true,
+          "joined_sides": 2,
+          "samples": 37,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 53",
+          "xyz": [
+            -14.8,
+            -8.0,
+            0.0
+          ],
+          "thickness_mm": 3.7,
+          "median_mm": 4.9735,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 37",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 37"
+          ],
+          "supported": true,
+          "joined_sides": 2,
+          "samples": 5,
+          "sampled": true,
+          "refined": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 54",
+          "xyz": [
+            -14.8,
+            8.0,
+            0.0
+          ],
+          "thickness_mm": 3.7,
+          "median_mm": 4.7343,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 37",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 37"
+          ],
+          "supported": true,
+          "joined_sides": 2,
+          "samples": 5,
+          "sampled": true,
+          "refined": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 1",
+          "xyz": [
+            -5.1376,
+            13.8209,
+            -13.0
+          ],
+          "thickness_mm": 4.0,
+          "median_mm": 7.0,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 20",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 20"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 154,
+          "sampled": true,
+          "lying": true
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 23",
+          "xyz": [
+            -4.6056,
+            -13.153,
+            -13.0
+          ],
+          "thickness_mm": 4.0,
+          "median_mm": 7.0,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 25",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 25"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 154,
+          "sampled": true,
+          "lying": true
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 29",
+          "xyz": [
+            16.5852,
+            10.6921,
+            -9.0
+          ],
+          "thickness_mm": 4.0,
+          "median_mm": 4.0,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 1",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 1"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 23,
+          "sampled": true,
+          "lying": true
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 48",
+          "xyz": [
+            16.5852,
+            -10.6914,
+            -9.0
+          ],
+          "thickness_mm": 4.0,
+          "median_mm": 4.0,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 23",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 23"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 23,
+          "sampled": true,
+          "lying": true
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 34",
+          "xyz": [
+            -14.0,
+            13.0,
+            0.0
+          ],
+          "thickness_mm": 4.2,
+          "median_mm": 26.0,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 54",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 54"
+          ],
+          "supported": true,
+          "joined_sides": 2,
+          "samples": 21,
+          "sampled": true,
+          "refined": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 36",
+          "xyz": [
+            -14.0,
+            -13.0,
+            0.0
+          ],
+          "thickness_mm": 4.2,
+          "median_mm": 26.0,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 53",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 53"
+          ],
+          "supported": true,
+          "joined_sides": 2,
+          "samples": 21,
+          "sampled": true,
+          "refined": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 9",
+          "xyz": [
+            15.5515,
+            13.2699,
+            -10.3333
+          ],
+          "thickness_mm": 6.296730813,
+          "median_mm": 7.2135,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 11",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 11"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 18,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 43",
+          "xyz": [
+            15.5515,
+            -13.2691,
+            -10.3333
+          ],
+          "thickness_mm": 6.296730813,
+          "median_mm": 7.1939,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 41",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 41"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 17,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 27",
+          "xyz": [
+            18.339,
+            9.3793,
+            -6.0
+          ],
+          "thickness_mm": 7.0,
+          "median_mm": 7.0,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 1",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 1"
+          ],
+          "supported": true,
+          "joined_sides": 2,
+          "samples": 28,
+          "sampled": true,
+          "lying": true
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 49",
+          "xyz": [
+            18.339,
+            -9.3785,
+            -6.0
+          ],
+          "thickness_mm": 7.0,
+          "median_mm": 7.0,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 23",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 23"
+          ],
+          "supported": true,
+          "joined_sides": 2,
+          "samples": 28,
+          "sampled": true,
+          "lying": true
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 8",
+          "xyz": [
+            8.0732,
+            15.985,
+            -11.6667
+          ],
+          "thickness_mm": 7.5,
+          "median_mm": 7.5,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 11",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 11"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 4,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 21",
+          "xyz": [
+            8.9402,
+            -1.8082,
+            -10.5
+          ],
+          "thickness_mm": 7.5,
+          "median_mm": 7.5,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 31",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 31"
+          ],
+          "supported": true,
+          "joined_sides": 2,
+          "samples": 60,
+          "sampled": true,
+          "lying": true
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 44",
+          "xyz": [
+            7.5633,
+            -15.9842,
+            -12.3333
+          ],
+          "thickness_mm": 7.5,
+          "median_mm": 7.5,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 41",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 41"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 4,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 58",
+          "xyz": [
+            -8.5872,
+            0.5202,
+            -2.5
+          ],
+          "thickness_mm": 8.0,
+          "median_mm": 8.0,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 21",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 21"
+          ],
+          "supported": true,
+          "joined_sides": 2,
+          "samples": 4,
+          "sampled": true,
+          "lying": true
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 7",
+          "xyz": [
+            7.4358,
+            11.7072,
+            -9.4444
+          ],
+          "thickness_mm": 9.62203912,
+          "median_mm": 10.0745,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 9",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 9"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 5,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 45",
+          "xyz": [
+            7.4358,
+            -11.7065,
+            -10.7778
+          ],
+          "thickness_mm": 9.62203912,
+          "median_mm": 10.0745,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 43",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 43"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 5,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 56",
+          "xyz": [
+            -14.2782,
+            -7.2665,
+            -2.5
+          ],
+          "thickness_mm": 10.5,
+          "median_mm": 10.5,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 23",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 23"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 4,
+          "sampled": true,
+          "lying": true
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 57",
+          "xyz": [
+            -14.2782,
+            8.7335,
+            -2.5
+          ],
+          "thickness_mm": 10.5,
+          "median_mm": 10.5,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 1",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 1"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 4,
+          "sampled": true,
+          "lying": true
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 17",
+          "xyz": [
+            -9.1619,
+            -10.0676,
+            -3.0833
+          ],
+          "thickness_mm": 11.360848951,
+          "median_mm": 11.7733,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 22",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 22"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 4,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 19",
+          "xyz": [
+            -9.1619,
+            10.0683,
+            -3.0833
+          ],
+          "thickness_mm": 11.360848951,
+          "median_mm": 11.4198,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 16",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 16"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 4,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2",
+          "xyz": [
+            -16.4858,
+            -10.3176,
+            -5.1667
+          ],
+          "thickness_mm": 11.58828025,
+          "median_mm": 26.9216,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 50",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 50"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 115,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 3",
+          "xyz": [
+            -9.2047,
+            13.935,
+            -11.3333
+          ],
+          "thickness_mm": 11.9,
+          "median_mm": 11.9,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 16",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 16"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 24,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 24",
+          "xyz": [
+            -6.4743,
+            -13.9342,
+            -12.3333
+          ],
+          "thickness_mm": 11.9,
+          "median_mm": 11.9,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 22",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 22"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 24,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 5",
+          "xyz": [
+            -4.5642,
+            12.5267,
+            -12.3333
+          ],
+          "thickness_mm": 11.921613583,
+          "median_mm": 11.9216,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 5,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 13",
+          "xyz": [
+            -4.5642,
+            5.5794,
+            -9.3333
+          ],
+          "thickness_mm": 11.921613583,
+          "median_mm": 11.9216,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2"
+          ],
+          "supported": true,
+          "joined_sides": 3,
+          "samples": 16,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 39",
+          "xyz": [
+            -4.5642,
+            -6.3953,
+            -12.2222
+          ],
+          "thickness_mm": 11.921613583,
+          "median_mm": 11.9216,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2"
+          ],
+          "supported": true,
+          "joined_sides": 3,
+          "samples": 16,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 46",
+          "xyz": [
+            -4.5642,
+            -12.5259,
+            -12.3333
+          ],
+          "thickness_mm": 11.921613583,
+          "median_mm": 11.9216,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 5,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 47",
+          "xyz": [
+            -5.4895,
+            -13.9314,
+            -11.6667
+          ],
+          "thickness_mm": 11.930564074,
+          "median_mm": 12.045,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 22",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 22"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 3,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 4",
+          "xyz": [
+            -4.567,
+            13.0097,
+            -11.6667
+          ],
+          "thickness_mm": 11.952238263,
+          "median_mm": 12.721,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 4,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 37",
+          "xyz": [
+            -18.5,
+            11.2667,
+            -0.4
+          ],
+          "thickness_mm": 13.0,
+          "median_mm": 13.0,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 35",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 35"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 43,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 30",
+          "xyz": [
+            -4.6475,
+            5.86,
+            -3.4167
+          ],
+          "thickness_mm": 13.552879973,
+          "median_mm": 13.6707,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 1",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 1"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 4,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 51",
+          "xyz": [
+            -4.6475,
+            -5.8592,
+            -3.4167
+          ],
+          "thickness_mm": 13.552879973,
+          "median_mm": 13.7886,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 23",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 23"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 4,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 28",
+          "xyz": [
+            -4.8975,
+            10.3183,
+            -5.5833
+          ],
+          "thickness_mm": 16.388303094,
+          "median_mm": 16.5062,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 4,
+          "sampled": true,
+          "lying": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 15",
+          "xyz": [
+            10.4358,
+            2.535,
+            -12.5833
+          ],
+          "thickness_mm": 26.921613583,
+          "median_mm": 26.9216,
+          "opposite": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2",
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 2"
+          ],
+          "supported": false,
+          "joined_sides": 1,
+          "samples": 50,
+          "sampled": true,
+          "lying": false
+        }
+      ],
+      "count": 46,
+      "samples_valid": 1952,
+      "min_mm": 1.7,
+      "p05_mm": 2.1407,
+      "p25_mm": 4.0,
+      "median_mm": 10.0,
+      "max_mm": 34.8599,
+      "method": "exact rays into the material from samples on every face, each to the first face it crosses that looks back along it (within 45 deg); none within a knife edge's thin depth that starts or lands on its flanks. Sampled (each item sampled: true): a face's thinnest sample; the listed items under 5 mm refined to the exact least distance to the face across (refined: true) where it runs within 45 deg of both faces' normals and nothing lies between; the field's figures are the samples'",
+      "thinnest_samples": [
+        {
+          "location_xyz": [
+            -7.2026,
+            0.0644,
+            -0.8333
+          ],
+          "thickness_mm": 1.7081
+        },
+        {
+          "location_xyz": [
+            -7.2026,
+            -0.0644,
+            -0.8333
+          ],
+          "thickness_mm": 1.7081
+        },
+        {
+          "location_xyz": [
+            -5.5,
+            0.5407,
+            -1.4
+          ],
+          "thickness_mm": 1.9104
+        },
+        {
+          "location_xyz": [
+            16.1025,
+            -8.4842,
+            -6.4667
+          ],
+          "thickness_mm": 2.0
+        },
+        {
+          "location_xyz": [
+            16.7691,
+            -8.4842,
+            -8.3333
+          ],
+          "thickness_mm": 2.0
+        },
+        {
+          "location_xyz": [
+            16.7691,
+            -8.4842,
+            -6.9333
+          ],
+          "thickness_mm": 2.0
+        },
+        {
+          "location_xyz": [
+            16.7403,
+            10.485,
+            -8.6667
+          ],
+          "thickness_mm": 2.0
+        },
+        {
+          "location_xyz": [
+            15.5772,
+            10.485,
+            -8.3333
+          ],
+          "thickness_mm": 2.0
+        }
+      ]
+    },
+    "gaps": {
+      "items": [
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 12",
+          "xyz": [
+            -4.5642,
+            7.485,
+            -13.0
+          ],
+          "gap_mm": 2.45,
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 14"
+          ],
+          "refined": true
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 32",
+          "xyz": [
+            -4.5642,
+            -5.0342,
+            -6.0
+          ],
+          "gap_mm": 2.45,
+          "faces": [
+            "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 40"
+          ],
+          "refined": true
+        }
+      ],
+      "count": 2,
+      "reported_below_mm": 3.0,
+      "min_mm": 2.45,
+      "method": "exact rays out of the material from samples on every face, to another face of the same part (not a neighbour, not the same hole), each face's narrowest refined to the exact least distance to the face across (refined: true) where it runs within 45 deg of both faces' normals and nothing lies between"
+    },
+    "holes": {
+      "items": [
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 53",
+          "xyz": [
+            -14.0,
+            -8.0,
+            -1.25
+          ],
+          "diameter_mm": 1.6,
+          "orientation": "vertical",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "coverage_deg": 360.0,
+          "faces": [],
+          "depth_mm": 2.5,
+          "through": false,
+          "channel": false,
+          "teardrop": false,
+          "low_z_mm": 10.5
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 54",
+          "xyz": [
+            -14.0,
+            8.0,
+            -1.25
+          ],
+          "diameter_mm": 1.6,
+          "orientation": "vertical",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "coverage_deg": 360.0,
+          "faces": [],
+          "depth_mm": 2.5,
+          "through": false,
+          "channel": false,
+          "teardrop": false,
+          "low_z_mm": 10.5
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 55",
+          "xyz": [
+            -8.0,
+            0.0,
+            -1.25
+          ],
+          "diameter_mm": 1.6,
+          "orientation": "vertical",
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "coverage_deg": 360.0,
+          "faces": [],
+          "depth_mm": 2.5,
+          "through": false,
+          "channel": false,
+          "teardrop": false,
+          "low_z_mm": 10.5
+        }
+      ],
+      "count": 3,
+      "round_deg": 250.0,
+      "horizontal_count": 0
+    },
+    "pins": {
+      "items": [],
+      "count": 0,
+      "round_deg": 250.0
+    },
+    "details": {
+      "items": [],
+      "count": 0,
+      "step_ceiling_mm": 2.0,
+      "across_below_mm": 3.0,
+      "method": "steps between parallel planes up to step_ceiling_mm high, by sides of any surface; a step is a detail while it is narrower than across_below_mm (cad's own figure: no guide states one) and its steps bound the raised top or the sunk floor all round (an island or a pocket: text, a logo, a mark); wider, or a step running on across a face, is the part's geometry, which the walls and gaps judge"
+    },
+    "clearances": {
+      "items": [],
+      "count": 0,
+      "part_count": 1,
+      "body_count": 1,
+      "reported_below_mm": 5.0,
+      "min_mm": null,
+      "exact_face_pairs": 0,
+      "budget": {
+        "points_per_side": 1500,
+        "face_pairs_per_pair": 3,
+        "exact_queries": 90,
+        "overlap_booleans": 4,
+        "exact_below_mm": 1.5
+      },
+      "method": "each pair of parts' triangulations (thinned to points_per_side) find their nearest faces; BRepExtrema measures those face pairs exactly where the triangulations come within 1.5 mm (plus their margin); farther pairs keep the triangulations' distance"
+    },
+    "trapped_volumes": {
+      "items": [],
+      "count": 0,
+      "sealed_count": 0,
+      "trapped_volume_mm3": 0.0,
+      "pitch_mm": 0.2171,
+      "ball_radius_mm": 2.6,
+      "method": "sealed voids exactly, from their own shells; from a voxel field, air wider than its way out (a ball fits in it that cannot leave), whatever its shape; each opening's throat measured on the surface (exact: true), or read off the voxels to two voxels; escape holes the exact holes from a cavity to outside, every other opening's throat measured on the triangulation"
+    },
+    "build_volume": {
+      "largest_volume_mm": [
+        900.0,
+        600.0,
+        900.0
+      ],
+      "largest_fill_ratio": 0.039331824,
+      "fits_largest": true,
+      "volume_mm": [
+        200.0,
+        200.0,
+        200.0
+      ],
+      "volume_origin": "assumed (https://www.hubs.com/knowledge-base/3d-printing-geometry-restrictions/)",
+      "bbox_mm": [
+        36.9358,
+        31.9692,
+        13.0
+      ],
+      "tight_box_mm": [
+        36.9358,
+        31.9692,
+        13.0
+      ],
+      "fill_ratio": 0.16155384,
+      "fits": true,
+      "as_placed_fill_ratio": 0.1847,
+      "upright": "y",
+      "turn_deg": 53.785,
+      "volume_upright": "x",
+      "max_dimension_mm": 36.935798583,
+      "location": "build_volume",
+      "xyz": [
+        -0.0321,
+        0.0004,
+        -6.5
+      ]
+    },
+    "bed": {
+      "items": [
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 1",
+          "xyz": [
+            0.975,
+            9.01,
+            -13.0
+          ],
+          "area_mm2": 280.157,
+          "length_mm": 34.9216
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 23",
+          "xyz": [
+            0.975,
+            -9.0092,
+            -13.0
+          ],
+          "area_mm2": 280.157,
+          "length_mm": 34.9216
+        }
+      ],
+      "count": 2,
+      "contact_area_mm2": 560.314,
+      "footprint_mm": [
+        36.9358,
+        31.9692
+      ],
+      "footprint_area_mm2": 1180.809,
+      "contact_ratio": 0.4745,
+      "contact_length_mm": 34.9216,
+      "sharp_bottom_edges_mm": 257.776,
+      "holes_on_plate": 0
+    },
+    "knife_edges": {
+      "items": [],
+      "count": 0,
+      "knife_below_deg": 45.0,
+      "min_wall_mm": 0.8,
+      "length_mm": 0.0,
+      "method": "convex edges whose material angle, read along the edge, falls under knife_below_deg: angle_deg the least, length_mm the stretch under it; the material at d from such an edge is 2 d tan(angle / 2) thick: thin_depth_mm is where it reaches min_wall_mm"
+    },
+    "stair_stepping": {
+      "items": [],
+      "count": 0,
+      "layer_height_mm": 0.2,
+      "shallow_below_deg": 20.0,
+      "area_by_angle_mm2": {
+        "0.5-5deg": 0.0,
+        "5-10deg": 0.0,
+        "10-15deg": 0.0,
+        "15-20deg": 0.0
+      },
+      "area_mm2": 0.0
+    },
+    "support_volume": {
+      "items": [
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 18",
+          "contact_mm2": 117.28,
+          "cosmetic": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 21",
+          "contact_mm2": 109.55,
+          "cosmetic": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 25",
+          "contact_mm2": 28.331,
+          "cosmetic": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 20",
+          "contact_mm2": 26.982,
+          "cosmetic": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 17",
+          "contact_mm2": 5.396,
+          "cosmetic": false
+        },
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 19",
+          "contact_mm2": 5.396,
+          "cosmetic": false
+        }
+      ],
+      "count": 6,
+      "angle_limit_used_deg": 45.0,
+      "estimated_support_volume_mm3": 1120.03,
+      "part_volume_mm3": 6114.91,
+      "support_to_part_ratio_pct": 18.32,
+      "support_contact_mm2": 292.94,
+      "support_contact_cosmetic_mm2": 0.0,
+      "pitch_mm": 0.1231,
+      "method": "column fill under every down-facing surface under the angle limit, down to the part or the plate, from a raster of the triangulation along Z"
+    },
+    "sections": {
+      "items": [
+        {
+          "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 26",
+          "xyz": [
+            -9.7071,
+            -5.4545,
+            -6.3782
+          ],
+          "thickness_mm": 10.204110484,
+          "at_least": false,
+          "pitch_mm": 0.2171
+        }
+      ],
+      "count": 1,
+      "max_thickness_mm": 10.204110484,
+      "measured_up_to_mm": 12.0,
+      "method": "the largest ball each part's material holds, from its voxel field (to a voxel); thicker than measured_up_to_mm reads at_least",
+      "max_cross_section_mm2": 676.03,
+      "max_cross_section_z_mm": 2.7139,
+      "largest_section_change_mm2": 166.06
+    },
+    "partial": false,
+    "rules": {
+      "title": "cad general rules",
+      "version": "2026-11-10",
+      "note": "general practice: per technology the first published design guide's figure (Hubs, then Protolabs, then Xometry); the build volume the printer's given, else a typical machine (Hubs's: a desktop FDM or SLA printer), assumed; no printer's or shop's own limits",
+      "context": {
+        "technology": "fdm",
+        "nozzle": null,
+        "nozzle_given": false,
+        "material": "pla",
+        "beyond_largest": false,
+        "largest": "900 x 600 x 900",
+        "material_class": "plastic",
+        "angle_limit": 45.0,
+        "angle_given": false,
+        "layer_height": 0.2,
+        "machine_given": false,
+        "machine": "200 x 200 x 200"
+      },
+      "evaluated": 15,
+      "none_found": [
+        "printing.wall",
+        "printing.pin_diameter",
+        "printing.horizontal_hole",
+        "printing.clearance",
+        "printing.emboss_height",
+        "printing.knife_edge"
+      ],
+      "partial": [],
+      "failed": [
+        "printing.overhang_angle"
+      ],
+      "failing": {
+        "error": {},
+        "warning": {
+          "printing.overhang_angle": 1
+        }
+      },
+      "not_measured": {},
+      "absent": {},
+      "outcomes": [
+        {
+          "rule": "printing.wall_supported",
+          "family": "wall_thickness",
+          "field": "thickness_mm",
+          "op": "min",
+          "limit": 0.8,
+          "unit": "mm",
+          "severity": "error",
+          "source": "hubs-thin-walls",
+          "status": "passed",
+          "evaluated": 15,
+          "unmeasured": 0,
+          "failures": []
+        },
+        {
+          "rule": "printing.wall_unsupported",
+          "family": "wall_thickness",
+          "field": "thickness_mm",
+          "op": "min",
+          "limit": 0.8,
+          "unit": "mm",
+          "severity": "error",
+          "source": "hubs-thin-walls",
+          "status": "passed",
+          "evaluated": 20,
+          "unmeasured": 0,
+          "failures": []
+        },
+        {
+          "rule": "printing.wall",
+          "family": "wall_thickness",
+          "field": "thickness_mm",
+          "op": "min",
+          "limit": 0.8,
+          "unit": "mm",
+          "severity": "error",
+          "source": "hubs-thin-walls",
+          "status": "passed",
+          "evaluated": 0,
+          "unmeasured": 0,
+          "failures": [],
+          "reason": "none found: no feature it applies to"
+        },
+        {
+          "rule": "printing.skin_layer",
+          "family": "wall_thickness",
+          "field": "thickness_mm",
+          "op": "min",
+          "limit": 0.2,
+          "unit": "mm",
+          "severity": "error",
+          "source": "cad",
+          "status": "passed",
+          "evaluated": 11,
+          "unmeasured": 0,
+          "failures": []
+        },
+        {
+          "rule": "printing.skin_layers",
+          "family": "wall_thickness",
+          "field": "thickness_mm",
+          "op": "min",
+          "limit": 0.4,
+          "unit": "mm",
+          "severity": "warning",
+          "source": "cad",
+          "status": "passed",
+          "evaluated": 11,
+          "unmeasured": 0,
+          "failures": []
+        },
+        {
+          "rule": "printing.hole_diameter",
+          "family": "holes",
+          "field": "diameter_mm",
+          "op": "min",
+          "limit": 1.0,
+          "unit": "mm",
+          "severity": "warning",
+          "source": "xometry-fdm",
+          "status": "passed",
+          "evaluated": 3,
+          "unmeasured": 0,
+          "failures": []
+        },
+        {
+          "rule": "printing.pin_diameter",
+          "family": "pins",
+          "field": "diameter_mm",
+          "op": "min",
+          "limit": 1.0,
+          "unit": "mm",
+          "severity": "warning",
+          "source": "xometry-fdm-tips",
+          "status": "passed",
+          "evaluated": 0,
+          "unmeasured": 0,
+          "failures": [],
+          "reason": "none found: no feature it applies to"
+        },
+        {
+          "rule": "printing.pin_aspect",
+          "family": "pins",
+          "field": "aspect_ratio",
+          "op": "max",
+          "unit": "ratio",
+          "severity": "warning",
+          "source": "hubs-metal",
+          "status": "not_evaluated",
+          "reason": "the rules give no limit for technology fdm"
+        },
+        {
+          "rule": "printing.overhang_angle",
+          "family": "overhangs",
+          "field": "angle_deg",
+          "op": "min",
+          "limit": 45.0,
+          "unit": "deg",
+          "severity": "warning",
+          "source": "hubs-fdm",
+          "status": "failed",
+          "evaluated": 1,
+          "unmeasured": 0,
+          "failures": [
+            {
+              "value": 0.0,
+              "location": "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 18",
+              "xyz": [
+                -17.2488,
+                -12.7487,
+                -3.0
+              ],
+              "refs": [
+                "Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/Clip_macho_derivado_meowCarrier_MIT_suplemento_3_tornillos/face 18"
+              ],
+              "item": 0
+            }
+          ]
+        },
+        {
+          "rule": "printing.bridge_length",
+          "family": "bridges",
+          "field": "length_mm",
+          "op": "max",
+          "limit": 5.0,
+          "unit": "mm",
+          "severity": "warning",
+          "source": "hubs-fdm",
+          "status": "passed",
+          "evaluated": 1,
+          "unmeasured": 0,
+          "failures": []
+        },
+        {
+          "rule": "printing.cantilever_length",
+          "family": "bridges",
+          "field": "length_mm",
+          "op": "max",
+          "unit": "mm",
+          "severity": "warning",
+          "source": "hubs-sla",
+          "status": "not_evaluated",
+          "reason": "the rules give no limit for technology fdm"
+        },
+        {
+          "rule": "printing.horizontal_hole_diameter",
+          "family": "holes",
+          "field": "diameter_mm",
+          "op": "max",
+          "unit": "mm",
+          "severity": "warning",
+          "source": "protolabs-metal",
+          "status": "not_evaluated",
+          "reason": "the rules give no limit for technology fdm"
+        },
+        {
+          "rule": "printing.horizontal_hole",
+          "family": "holes",
+          "field": "diameter_mm",
+          "op": "max",
+          "limit": 10.0,
+          "unit": "mm",
+          "severity": "warning",
+          "source": "cad",
+          "status": "passed",
+          "evaluated": 0,
+          "unmeasured": 0,
+          "failures": [],
+          "reason": "none found: no feature it applies to"
+        },
+        {
+          "rule": "printing.clearance",
+          "family": "clearances",
+          "field": "distance_mm",
+          "op": "min",
+          "limit": 0.762,
+          "unit": "mm",
+          "severity": "warning",
+          "source": "xometry-3dp",
+          "status": "passed",
+          "evaluated": 0,
+          "unmeasured": 0,
+          "failures": [],
+          "reason": "none found: no feature it applies to"
+        },
+        {
+          "rule": "printing.gap",
+          "family": "gaps",
+          "field": "gap_mm",
+          "op": "min",
+          "limit": 0.762,
+          "unit": "mm",
+          "severity": "warning",
+          "source": "xometry-3dp",
+          "status": "passed",
+          "evaluated": 2,
+          "unmeasured": 0,
+          "failures": []
+        },
+        {
+          "rule": "printing.escape_holes",
+          "family": "trapped_volumes",
+          "field": "escape_holes",
+          "op": "min",
+          "unit": "count",
+          "severity": "error",
+          "source": "hubs-sla",
+          "status": "not_evaluated",
+          "reason": "the rules give no limit for technology fdm"
+        },
+        {
+          "rule": "printing.escape_hole_diameter",
+          "family": "trapped_volumes",
+          "field": "min_escape_hole_mm",
+          "op": "min",
+          "unit": "mm",
+          "severity": "warning",
+          "source": "hubs-sla",
+          "status": "not_evaluated",
+          "reason": "the rules give no limit for technology fdm"
+        },
+        {
+          "rule": "printing.hollow_wall",
+          "family": "trapped_volumes",
+          "field": "min_wall_mm",
+          "op": "min",
+          "unit": "mm",
+          "severity": "warning",
+          "source": "hubs-sla",
+          "status": "not_evaluated",
+          "reason": "the rules give no limit for technology fdm"
+        },
+        {
+          "rule": "printing.build_volume",
+          "family": "build_volume",
+          "field": "fill_ratio",
+          "op": "max",
+          "limit": 1.0,
+          "unit": "ratio",
+          "severity": "warning",
+          "source": "hubs-geometry",
+          "status": "passed",
+          "evaluated": 1,
+          "unmeasured": 0,
+          "failures": []
+        },
+        {
+          "rule": "printing.emboss_height",
+          "family": "details",
+          "field": "height_mm",
+          "op": "min",
+          "limit": 1.0,
+          "unit": "mm",
+          "severity": "warning",
+          "source": "xometry-fdm",
+          "status": "passed",
+          "evaluated": 0,
+          "unmeasured": 0,
+          "failures": [],
+          "reason": "none found: no feature it applies to"
+        },
+        {
+          "rule": "printing.engrave_depth",
+          "family": "details",
+          "field": "height_mm",
+          "op": "min",
+          "unit": "mm",
+          "severity": "warning",
+          "source": "hubs-sla",
+          "status": "not_evaluated",
+          "reason": "the rules give no limit for technology fdm"
+        },
+        {
+          "rule": "printing.engrave_width",
+          "family": "details",
+          "field": "width_mm",
+          "op": "min",
+          "unit": "mm",
+          "severity": "warning",
+          "source": "hubs-sla",
+          "status": "not_evaluated",
+          "reason": "the rules give no limit for technology fdm"
+        },
+        {
+          "rule": "printing.warp_length",
+          "family": "build_volume",
+          "field": "max_dimension_mm",
+          "op": "max",
+          "unit": "mm",
+          "severity": "warning",
+          "source": "protolabs-7mistakes",
+          "status": "not_evaluated",
+          "reason": "the rules give no limit for technology fdm"
+        },
+        {
+          "rule": "printing.knife_edge",
+          "family": "knife_edges",
+          "field": "thickness_mm",
+          "op": "min",
+          "limit": 0.8,
+          "unit": "mm",
+          "severity": "warning",
+          "source": "cad",
+          "status": "passed",
+          "evaluated": 0,
+          "unmeasured": 0,
+          "failures": [],
+          "reason": "none found: no feature it applies to"
+        },
+        {
+          "rule": "printing.section_thickness",
+          "family": "sections",
+          "field": "thickness_mm",
+          "op": "max",
+          "unit": "mm",
+          "severity": "warning",
+          "source": "hubs-metal",
+          "status": "not_evaluated",
+          "reason": "the rules give no limit for technology fdm"
+        }
+      ],
+      "sources": [
+        {
+          "id": "cad",
+          "publisher": "cad",
+          "title": "its own figure: no published guide states one",
+          "url": "https://github.com/earthtojake/text-to-cad",
+          "accessed": ""
+        },
+        {
+          "id": "hubs-fdm",
+          "publisher": "Protolabs Network (Hubs)",
+          "title": "How to design parts for FDM 3D printing",
+          "url": "https://www.hubs.com/knowledge-base/how-design-parts-fdm-3d-printing/",
+          "accessed": "2026-11-10"
+        },
+        {
+          "id": "hubs-geometry",
+          "publisher": "Protolabs Network (Hubs)",
+          "title": "3D printing geometry restrictions",
+          "url": "https://www.hubs.com/knowledge-base/3d-printing-geometry-restrictions/",
+          "accessed": "2026-11-10"
+        },
+        {
+          "id": "hubs-metal",
+          "publisher": "Protolabs Network (Hubs)",
+          "title": "Metal 3D printing design guide",
+          "url": "https://www.hubs.com/knowledge-base/how-design-parts-metal-3d-printing/",
+          "accessed": "2026-11-10"
+        },
+        {
+          "id": "hubs-mjf",
+          "publisher": "Protolabs Network (Hubs)",
+          "title": "How to design parts for MJF 3D printing",
+          "url": "https://www.hubs.com/knowledge-base/how-to-design-parts-for-mjf/",
+          "accessed": "2026-11-10"
+        },
+        {
+          "id": "hubs-sla",
+          "publisher": "Protolabs Network (Hubs)",
+          "title": "How to design parts for SLA 3D printing",
+          "url": "https://www.hubs.com/knowledge-base/how-design-parts-sla-3d-printing/",
+          "accessed": "2026-11-10"
+        },
+        {
+          "id": "hubs-sls",
+          "publisher": "Protolabs Network (Hubs)",
+          "title": "How to design parts for SLS 3D printing",
+          "url": "https://www.hubs.com/knowledge-base/how-design-parts-sls-3d-printing/",
+          "accessed": "2026-11-10"
+        },
+        {
+          "id": "hubs-thin-walls",
+          "publisher": "Protolabs Network (Hubs)",
+          "title": "DFM tips for 3D printed parts with thin walls",
+          "url": "https://www.hubs.com/knowledge-base/dfm-tips-for-3d-printed-parts-with-thin-walls/",
+          "accessed": "2026-11-10"
+        },
+        {
+          "id": "protolabs-7mistakes",
+          "publisher": "Protolabs",
+          "title": "7 mistakes to avoid when designing 3D-printed parts",
+          "url": "https://www.protolabs.com/resources/design-tips/7-mistakes-to-avoid-when-designing-3d-printed-parts/",
+          "accessed": "2026-11-10"
+        },
+        {
+          "id": "protolabs-metal",
+          "publisher": "Protolabs",
+          "title": "Getting started with metal additive manufacturing",
+          "url": "https://www.protolabs.com/resources/design-tips/how-to-design-and-manufacture-metal-3d-printed-parts/",
+          "accessed": "2026-11-10"
+        },
+        {
+          "id": "protolabs-toolkit",
+          "publisher": "Protolabs",
+          "title": "Design for 3D printing toolkit",
+          "url": "https://www.protolabs.com/resources/design-for-3d-printing-toolkit/",
+          "accessed": "2026-11-10"
+        },
+        {
+          "id": "xometry-3dp",
+          "publisher": "Xometry",
+          "title": "3D printing service: general guidelines",
+          "url": "https://www.xometry.com/capabilities/3d-printing-service/",
+          "accessed": "2026-11-10"
+        },
+        {
+          "id": "xometry-fdm",
+          "publisher": "Xometry",
+          "title": "FDM 3D printing mini guide",
+          "url": "https://www.xometry.com/resources/3d-printing/mini-guide-fdm-3d-printing/",
+          "accessed": "2026-11-10"
+        },
+        {
+          "id": "xometry-fdm-tips",
+          "publisher": "Xometry (Xometry Pro)",
+          "title": "FDM 3D printing design tips: best practices and techniques for stronger prints",
+          "url": "https://xometry.pro/en/articles/fdm-design-tips/",
+          "accessed": "2026-11-10"
+        },
+        {
+          "id": "xometry-sla",
+          "publisher": "Xometry (Xometry Pro)",
+          "title": "Quick design reference for SLA",
+          "url": "https://xometry.pro/en/3d-printing-design-guide/quick-guide/stereolithography/",
+          "accessed": "2026-11-10"
+        }
+      ]
+    }
+  },
+  "status": "ok",
+  "reason": null
+}

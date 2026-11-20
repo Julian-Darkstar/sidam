@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/Shine-Bright-Meow/meowCarrier",
+  "revision": "56a87cc2177052fdc1f3a5aafefb5958ffb9a98c",
+  "files": [
+    {
+      "file": "CASE_GoPro_referencia.step",
+      "url": "https://raw.githubusercontent.com/Shine-Bright-Meow/meowCarrier/56a87cc2177052fdc1f3a5aafefb5958ffb9a98c/Printables/STEP/CASE_meowCarrier_503759_GoPro.step",
+      "sha256": "d7d09a04a50b13f157b58dd39c8999bb22a833b753ac306e2629c06eceb14c64"
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/Shine-Bright-Meow/meowCarrier/56a87cc2177052fdc1f3a5aafefb5958ffb9a98c/LICENSE",
+      "sha256": "9695d30440a29ad8ae813a3d893d70d2bbc018e5e577f8570fac2df19c1c5ffa"
+    }
+  ],
+  "use": "Referencia mecanica; no copiar electronica; verificar base real"
+}

@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "path": "22bd9fb2-377a-524d-8587-e1cad17b1845",
+  "findings": [],
+  "summary": "OK Propuesta_PCB_distribucion_56x32_NO_GERBER: no two parts share volume (43 parts at 1 pose, the boxes of 40 pairs met: 23 kept, 17 measured, in 3.47 s)",
+  "measurements": {
+    "name": "Propuesta_PCB_distribucion_56x32_NO_GERBER",
+    "parts": 43,
+    "skipped": 0,
+    "poses": [
+      "as built"
+    ],
+    "pairs": {
+      "boxes_meet": 40,
+      "distinct": 40,
+      "kept": 23,
+      "apart": 0,
+      "measured": 17
+    },
+    "overlaps": [],
+    "fits": [],
+    "unmeasured": [],
+    "slowest": [
+      {
+        "between": [
+          "Propuesta_PCB_distribucion_56x32_NO_GERBER/Pad_IMU_4_SDA",
+          "Propuesta_PCB_distribucion_56x32_NO_GERBER/IMU_modulo_8_pines_2_agujeros_20x16_APROX"
+        ],
+        "seconds": 3.38
+      },
+      {
+        "between": [
+          "Propuesta_PCB_distribucion_56x32_NO_GERBER/Pad_IMU_2_GND",
+          "Propuesta_PCB_distribucion_56x32_NO_GERBER/IMU_modulo_8_pines_2_agujeros_20x16_APROX"
+        ],
+        "seconds": 3.33
+      },
+      {
+        "between": [
+          "Propuesta_PCB_distribucion_56x32_NO_GERBER/Pad_IMU_1_VCC",
+          "Propuesta_PCB_distribucion_56x32_NO_GERBER/IMU_modulo_8_pines_2_agujeros_20x16_APROX"
+        ],
+        "seconds": 3.21
+      },
+      {
+        "between": [
+          "Propuesta_PCB_distribucion_56x32_NO_GERBER/Pad_IMU_3_SCL",
+          "Propuesta_PCB_distribucion_56x32_NO_GERBER/IMU_modulo_8_pines_2_agujeros_20x16_APROX"
+        ],
+        "seconds": 2.82
+      }
+    ],
+    "partial": false,
+    "seconds": 3.47,
+    "resolved": {
+      "poses": [],
+      "fits": [],
+      "min_volume": 0.001
+    },
+    "measured_in": "engine"
+  },
+  "status": "ok",
+  "reason": null
+}

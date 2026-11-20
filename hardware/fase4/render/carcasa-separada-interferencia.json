@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "path": "ba34d2ae-b19b-529a-9caa-ad3f834def89",
+  "findings": [],
+  "summary": "OK Propuesta_carcasa_y_clip_macho_desmontable_NO_FABRICAR: no two parts share volume (7 parts at 1 pose, the boxes of 4 pairs met: 4 measured, in 1.76 s)",
+  "measurements": {
+    "name": "Propuesta_carcasa_y_clip_macho_desmontable_NO_FABRICAR",
+    "parts": 7,
+    "skipped": 0,
+    "poses": [
+      "as built"
+    ],
+    "pairs": {
+      "boxes_meet": 4,
+      "distinct": 4,
+      "kept": 0,
+      "apart": 0,
+      "measured": 4
+    },
+    "overlaps": [],
+    "fits": [],
+    "unmeasured": [],
+    "slowest": [
+      {
+        "between": [
+          "Propuesta_carcasa_y_clip_macho_desmontable_NO_FABRICAR/Carcasa_con_soportes_PCB_independientes",
+          "Propuesta_carcasa_y_clip_macho_desmontable_NO_FABRICAR/Tornillo_union_clip_-8_0"
+        ],
+        "seconds": 1.72
+      },
+      {
+        "between": [
+          "Propuesta_carcasa_y_clip_macho_desmontable_NO_FABRICAR/Carcasa_con_soportes_PCB_independientes",
+          "Propuesta_carcasa_y_clip_macho_desmontable_NO_FABRICAR/Tornillo_union_clip_-14_8"
+        ],
+        "seconds": 1.68
+      },
+      {
+        "between": [
+          "Propuesta_carcasa_y_clip_macho_desmontable_NO_FABRICAR/Carcasa_con_soportes_PCB_independientes",
+          "Propuesta_carcasa_y_clip_macho_desmontable_NO_FABRICAR/Tornillo_union_clip_-14_-8"
+        ],
+        "seconds": 1.65
+      },
+      {
+        "between": [
+          "Propuesta_carcasa_y_clip_macho_desmontable_NO_FABRICAR/Carcasa_con_soportes_PCB_independientes",
+          "Propuesta_carcasa_y_clip_macho_desmontable_NO_FABRICAR/Boton_lateral"
+        ],
+        "seconds": 1.65
+      }
+    ],
+    "partial": false,
+    "seconds": 1.76,
+    "resolved": {
+      "poses": [],
+      "fits": [],
+      "min_volume": 0.001
+    },
+    "measured_in": "engine"
+  },
+  "status": "ok",
+  "reason": null
+}
