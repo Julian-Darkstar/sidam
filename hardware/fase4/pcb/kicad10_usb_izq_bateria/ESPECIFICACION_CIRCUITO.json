@@ -1,0 +1,405 @@
+{
+  "scope": "REV2 USB IZQUIERDA; interfaz TP4056 B/OUT y etapa opcional SIN seleccion definitiva; NO FABRICAR",
+  "parts": {
+    "J1": [
+      "Header_1x08",
+      [
+        19.89,
+        23.62
+      ],
+      270,
+      "ESP fila GPIO5...21"
+    ],
+    "J2": [
+      "Header_1x08",
+      [
+        19.89,
+        8.38
+      ],
+      270,
+      "ESP fila 5V GND 3V3"
+    ],
+    "J3": [
+      "Header_1x08",
+      [
+        33.11,
+        22
+      ],
+      90,
+      "IMU 8 pines"
+    ],
+    "J4": [
+      "Wire_Link_12p7",
+      [
+        35.65,
+        25
+      ],
+      0,
+      "PUENTE GND-AD0"
+    ],
+    "J5": [
+      "Header_1x02",
+      [
+        43,
+        29
+      ],
+      90,
+      "BOTON RESERVA"
+    ],
+    "J6": [
+      "Header_1x02",
+      [
+        10,
+        28
+      ],
+      90,
+      "BATERIA +-"
+    ],
+    "J7": [
+      "Header_1x02",
+      [
+        17,
+        28
+      ],
+      90,
+      "TP4056 B+-"
+    ],
+    "J8": [
+      "Header_1x02",
+      [
+        40,
+        4.5
+      ],
+      90,
+      "TP4056 OUT+-"
+    ],
+    "J9": [
+      "Header_1x02",
+      [
+        28,
+        11
+      ],
+      0,
+      "ETAPA OPCIONAL IN+-"
+    ],
+    "J10": [
+      "Header_1x02",
+      [
+        24,
+        11
+      ],
+      0,
+      "ETAPA OPCIONAL OUT+-"
+    ],
+    "J11": [
+      "Header_1x04",
+      [
+        27,
+        4.5
+      ],
+      90,
+      "INTERRUPTOR DPDT EXTERNO"
+    ]
+  },
+  "nets": {
+    "3V3": [
+      [
+        "J2",
+        "6"
+      ],
+      [
+        "J3",
+        "1"
+      ]
+    ],
+    "GND": [
+      [
+        "J2",
+        "7"
+      ],
+      [
+        "J3",
+        "7"
+      ],
+      [
+        "J4",
+        "2"
+      ],
+      [
+        "J8",
+        "2"
+      ],
+      [
+        "J9",
+        "2"
+      ],
+      [
+        "J10",
+        "2"
+      ]
+    ],
+    "GND_IMU_WIRE": [
+      [
+        "J3",
+        "2"
+      ],
+      [
+        "J4",
+        "1"
+      ]
+    ],
+    "SCL_GPIO5": [
+      [
+        "J1",
+        "8"
+      ],
+      [
+        "J3",
+        "3"
+      ]
+    ],
+    "SDA_GPIO4": [
+      [
+        "J2",
+        "5"
+      ],
+      [
+        "J3",
+        "4"
+      ]
+    ],
+    "BAT_RAW_PLUS": [
+      [
+        "J6",
+        "1"
+      ],
+      [
+        "J7",
+        "1"
+      ]
+    ],
+    "BAT_RAW_MINUS": [
+      [
+        "J6",
+        "2"
+      ],
+      [
+        "J7",
+        "2"
+      ]
+    ],
+    "PROTECTED_OUT_PLUS": [
+      [
+        "J8",
+        "1"
+      ],
+      [
+        "J11",
+        "4"
+      ]
+    ],
+    "ETAPA_IN_CONMUTADA": [
+      [
+        "J11",
+        "3"
+      ],
+      [
+        "J9",
+        "1"
+      ]
+    ],
+    "ETAPA_OUT_VIN": [
+      [
+        "J10",
+        "1"
+      ],
+      [
+        "J11",
+        "2"
+      ]
+    ],
+    "ESP_VIN_CONMUTADO": [
+      [
+        "J11",
+        "1"
+      ],
+      [
+        "J2",
+        "8"
+      ]
+    ]
+  },
+  "routes": [
+    [
+      "BAT_RAW_PLUS",
+      0.8,
+      [
+        [
+          10,
+          28
+        ],
+        [
+          10,
+          26.8
+        ],
+        [
+          11.1,
+          25.7
+        ],
+        [
+          14.7,
+          25.7
+        ],
+        [
+          17,
+          28
+        ]
+      ]
+    ],
+    [
+      "BAT_RAW_MINUS",
+      0.8,
+      [
+        [
+          12.54,
+          28
+        ],
+        [
+          12.54,
+          30.2
+        ],
+        [
+          18.54,
+          30.2
+        ],
+        [
+          19.54,
+          29.2
+        ],
+        [
+          19.54,
+          28
+        ]
+      ]
+    ],
+    [
+      "GND",
+      0.8,
+      [
+        [
+          48.35,
+          22
+        ],
+        [
+          48.35,
+          25
+        ]
+      ]
+    ],
+    [
+      "PROTECTED_OUT_PLUS",
+      0.8,
+      [
+        [
+          34.62,
+          4.5
+        ],
+        [
+          40,
+          4.5
+        ]
+      ]
+    ],
+    [
+      "GND",
+      0.8,
+      [
+        [
+          24,
+          13.54
+        ],
+        [
+          28,
+          13.54
+        ]
+      ]
+    ],
+    [
+      "GND_IMU_WIRE",
+      0.8,
+      [
+        [
+          35.65,
+          22
+        ],
+        [
+          35.65,
+          25
+        ]
+      ]
+    ]
+  ],
+  "copper_tracks_layer": "B.Cu",
+  "board_mm": [
+    56,
+    32,
+    1.6
+  ],
+  "holes_mm": {
+    "diameter": 2.4,
+    "centers": [
+      [
+        4,
+        3
+      ],
+      [
+        52,
+        3
+      ],
+      [
+        52,
+        29
+      ],
+      [
+        4,
+        29
+      ]
+    ]
+  },
+  "assumptions": [
+    "SuperMini alimentada por su pin 5V, confirmar regulador/pinout de placa real",
+    "TP4056 con B+/B- y OUT+/OUT- separados confirmado por usuario; verificar proteccion real",
+    "J9/J10 quedan sin conexion externa hasta verificar regulador real; elevador no comprado ni obligatorio",
+    "Si se usa elevador, ajustar y medir salida a 5V antes de conectar",
+    "Si se omite, solo autorizar puente externo tras verificar regulador, circuito USB y funcionamiento con bateria decreciente",
+    "OFF desconecta entrada y salida del elevador, no hay conmutacion USB automatica",
+    "Cargar y programar con interruptor OFF",
+    "Bateria400mAh: corriente de carga y descarga no verificada",
+    "Paso2.54 y filasESP15.24nominales, pendientes de medir",
+    "Modulos TP4056/elevador por cable, sin huella fisica inventada",
+    "J5 sigue sin GPIO, reserva aislada"
+  ],
+  "external_functions": {
+    "TP4056": "J7 a B+/B-, J8 a OUT+/OUT-, USB propio para cargar",
+    "POWER_STAGE_PENDING": "J9 entrada, J10 salida hacia pin 5V/VIN. Mantener abiertos hasta validar etapa o regulador existente. Los nombres ETAPA_* son identificadores provisionales, no una seleccion de compra.",
+    "SW_DPDT_RUN": [
+      [
+        "J11.1",
+        "J11.2"
+      ],
+      [
+        "J11.3",
+        "J11.4"
+      ]
+    ],
+    "WIRE_J4_REQUIRED": [
+      [
+        "J4.1",
+        "J4.2"
+      ]
+    ],
+    "SW_DPDT_OFF": [],
+    "SW_OFF_unused": "Throws OFF del interruptor sin cablear; el conector J11 solo usa cuatro conductores"
+  },
+  "usb_access": "Modulo desplazado4mm haciaizq; conector rebasa ligeramentePCB. Carcasa requiere ventana para el cuerpo del cable; no asumir USB a ras de pared."
+}

@@ -1,0 +1,62 @@
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xf (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4038b0dc
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5830,len:0x1598
+load:0x403cbf10,len:0xccc
+load:0x403ce710,len:0x301c
+entry 0x403cbf1a
+I (24) boot: ESP-IDF v6.1-beta1 2nd stage bootloader
+I (24) boot: compile time Nov 19 2026 13:37:59
+I (24) boot: chip revision: v0.4
+I (25) boot: efuse block revision: v1.3
+I (25) boot.esp32c3: SPI Speed      : 80MHz
+I (25) boot.esp32c3: SPI Mode       : DIO
+I (25) boot.esp32c3: SPI Flash Size : 2MB
+I (25) boot: Enabling RNG early entropy source...
+I (25) boot: Partition Table:
+I (25) boot: ## Label            Usage          Type ST Offset   Length
+I (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (26) boot:  2 factory          factory app      00 00 00010000 00100000
+I (26) boot: End of partition table
+I (27) esp_image: segment 0: paddr=00010020 vaddr=3c060020 size=13ea0h ( 81568) map
+I (40) esp_image: segment 1: paddr=00023ec8 vaddr=3fc92600 size=0273ch ( 10044) load
+I (42) esp_image: segment 2: paddr=0002660c vaddr=40380000 size=09a0ch ( 39436) load
+I (50) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=57a34h (358964) map
+I (109) esp_image: segment 4: paddr=00087a5c vaddr=40389a0c size=08be4h ( 35812) load
+I (116) esp_image: segment 5: paddr=00090648 vaddr=50000000 size=00024h (    36) load
+I (122) boot: Loaded app from partition at offset 0x10000
+I (122) boot: Disabling RNG early entropy source...
+I (122) cpu_start: Unicore app
+I (131) cpu_start: Pro cpu start user code
+I (131) cpu_start: cpu freq: 160000000 Hz
+I (131) app_init: Application information:
+I (131) app_init: Project name:     sidam
+I (131) app_init: App version:      fase-4-bonding-09
+I (131) app_init: Compile time:     Dec  1 2026 18:40:17
+I (131) app_init: ELF file SHA256:  c216e52c4...
+I (131) app_init: ESP-IDF:          v6.1-beta1
+I (132) efuse_init: Min chip rev:     v0.3
+I (132) efuse_init: Max chip rev:     v1.99 
+I (132) efuse_init: Chip rev:         v0.4
+I (132) heap_init: Initializing. RAM available for dynamic allocation:
+I (132) heap_init: At 3FC96330 len 00029CD0 (167 KiB): RAM
+I (132) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM
+I (133) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM
+I (133) heap_init: At 50000024 len 00001FC4 (7 KiB): RTCRAM
+I (134) spi_flash: detected chip: generic
+I (134) spi_flash: flash io: dio
+W (134) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (135) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (135) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (136) main_task: Started on CPU0
+I (136) main_task: Calling app_main()
+I (136) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (287) SIDAM: I2C=0x68 WHO_AM_I=0x70
+I (287) SIDAM: Modelo identificado por WHO_AM_I: MPU6500
+E (388) SIDAM: Configuracion no coincide: registro 0x6b escrito=0x01 leido=0x0f
+E (389) SIDAM: Inicializacion: ESP_ERR_INVALID_RESPONSE. Revisar alimentacion, SDA/SCL y AD0; reiniciar.
+I (389) main_task: Returned from app_main()

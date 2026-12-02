@@ -1,0 +1,15 @@
+Processing symbol 'J8:SIDAM_Draft:R4B_PAR_VERTICAL'.
+Processing symbol 'J9:SIDAM_Draft:R4B_PAR_VERTICAL'.
+Processing symbol 'J10:SIDAM_Draft:R4B_PAR_VERTICAL'.
+Processing symbol 'J6:SIDAM_Draft:R4B_PAR_HORIZONTAL'.
+Processing symbol 'J7:SIDAM_Draft:R4B_PAR_HORIZONTAL'.
+Processing symbol 'J11:SIDAM_Draft:R4B_INTERRUPTOR'.
+Processing symbol 'J3:SIDAM_Draft:R4B_IMU_CABLES'.
+Processing symbol 'J1:SIDAM_Draft:R4B_ESP_SCL'.
+Processing symbol 'J2:SIDAM_Draft:R4B_ESP_CABLES'.
+Processing symbol 'J5:SIDAM_Draft:R4B_BOTON_RESERVA'.
+No net found for component J5 pad 1 (no pin 1 in symbol).
+No net found for component J5 pad 2 (no pin 2 in symbol).
+
+
+Total warnings: 2, errors: 0.

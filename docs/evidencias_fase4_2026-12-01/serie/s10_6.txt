@@ -1,0 +1,101 @@
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xf (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4038b0dc
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5830,len:0x1598
+load:0x403cbf10,len:0xccc
+load:0x403ce710,len:0x301c
+entry 0x403cbf1a
+I (24) boot: ESP-IDF v6.1-beta1 2nd stage bootloader
+I (24) boot: compile time Nov 19 2026 13:37:59
+I (25) boot: chip revision: v0.4
+I (25) boot: efuse block revision: v1.3
+I (25) boot.esp32c3: SPI Speed      : 80MHz
+I (25) boot.esp32c3: SPI Mode       : DIO
+I (25) boot.esp32c3: SPI Flash Size : 2MB
+I (25) boot: Enabling RNG early entropy source...
+I (25) boot: Partition Table:
+I (25) boot: ## Label            Usage          Type ST Offset   Length
+I (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (26) boot:  2 factory          factory app      00 00 00010000 00100000
+I (27) boot: End of partition table
+I (27) esp_image: segment 0: paddr=00010020 vaddr=3c060020 size=14198h ( 82328) map
+I (41) esp_image: segment 1: paddr=000241c0 vaddr=3fc92800 size=0274ch ( 10060) load
+I (43) esp_image: segment 2: paddr=00026914 vaddr=40380000 size=09704h ( 38660) load
+I (50) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=59110h (364816) map
+I (110) esp_image: segment 4: paddr=00089138 vaddr=40389704 size=08ef0h ( 36592) load
+I (117) esp_image: segment 5: paddr=00092030 vaddr=50000000 size=00024h (    36) load
+I (123) boot: Loaded app from partition at offset 0x10000
+I (123) boot: Disabling RNG early entropy source...
+I (124) cpu_start: Unicore app
+I (132) cpu_start: Pro cpu start user code
+I (132) cpu_start: cpu freq: 160000000 Hz
+I (132) app_init: Application information:
+I (132) app_init: Project name:     sidam
+I (132) app_init: App version:      fase-4-puntaje-10
+I (133) app_init: Compile time:     Dec  1 2026 18:54:31
+I (133) app_init: ELF file SHA256:  4877f51ca...
+I (133) app_init: ESP-IDF:          v6.1-beta1
+I (133) efuse_init: Min chip rev:     v0.3
+I (133) efuse_init: Max chip rev:     v1.99 
+I (133) efuse_init: Chip rev:         v0.4
+I (133) heap_init: Initializing. RAM available for dynamic allocation:
+I (133) heap_init: At 3FC96650 len 000299B0 (166 KiB): RAM
+I (134) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM
+I (134) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM
+I (134) heap_init: At 50000024 len 00001FC4 (7 KiB): RTCRAM
+I (135) spi_flash: detected chip: generic
+I (135) spi_flash: flash io: dio
+W (135) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (136) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (136) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (137) main_task: Started on CPU0
+I (137) main_task: Calling app_main()
+I (145) BLE_INIT: BT controller compile version [51d9dfd]
+I (146) BLE_INIT: Using main XTAL as clock source
+I (146) BLE_INIT: Feature Config, ADV:1, BLE_50:1, DTM:1, SCAN:1, CCA:0, SMP:1, CONNECT:1
+I (147) BLE_INIT: Bluetooth MAC: 30:ed:a0:5b:bd:1e
+I (149) phy_init: phy_version 1235,8bd8c6fc,Apr 13 2026,18:46:20
+I (195) NimBLE: GAP procedure initiated: stop advertising.
+
+I (196) NimBLE: GAP procedure initiated: stop advertising.
+
+I (198) NimBLE: GAP procedure initiated: advertise; 
+I (198) NimBLE: disc_mode=2
+I (198) NimBLE:  adv_channel_map=0 own_addr_type=0 adv_filter_policy=0 adv_itvl_min=0 adv_itvl_max=0
+I (199) NimBLE: 
+
+I (200) SIDAM_BLE: Anuncio SIDAM-F3 rc=0
+I (200) SIDAM_BLE: Estado de prealerta S:0:WATCH:0
+I (201) SIDAM_BTN: Boton de cancelacion en GPIO10 (a GND, pull-up interno)
+I (201) SIDAM: Sesgo: sin registro, se usa el medido (-8.82 0.05 -9.66)
+I (202) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (353) SIDAM: I2C=0x68 WHO_AM_I=0x71
+E (353) SIDAM: Identidad inesperada: registro 0x75=0x71; esperado MPU6050=0x68 o MPU6500=0x70.
+E (354) SIDAM: Inicializacion del sensor fallo (ESP_ERR_INVALID_RESPONSE), intento 1. Revisar soldaduras de SDA/SCL, VCC y GND; reintentando.
+I (554) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (705) SIDAM: I2C=0x68 WHO_AM_I=0x71
+E (705) SIDAM: Identidad inesperada: registro 0x75=0x71; esperado MPU6050=0x68 o MPU6500=0x70.
+E (705) SIDAM: Inicializacion del sensor fallo (ESP_ERR_INVALID_RESPONSE), intento 2. Revisar soldaduras de SDA/SCL, VCC y GND; reintentando.
+I (906) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (1057) SIDAM: I2C=0x68 WHO_AM_I=0x71
+E (1057) SIDAM: Identidad inesperada: registro 0x75=0x71; esperado MPU6050=0x68 o MPU6500=0x70.
+E (1058) SIDAM: Inicializacion del sensor fallo (ESP_ERR_INVALID_RESPONSE), intento 3. Revisar soldaduras de SDA/SCL, VCC y GND; reintentando.
+I (1258) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (1409) SIDAM: I2C=0x68 WHO_AM_I=0x71
+E (1409) SIDAM: Identidad inesperada: registro 0x75=0x71; esperado MPU6050=0x68 o MPU6500=0x70.
+E (1410) SIDAM: Inicializacion del sensor fallo (ESP_ERR_INVALID_RESPONSE), intento 4. Revisar soldaduras de SDA/SCL, VCC y GND; reintentando.
+I (1610) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (1761) SIDAM: I2C=0x68 WHO_AM_I=0x71
+E (1761) SIDAM: Identidad inesperada: registro 0x75=0x71; esperado MPU6050=0x68 o MPU6500=0x70.
+E (1762) SIDAM: Inicializacion del sensor fallo (ESP_ERR_INVALID_RESPONSE), intento 5. Revisar soldaduras de SDA/SCL, VCC y GND; reintentando.
+I (1859) SIDAM_BLE: Conexion status=0
+I (2039) SIDAM_BLE: Cifrado del enlace status=0
+I (2039) SIDAM_BLE: Notificaciones habilitadas=1
+I (3762) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (3913) SIDAM: I2C=0x68 WHO_AM_I=0x71
+E (3913) SIDAM: Identidad inesperada: registro 0x75=0x71; esperado MPU6050=0x68 o MPU6500=0x70.
+E (3914) SIDAM: Inicializacion del sensor fallo (ESP_ERR_INVALID_RESPONSE), intento 6. Revisar soldaduras de SDA/SCL, VCC y GND; reintentando.

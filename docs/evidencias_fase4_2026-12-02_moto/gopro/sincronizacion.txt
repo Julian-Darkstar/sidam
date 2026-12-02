@@ -1,0 +1,2 @@
+Inicio del video unido = 32287.80 s del dia (hora local CST, UTC-6), segun GPSU de la GoPro.
+t_video = hora_telefono - 32287.80 s

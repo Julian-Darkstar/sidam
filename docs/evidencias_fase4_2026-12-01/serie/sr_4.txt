@@ -1,0 +1,83 @@
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xf (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4038b0dc
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5830,len:0x1598
+load:0x403cbf10,len:0xccc
+load:0x403ce710,len:0x301c
+entry 0x403cbf1a
+I (24) boot: ESP-IDF v6.1-beta1 2nd stage bootloader
+I (24) boot: compile time Nov 19 2026 13:37:59
+I (24) boot: chip revision: v0.4
+I (25) boot: efuse block revision: v1.3
+I (25) boot.esp32c3: SPI Speed      : 80MHz
+I (25) boot.esp32c3: SPI Mode       : DIO
+I (25) boot.esp32c3: SPI Flash Size : 2MB
+I (25) boot: Enabling RNG early entropy source...
+I (25) boot: Partition Table:
+I (25) boot: ## Label            Usage          Type ST Offset   Length
+I (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (26) boot:  2 factory          factory app      00 00 00010000 00100000
+I (27) boot: End of partition table
+I (27) esp_image: segment 0: paddr=00010020 vaddr=3c060020 size=14490h ( 83088) map
+I (41) esp_image: segment 1: paddr=000244b8 vaddr=3fc92800 size=02754h ( 10068) load
+I (43) esp_image: segment 2: paddr=00026c14 vaddr=40380000 size=09404h ( 37892) load
+I (50) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=59bcch (367564) map
+I (110) esp_image: segment 4: paddr=00089bf4 vaddr=40389404 size=091f0h ( 37360) load
+I (118) esp_image: segment 5: paddr=00092dec vaddr=50000000 size=00024h (    36) load
+I (124) boot: Loaded app from partition at offset 0x10000
+I (124) boot: Disabling RNG early entropy source...
+I (124) cpu_start: Unicore app
+I (133) cpu_start: Pro cpu start user code
+I (133) cpu_start: cpu freq: 160000000 Hz
+I (133) app_init: Application information:
+I (133) app_init: Project name:     sidam
+I (133) app_init: App version:      fase-4-puntaje-10
+I (133) app_init: Compile time:     Dec  1 2026 18:54:31
+I (133) app_init: ELF file SHA256:  1ad991d9f...
+I (133) app_init: ESP-IDF:          v6.1-beta1
+I (133) efuse_init: Min chip rev:     v0.3
+I (134) efuse_init: Max chip rev:     v1.99 
+I (134) efuse_init: Chip rev:         v0.4
+I (134) heap_init: Initializing. RAM available for dynamic allocation:
+I (134) heap_init: At 3FC966D0 len 00029930 (166 KiB): RAM
+I (134) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM
+I (134) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM
+I (135) heap_init: At 50000024 len 00001FC4 (7 KiB): RTCRAM
+I (136) spi_flash: detected chip: generic
+I (136) spi_flash: flash io: dio
+W (136) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (136) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (137) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (138) main_task: Started on CPU0
+I (138) main_task: Calling app_main()
+I (146) BLE_INIT: BT controller compile version [51d9dfd]
+I (146) BLE_INIT: Using main XTAL as clock source
+I (147) BLE_INIT: Feature Config, ADV:1, BLE_50:1, DTM:1, SCAN:1, CCA:0, SMP:1, CONNECT:1
+I (148) BLE_INIT: Bluetooth MAC: 30:ed:a0:5b:bd:1e
+I (149) phy_init: phy_version 1235,8bd8c6fc,Apr 13 2026,18:46:20
+I (195) NimBLE: GAP procedure initiated: stop advertising.
+
+I (196) NimBLE: GAP procedure initiated: stop advertising.
+
+I (198) NimBLE: GAP procedure initiated: advertise; 
+I (199) NimBLE: disc_mode=2
+I (199) NimBLE:  adv_channel_map=0 own_addr_type=0 adv_filter_policy=0 adv_itvl_min=0 adv_itvl_max=0
+I (199) NimBLE: 
+
+I (200) SIDAM_BLE: Anuncio SIDAM-F3 rc=0
+I (200) SIDAM_BLE: Estado de prealerta S:0:WATCH:0
+I (201) SIDAM_BTN: Boton de cancelacion en GPIO10 (a GND, pull-up interno)
+I (202) SIDAM: Sesgo guardado: 0.00 0.00 0.00 grados/s
+I (204) SIDAM: Ensamblador RISC-V sidam_imu_unpack: autoprueba correcta; 141 ciclos/llamada (C: 227)
+I (205) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (355) SIDAM: Bus I2C recuperado (10 pulsos de SCL)
+I (357) SIDAM: I2C=0x68 WHO_AM_I=0x70
+I (357) SIDAM: Modelo identificado por WHO_AM_I: MPU6500
+I (892) SIDAM: Diagnostico sensor (reloj del giroscopio): aceleracion viva (variacion 18), giroscopio vivo (max 183)
+I (893) SIDAM: Adquisicion 100 Hz nominales; +/-16 g, +/-2000 grados/s; detector OFF hasta ARM
+I (5887) SIDAM: Salud sensor Q:0:0:1050:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (10887) SIDAM: Salud sensor Q:0:0:1051:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)

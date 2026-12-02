@@ -1,0 +1,42 @@
+# Lineas del registro de la app (adb logcat -s SIDAM) leidas durante la sesion del 1-dic-2026.
+# El bufer de logcat se limpio antes de la OTA (adb logcat -c); estas lineas se copiaron de la lectura
+# hecha en su momento. Formato F:<puntaje>:<pico g x10>:<giro max>:<inclinacion>:<banderas hex>.
+
+## Sesion 1: dispositivo en la mano, FW 10 antes del requisito de consecuencia
+20:58:13.772 Enviamos ARM
+20:59:30.679 dispara · puntaje 8 · pico 21.0+ g (saturado) · giro 1650 °/s · inclinacion 14° · caida libre     [1 caida]
+21:00:06.922 dispara · puntaje 9 · pico 6.9+ g (saturado) · giro 2169 °/s · inclinacion 165° · F:9:69:2169:165:13   [2 rodar]
+21:01:17.178 dispara · puntaje 8 · pico 4.2+ g (saturado) · giro 2129 °/s · inclinacion 36° · F:8:42:2129:36:13    [muneca, falso]
+21:01:41.328 dispara · puntaje 5 · pico 3.9 g · giro 474 °/s · inclinacion 2° · F:5:39:474:2:11                  [muneca, falso]
+21:01:56.543 descartado · puntaje 4 · pico 5.8 g · giro 139 °/s · inclinacion 7° · F:4:58:139:7:10               [golpecito/mesa]
+21:02:05.636 descartado · puntaje 4 · pico 3.4 g · giro 149 °/s · inclinacion 17° · F:4:34:149:17:10             [golpecito/mesa]
+21:02:24.193 dispara · puntaje 10 · pico 22.3+ g (saturado) · giro 1081 °/s · inclinacion 86° · caida libre · F:10:223:1081:86:17 [1 caida]
+21:02:54.142 dispara · puntaje 5 · pico 3.1 g · giro 1507 °/s · inclinacion 3° · F:5:31:1507:3:11               [muneca, falso]
+21:03:06.048 dispara · puntaje 9 · pico 10.1 g · giro 1299 °/s · inclinacion 111° · F:9:101:1299:111:11          [2 rodar]
+
+## Sesion 2: en la mano, con requisito de consecuencia (inclinacion >=45)
+21:20:14.305 Enviamos ARM
+21:20:20.425 descartado · F:6:62:2109:8:10     [muneca]
+21:20:25.830 descartado · F:6:52:2002:2:10     [muneca]
+21:20:34.648 dispara · F:10:167:1172:174:17    [caida]
+21:21:19.646 dispara · F:8:179:1195:13:15      [caida]
+21:21:39.262 descartado (sin calma, 6 s) · F:4:43:449:8:50  [muneca]
+21:21:45.055 descartado · F:6:49:2172:9:10     [muneca]
+21:21:52.779 dispara (sin calma, 6 s) · F:7:63:2113:50:51   [muneca, falso; dispositivo suelto]
+21:22:06.604 dispara · F:8:59:1587:59:11       [muneca, falso; dispositivo suelto]
+21:22:27.087 descartado · F:7:43:990:31:10     [muneca]
+
+## Sesion 3: dispositivo montado en el casco
+21:28:20.354 Enviamos ARM
+21:28:28.908 dispara · F:6:32:125:59:11        [1 ponerse/quitarse, falso -> corregido con giro >=300 °/s]
+21:30:04.846 descartado · F:5:31:448:17:10     [2-3 cabeza]
+21:31:59.158 descartado sin giro · F:2:45:95:0:20 [4 golpecito]
+21:32:04.912 descartado · F:5:49:387:9:10      [5 mesa]
+21:32:52.036 dispara · F:10:106:565:117:15     [6 caida ~1 m]
+21:33:46.425 dispara · F:7:37:806:46:11        [7 rodar]
+
+## OTA
+22:03:35.336 Actualizacion a fase-4-ota-11-prueba (568672 bytes)
+22:03:35.436 MTU 256: bloques de 253 bytes
+22:04:54.003 Imagen verificada. El casco se reinicia con la version nueva
+22:05:01.204 Firmware del casco: fase-4-ota-11-prueba

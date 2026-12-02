@@ -1,3 +1,5 @@
+**Revisión actual: usar la carpeta `revision4/` para la PCB de 62 x 38 mm, nombres de componentes y PDFs Carta/A4 de tres páginas. Las plantillas de este nivel conservan la tarjeta anterior de 56 x 32 mm como antecedente.**
+
 # Maqueta de carcasa para papel
 
 Elegir solo una versión: Carta (215.9 x 279.4 mm) o A4 (210 x 297 mm). Imprimir a tamaño real / 100%, sin ajustar a página. La barra de control debe medir exactamente 100 mm en la hoja impresa; si no lo hace, corregir la configuración antes de recortar.

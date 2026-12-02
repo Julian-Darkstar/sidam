@@ -23,10 +23,12 @@ int main(void) {
  }
  assert(positives==1);
  sidam_detector_gap(&soft);assert(soft.soft_profile);
- calibrate(&soft,5000);
- float saturation[6]={8,0,0,0,0,0};
- assert(!sidam_detector_feed(&soft,saturation,7000));assert(soft.soft_profile && soft.stage==DET_LIMIT);
- calibrate(&soft,7010);assert(soft.soft_profile);
+ calibrate(&soft,14000); // Tras el enfriamiento de 10 s, que un hueco ya no acorta.
+ float saturation[6]={16,0,0,0,0,0};
+ assert(!sidam_detector_feed(&soft,saturation,16000));assert(soft.soft_profile && soft.stage==DET_IMPACT && soft.calibrated);
+ // FW 10: golpe que satura (fuerte) y reposo posterior completa el patron aun sin giro.
+ positives=0;for(unsigned t=16010;t<=18000;t+=10)positives+=sidam_detector_feed(&soft,rest,t);
+ assert(positives==1 && soft.soft_profile && soft.features.saturated && !soft.features.rotated);
  sidam_detector_reset_profile(&soft,true);calibrate(&soft,0);
  float tilt[6]={0,0,1,0,42,0};
  assert(!sidam_detector_feed(&soft,tilt,2000));assert(soft.stage==DET_READY);

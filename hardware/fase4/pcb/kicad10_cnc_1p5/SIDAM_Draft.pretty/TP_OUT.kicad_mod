@@ -1,0 +1,70 @@
+(footprint "TP_OUT"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.99")
+	(layer "F.Cu")
+	(descr "SIDAM CNC: ojales para cables, cobre D3, taladro D1; NO header comercial")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "12518c52-4e1d-42f5-93cb-b306c94cc15f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TP_OUT"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(uuid "258b3003-aeb7-4c91-b72a-58f56399bd30")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bcfd64c4-81e9-4457-bc4a-5a195da6bb97")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4d55df26-53e3-4d67-97fe-2e30c0bc304c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 3 3)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "aec83077-4798-49f1-8e2c-c3073a1e4487")
+	)
+	(pad "2" thru_hole circle
+		(at 0 -5)
+		(size 3 3)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "975495bd-a241-4eb3-ae6e-3005ceb6dac6")
+	)
+	(embedded_fonts no)
+)

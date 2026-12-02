@@ -1,0 +1,52 @@
+c01_esp32c3.jpg	ESP32-C3 SuperMini (captura de compra)	informe/evidencia_compra/01_esp32_c3_88_95.png
+c02_tp4056.jpg	TP4056 USB-C (captura de compra)	informe/evidencia_compra/02_paquete_tp4056_87_99.png
+c03_gy521.jpg	GY-521 (captura de compra)	informe/evidencia_compra/03_paquete_imu_268_00.png
+c04_bateria.jpg	Batería LiPo 400 mAh (captura de compra)	informe/evidencia_compra/04_bateria_84_16.png
+c05_boton_steren.jpg	Botón AU-1013	Steren
+c06_switch_steren.jpg	Switch BTS-09	Steren
+c07_cableado.jpg	Cableado rojo/negro (foto propia)	Proceso_Armado
+c08_carcasa.jpg	Carcasa impresa (foto propia)	06_Producto_Armado
+c09_carcasa_prueba.jpg	Carcasa de prueba (30-nov)	capturas_app
+c10_tapa_boton.jpg	Tapa y botón corregidos (foto propia)	06_Producto_Armado
+c11_bases_gopro.jpg	Base de montaje tipo GoPro en el dispositivo (foto propia)	06_Producto_Armado
+c12_tornillo_m4.jpg	Tornillo M4 (Afrank99, CC BY-SA 3.0)	Wikimedia Commons
+c13_inserto_laton.jpg	Inserto de latón (Dhruvvasoya91, CC BY-SA 4.0)	Wikimedia Commons
+fig01_logo_sidam.png	Logo de SIDAM (portada)	sidam/assets/identidad/sidam_logo_aprobado.png
+fig02_producto_terminado_vistas.jpg	Producto terminado: tapa, interruptor, puerto USB-C y base de montaje	06_Producto_Armado
+fig03_diagrama_conexiones_i2c.png	Diagrama de conexiones I2C ESP32-C3 / GY-521	sidam/informe/diagrama_conexiones/sidam_conexion_i2c_revision.png
+fig04_arquitectura_sistema.png	Arquitectura del sistema SIDAM (elaboración propia)	generada
+fig05_fase2_montaje_esp32.png	Fase 2: montaje en protoboard (ESP32-C3)	sidam/informe/fotos_circuito/esp32_conexiones.png
+fig06_fase2_montaje_imu.png	Fase 2: montaje en protoboard (IMU)	sidam/informe/fotos_circuito/imu_conexiones.png
+fig07_fase2_flujo_adquisicion.png	Fase 2: flujo de adquisición	sidam/informe/rubrica/flujo_adquisicion.png
+fig08_fase2_reposo_ema.png	Fase 2: reposo con y sin filtro EMA	sidam/informe/fase2_reposo.png
+fig09_fase2_seis_orientaciones.png	Fase 2: verificación de ejes en seis orientaciones	sidam/informe/rubrica/seis_orientaciones.png
+fig10_fase3_secuencia_fisica.png	Fase 3: secuencia física del detector	sidam/informe/fase3/secuencia_fisica.png
+fig11_fase3_prealerta_ble.png	Fase 3: prealerta y alerta vistas por BLE	sidam/informe/fase3/nrf_prealerta_alerta.png
+fig12_fase3_app_anterior_prealerta.jpg	App anterior: prealerta del ensayo (27-nov)	sidam/evidencias/fase4/capturas_app/2026-11-27_03_prealerta_ensayo.jpg
+fig13_pcb_diseno.png	Diseño de la PCB v1.1 (60×34 mm)	SIDAM_FISICO/01_PCB/SIDAM_v1_1_serigrafia_vista.png
+fig14_pcb_fresada.jpg	PCB fresada por CNC (lado cobre)	SIDAM_FISICO/06_Producto_Armado/WhatsApp Image 2026-12-01 at 6.29.07 PM.jpeg
+fig15_soldadura_pcb.jpg	Soldadura de componentes en la PCB	SIDAM_FISICO/06_Producto_Armado/Proceso_Armado/WhatsApp Image 2026-12-01 at 6.32.08 PM (2).jpeg
+fig16_pcb_montada.jpg	PCB con ESP32-C3, GY-521 y TP4056 montados	SIDAM_FISICO/06_Producto_Armado/Proceso_Armado/WhatsApp Image 2026-12-01 at 6.32.08 PM (3).jpeg
+fig17_render_ensamble.png	Render del ensamble (PCB, batería, interruptor)	SIDAM_FISICO/03_Ensamble_y_renders/SIDAM_render_arriba.png
+fig18_carcasa_planos.png	Planos de la carcasa v2	SIDAM_FISICO/02_Carcasa/SIDAM_caja_v2_planos.png
+fig19_carcasa_interior.jpg	Electrónica dentro de la carcasa impresa	SIDAM_FISICO/06_Producto_Armado/Proceso_Armado/WhatsApp Image 2026-12-01 at 6.32.06 PM (1).jpeg
+fig20_ensayo_caida_piso.jpg	Ensayo de caída al piso con la carcasa de prueba (30-nov)	sidam/evidencias/fase4/capturas_app/2026-11-30_04_caida_al_piso.jpg
+fig21_ensamblador_vs_c.png	Ciclos por llamada: ensamblador frente a C	generada
+fig22_app_inicio.jpg	App: Inicio con el casco conectado y el detector activo	sidam/evidencias/fase4/capturas_app/2026-12-02_09_inicio_conectado_detector_activo.jpg
+fig23_app_prealerta.jpg	App: prealerta con cuenta regresiva y botón «Estoy bien»	sidam/evidencias/fase4/capturas_app/2026-12-02_13_prealerta_anillo_14s.jpg
+fig24_app_pruebas_firmware.jpg	App: salud del sensor, firmware y registro	sidam/evidencias/fase4/capturas_app/2026-12-02_12_salud_firmware_moto12_registro.jpg
+fig25_app_selector_firmware.jpg	Selector de archivo de firmware para la OTA	sidam/evidencias/fase4/capturas_app/2026-12-02_03_selector_firmware.jpg
+fig26_ota_40pct.jpg	Actualización OTA en curso (40 %)	sidam/evidencias/fase4/capturas_app/2026-12-02_05_ota_40pct.jpg
+fig27_ota_actualizado.jpg	OTA terminada: «Actualizado a fase-4-moto-12»	sidam/evidencias/fase4/capturas_app/2026-12-02_08_ota_actualizado_moto12.jpg
+fig28_alerta_activa.jpg	Alerta activa: SMS enviado y llamada en curso; botón 911 manual	sidam/evidencias/fase4/capturas_app/2026-12-02_20_alerta_activa_sms_y_llamada.jpg
+fig29_sms_recibido_mapa.jpg	SMS recibido por el contacto con la ubicación	sidam/evidencias/fase4/capturas_app/2026-12-02_23_sms_ubicacion_recibido_mapa.jpg
+fig30_llamada_saliente.jpg	Llamada saliente automática al contacto (número oculto)	capturas_app/_19
+fig31_permisos.jpg	Permisos concedidos a la app	sidam/evidencias/fase4/capturas_app/2026-12-02_15_permisos_sms_llamadas_ubicacion.jpg
+fig32_contacto_configurado.jpg	Contacto de confianza configurado (número oculto)	capturas_app/_17
+fig33_calibracion_sesiones.png	Clasificación correcta antes y después de cada ajuste	generada
+fig34_recorrido_moto_linea_tiempo.png	Línea de tiempo del recorrido: telemetría GoPro y eventos de SIDAM	generada
+fig35_video_falsa_alarma.jpg	Video con telemetría: prealerta por el tope (09:12:32)	video con overlay
+fig36_video_descartado.jpg	Video con telemetría: tope descartado por SIDAM (09:12:09)	video con overlay
+fig37_video_inicio_recorrido.jpg	Video con telemetría: inicio del recorrido	video con overlay
+fig38_picos_sidam_vs_gopro.png	Picos de aceleración de cada candidato: SIDAM frente a GoPro	generada
+fig39_costos_por_concepto.png	Costo del prototipo por concepto	generada

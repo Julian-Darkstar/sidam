@@ -1,0 +1,2403 @@
+(kicad_pcb
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.99")
+	(general
+		(thickness 1.6)
+		(legacy_teardrops no)
+	)
+	(paper "A4")
+	(layers
+		(0 "F.Cu" signal)
+		(2 "B.Cu" signal)
+		(9 "F.Adhes" user "F.Adhesive")
+		(11 "B.Adhes" user "B.Adhesive")
+		(13 "F.Paste" user)
+		(15 "B.Paste" user)
+		(5 "F.SilkS" user "F.Silkscreen")
+		(7 "B.SilkS" user "B.Silkscreen")
+		(1 "F.Mask" user)
+		(3 "B.Mask" user)
+		(17 "Dwgs.User" user "User.Drawings")
+		(19 "Cmts.User" user "User.Comments")
+		(21 "Eco1.User" user "User.Eco1")
+		(23 "Eco2.User" user "User.Eco2")
+		(25 "Edge.Cuts" user)
+		(27 "Margin" user)
+		(31 "F.CrtYd" user "F.Courtyard")
+		(29 "B.CrtYd" user "B.Courtyard")
+		(35 "F.Fab" user)
+		(33 "B.Fab" user)
+		(39 "User.1" user)
+		(41 "User.2" user)
+		(43 "User.3" user)
+		(45 "User.4" user)
+	)
+	(setup
+		(pad_to_mask_clearance 0)
+		(allow_soldermask_bridges_in_footprints no)
+		(tenting
+			(front yes)
+			(back yes)
+		)
+		(covering
+			(front no)
+			(back no)
+		)
+		(plugging
+			(front no)
+			(back no)
+		)
+		(capping no)
+		(filling no)
+		(pcbplotparams
+			(layerselection 0x00000000_00000000_55555555_5755f5ff)
+			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
+			(disableapertmacros no)
+			(usegerberextensions no)
+			(usegerberattributes yes)
+			(usegerberadvancedattributes yes)
+			(creategerberjobfile yes)
+			(dashed_line_dash_ratio 12)
+			(dashed_line_gap_ratio 3)
+			(svgprecision 4)
+			(plotframeref no)
+			(mode 1)
+			(useauxorigin no)
+			(pdf_front_fp_property_popups yes)
+			(pdf_back_fp_property_popups yes)
+			(pdf_metadata yes)
+			(pdf_single_document no)
+			(dxfpolygonmode yes)
+			(dxfimperialunits yes)
+			(dxfusepcbnewfont yes)
+			(psnegative no)
+			(psa4output no)
+			(plot_black_and_white yes)
+			(sketchpadsonfab no)
+			(plotpadnumbers no)
+			(hidednponfab no)
+			(sketchdnponfab yes)
+			(crossoutdnponfab yes)
+			(subtractmaskfromsilk no)
+			(outputformat 1)
+			(mirror no)
+			(drillshape 1)
+			(scaleselection 1)
+			(outputdirectory "")
+		)
+	)
+	(footprint "SIDAM_Draft:R4B_PAR_VERTICAL"
+		(layer "F.Cu")
+		(uuid "3a34df32-42ff-43cf-b3cf-d2514338fe5d")
+		(at 37 13)
+		(descr "SIDAM CNC: ojales para cables, cobre D3, taladro D1; NO header comercial")
+		(property "Reference" "J10"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "68ba560e-d71e-4c49-8077-fd5cea6ceed4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "ETAPA OPCIONAL OUT+ GND"
+			(at 0 2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d7b2703d-0064-4561-bd89-462936fac833")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e2d8147f-8faf-4298-bbea-46c56604092c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cdabfee7-ad63-4c74-8561-d02b497cb742")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/cd201d8a-9d01-59d5-8d15-71391a1d5ad6")
+		(sheetname "/")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "ETAPA_OUT_VIN")
+			(pintype "passive")
+			(uuid "a9f4351f-9603-4368-b427-bfa31ab0d09e")
+		)
+		(pad "2" thru_hole circle
+			(at 0 6)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(pintype "passive")
+			(uuid "de236708-e38d-43f7-993d-a52c70af544e")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "SIDAM_Draft:R4B_ESP_SCL"
+		(layer "F.Cu")
+		(uuid "52923ab1-b5bc-48b8-b44c-1a3c99f9c9e9")
+		(at 8.5 10.5)
+		(descr "SIDAM CNC: ojales para cables, cobre D3, taladro D1; NO header comercial")
+		(property "Reference" "J1"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fac05804-d2c5-4ae8-8893-4ee07556aef2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "ESP GPIO5 SCL POR CABLE"
+			(at 0 2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fbe7f404-88ad-492c-b05c-f9651be52387")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9c6ef96-71ff-44e5-9712-1ad8e1925299")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d93a510c-563c-47ec-903f-dbdf8dc8fa75")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/54a100bd-6a59-56e7-baee-db9ff2ecaa32")
+		(sheetname "/")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "8" thru_hole circle
+			(at 0 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "SCL_GPIO5")
+			(pintype "passive")
+			(uuid "aab77f1b-4899-46f7-b043-77fa50fe10ab")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "SIDAM_Draft:Hole_2p4_Draft"
+		(layer "F.Cu")
+		(uuid "56a61d42-a36e-4778-9c05-d0f518055c99")
+		(at 55 32)
+		(descr "Mounting Hole 2.2mm, no annular, M2")
+		(tags "mounting hole 2.2mm no annular m2")
+		(property "Reference" "H3"
+			(at 0 -3.2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "15921a0e-eaa3-4a98-8a21-054fb844467a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole_2.2mm_M2"
+			(at 0 3.2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3f1e63af-5f4f-46d6-b1ef-6c9ff875463e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fba92bf7-cfeb-4590-8252-751bed47aa88")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fcf6b39e-a4be-4bf1-8a67-9ac83805033a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "9cf1c5ea-2440-4e90-aaed-0f52bf71f4a8")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "823289e9-7651-4b03-b304-d6a10bd78c27")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0.3 0 0)
+			(layer "F.Fab")
+			(uuid "1949db7c-9c3f-4bff-a9d1-4688c4d8287e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 2.4 2.4)
+			(drill 2.4)
+			(layers "*.Cu" "*.Mask")
+			(uuid "3d3662de-6083-45e1-9229-61bea8ea2e12")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "SIDAM_Draft:R4B_INTERRUPTOR"
+		(layer "F.Cu")
+		(uuid "616991d8-7947-4faa-8614-c5eada9ff7a1")
+		(at 25 3)
+		(descr "SIDAM CNC: ojales para cables, cobre D3, taladro D1; NO header comercial")
+		(property "Reference" "J11"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1d1511a1-52e8-4b29-a798-8f6be0f5b6a2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "INTERRUPTOR DOS POLOS"
+			(at 0 2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "394c601c-ba88-44ee-873e-17edb2de26fe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ac673672-745e-4437-91fe-252a7f46c364")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ebcf3a26-1a11-4f65-a89c-6d9d0a2204c8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/59cda73e-e7cf-5494-a544-07e70b83edc9")
+		(sheetname "/")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "ESP_VIN_CONMUTADO")
+			(pintype "passive")
+			(uuid "07082e0e-23f3-46d5-868d-b06c13a8a36f")
+		)
+		(pad "2" thru_hole circle
+			(at 6 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "ETAPA_OUT_VIN")
+			(pintype "passive")
+			(uuid "ac0e3fa6-ec33-4e61-a58d-d9c7c423c47f")
+		)
+		(pad "3" thru_hole circle
+			(at 12 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "ETAPA_IN_CONMUTADA")
+			(pintype "passive")
+			(uuid "8e7f3af2-0888-4bf8-82a7-9a9b1d7530ea")
+		)
+		(pad "4" thru_hole circle
+			(at 18 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PROTECTED_OUT_PLUS")
+			(pintype "passive")
+			(uuid "319c2092-4269-46a4-b4a4-6459f1cedbcf")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "SIDAM_Draft:Hole_2p4_Draft"
+		(layer "F.Cu")
+		(uuid "64fcad90-63c3-4899-b54e-1393a65c5024")
+		(at 55 6)
+		(descr "Mounting Hole 2.2mm, no annular, M2")
+		(tags "mounting hole 2.2mm no annular m2")
+		(property "Reference" "H2"
+			(at 0 -3.2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e169e921-aea0-4f21-a0e1-d672555ebf81")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole_2.2mm_M2"
+			(at 0 3.2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "661a62b6-b1b1-447c-9654-72b6df1e888c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "95552eb7-6136-4ecd-b358-6fc2ea4546db")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "55a51fc3-ef4f-475a-8aeb-13cfdb45fb56")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "44ff137c-af9f-4ac1-996f-b6b87d751496")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "39cf4423-f429-4c6e-a2ae-4db59e23e9f8")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0.3 0 0)
+			(layer "F.Fab")
+			(uuid "f6a1102e-2f57-486b-bbd4-7e04fd4dac4b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 2.4 2.4)
+			(drill 2.4)
+			(layers "*.Cu" "*.Mask")
+			(uuid "848709c8-c4c2-4e22-a9ce-f47f9938886d")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "SIDAM_Draft:Hole_2p4_Draft"
+		(layer "F.Cu")
+		(uuid "665bc710-6ca6-41f7-a78c-5f2b065adc8d")
+		(at 7 6)
+		(descr "Mounting Hole 2.2mm, no annular, M2")
+		(tags "mounting hole 2.2mm no annular m2")
+		(property "Reference" "H1"
+			(at 0 -3.2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "12e51cc5-ee70-4dc2-84fe-a5c18e80b83e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole_2.2mm_M2"
+			(at 0 3.2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "695f731a-a839-4d83-b670-9dee6eaed4ab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "17c3eda2-9774-42cc-98e2-861b31968ec0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0cdbf14a-60ce-497c-9b06-e28422d74a4b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "bc7fd4ba-3958-4ed4-9f6f-9225b6e4f0c1")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "dddea092-a876-4a39-bc31-0a43725aabaf")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0.3 0 0)
+			(layer "F.Fab")
+			(uuid "6ed037c8-b75e-4cf9-929e-f2ad837d4168")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 2.4 2.4)
+			(drill 2.4)
+			(layers "*.Cu" "*.Mask")
+			(uuid "180a3e65-8ae2-435a-b3c9-e6a068dfd49d")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "SIDAM_Draft:R4B_ESP_CABLES"
+		(layer "F.Cu")
+		(uuid "8b4a8636-d07c-4e2a-ab72-0ab659c95fd5")
+		(at 12 4)
+		(descr "SIDAM CNC: ojales para cables, cobre D3, taladro D1; NO header comercial")
+		(property "Reference" "J2"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "cc330cc8-237a-4e08-b61f-b87ba7d5a523")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "ESP VIN GND 3V3 GPIO4 POR CABLE"
+			(at 0 2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e2a3a557-020c-495e-9997-2370dacffb1f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "af9e8f24-f78f-46be-9464-295a52b40126")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef3e1794-f12b-43b7-b766-1185977522e6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/c859321a-2634-528c-a692-f84d53f13b55")
+		(sheetname "/")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "5" thru_hole circle
+			(at 2 6)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "SDA_GPIO4")
+			(pintype "passive")
+			(uuid "6320085b-4023-4d3c-993a-be5da614b62f")
+		)
+		(pad "6" thru_hole circle
+			(at 8 6)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "3V3")
+			(pintype "passive")
+			(uuid "ee008d76-42af-4138-adc8-ec471b77ef9e")
+		)
+		(pad "7" thru_hole circle
+			(at 14 6)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(pintype "passive")
+			(uuid "3e2f4667-a7ef-477b-a1eb-c674ea74003e")
+		)
+		(pad "8" thru_hole circle
+			(at 0 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "ESP_VIN_CONMUTADO")
+			(pintype "passive")
+			(uuid "bcda0878-34cf-4a13-9094-353f52c36a6b")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "SIDAM_Draft:R4B_BOTON_RESERVA"
+		(layer "F.Cu")
+		(uuid "8d1e7ae7-f897-471b-baeb-135e3ec922e3")
+		(at 5 16)
+		(descr "SIDAM CNC: ojales para cables, cobre D3, taladro D1; NO header comercial")
+		(property "Reference" "J5"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4e23a88c-244d-4e02-85b3-50ce771dc88c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "BOTON RESERVA AISLADA"
+			(at 0 2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "00541e9f-2f60-4003-84da-e2765634c2a4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b6a71f79-26e1-434e-8128-de7bb7fd44b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ce92c9ed-b2e8-4222-a306-129204b0654d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/219c9c40-ca61-50ad-915c-3a53e2d5cd57")
+		(sheetname "/")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "3153eae7-285d-41ad-92e1-de0887382afd")
+		)
+		(pad "2" thru_hole circle
+			(at 0 6)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(uuid "b1640b81-ee5d-4944-b5c1-0227e0147d52")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "SIDAM_Draft:R4B_PAR_VERTICAL"
+		(layer "F.Cu")
+		(uuid "b8851609-6049-4fee-ba73-88e267996032")
+		(at 43 13)
+		(descr "SIDAM CNC: ojales para cables, cobre D3, taladro D1; NO header comercial")
+		(property "Reference" "J9"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "58613b97-7d15-4b82-8bc1-fefa4ed9622c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "ETAPA OPCIONAL IN+ GND"
+			(at 0 2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "177d6797-22f2-4cdb-b7e9-2df26721ca33")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "420384b3-b0b6-4a70-88e8-8c7cf157e589")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "edcd4c6b-0bda-4bfe-ac22-00b26814b67c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/46fce80e-377c-54a1-80cd-e04e379c8a05")
+		(sheetname "/")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "ETAPA_IN_CONMUTADA")
+			(pintype "passive")
+			(uuid "678a461a-b362-40e1-98d2-63e7f21cbe49")
+		)
+		(pad "2" thru_hole circle
+			(at 0 6)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(pintype "passive")
+			(uuid "0b07ed00-9cd2-4adf-86fe-c5b4f67e948e")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "SIDAM_Draft:R4B_PAR_HORIZONTAL"
+		(layer "F.Cu")
+		(uuid "c7ce00e6-55bb-47ac-ae87-dd5c65d3b8eb")
+		(at 12 28)
+		(descr "SIDAM CNC: ojales para cables, cobre D3, taladro D1; NO header comercial")
+		(property "Reference" "J6"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b402f3b4-9a0b-4be6-bdaa-d372878bc6b0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "BATERIA + -"
+			(at 0 2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6f089aca-fe40-4e6a-97d9-ea54d57f0a0f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "916ea8a6-c7cd-4799-b934-c4fd9934b9f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0b1c796f-c4b7-4a19-b511-15101d64b1fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/7d585ca1-e0c5-5f1d-8497-8cad94bd9836")
+		(sheetname "/")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "BAT_RAW_PLUS")
+			(pintype "passive")
+			(uuid "2b6c4958-fab0-4e15-b0af-b2409aaf0495")
+		)
+		(pad "2" thru_hole circle
+			(at 6 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "BAT_RAW_MINUS")
+			(pintype "passive")
+			(uuid "69a34085-8bf5-4e60-b38e-5fc13a263399")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "SIDAM_Draft:R4B_IMU_CABLES"
+		(layer "F.Cu")
+		(uuid "df3aac20-7a1d-425a-b422-77b3e8dd2dca")
+		(at 26 28)
+		(descr "SIDAM CNC: ojales para cables, cobre D3, taladro D1; NO header comercial")
+		(property "Reference" "J3"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d247f6da-56ad-4995-9686-0bb935a30a5e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "IMU VCC GND SCL SDA AD0 POR CABLE"
+			(at 0 2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "13883f8f-99e4-4761-8fb4-f1a6d31b96ef")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e2648931-c76e-49d6-896b-d6cbde2c0bb3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ca39a51-5d06-4b8a-bdd8-cf90a006cedc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/7524b955-8d88-51c5-9b38-90dc5ceea186")
+		(sheetname "/")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "1" thru_hole circle
+			(at 12 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "3V3")
+			(pintype "passive")
+			(uuid "6c8e3ae1-7a24-4114-8ded-cbab18956835")
+		)
+		(pad "2" thru_hole circle
+			(at 18 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(pintype "passive")
+			(uuid "5bfa7ed1-30b7-40a9-aa84-aef3427c8355")
+		)
+		(pad "3" thru_hole circle
+			(at 0 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "SCL_GPIO5")
+			(pintype "passive")
+			(uuid "4afe5b15-a0d7-4c45-bbf1-ae29edef4523")
+		)
+		(pad "4" thru_hole circle
+			(at 6 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "SDA_GPIO4")
+			(pintype "passive")
+			(uuid "e4a11a65-8464-46aa-a2b5-75e811c6f56a")
+		)
+		(pad "7" thru_hole circle
+			(at 24 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(pintype "passive")
+			(uuid "a20d9288-e2fd-4da2-a2a4-9dcf2310d474")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "SIDAM_Draft:Hole_2p4_Draft"
+		(layer "F.Cu")
+		(uuid "e8c7f054-6f4d-4e5c-b82d-06841eef894e")
+		(at 7 32)
+		(descr "Mounting Hole 2.2mm, no annular, M2")
+		(tags "mounting hole 2.2mm no annular m2")
+		(property "Reference" "H4"
+			(at 0 -3.2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a1634383-e398-4078-b180-f2fa21169f29")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole_2.2mm_M2"
+			(at 0 3.2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "77204cbe-655a-4cc3-a047-756a52b6423e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "91380a5d-d58b-4cb6-ac7d-31f3f0b5cd85")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "32c756e1-ca6e-4de0-9db6-9ce6bc4812fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "461ade9e-5157-4c3b-8a6d-6fa5ea8ebe48")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "c96b6ccb-3a1b-40d9-a9e6-1c4318a747be")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0.3 0 0)
+			(layer "F.Fab")
+			(uuid "3aea6193-1596-40d6-b959-ffb43ed4f360")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 2.4 2.4)
+			(drill 2.4)
+			(layers "*.Cu" "*.Mask")
+			(uuid "ded2c6d7-4f35-4377-8aec-bdcc73cbf7d0")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "SIDAM_Draft:R4B_PAR_VERTICAL"
+		(layer "F.Cu")
+		(uuid "f62abc1a-6503-49e8-8180-e1246664d838")
+		(at 58 14)
+		(descr "SIDAM CNC: ojales para cables, cobre D3, taladro D1; NO header comercial")
+		(property "Reference" "J8"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "61ba3599-abd2-4a3e-ba8a-f33fe18fbe8b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "TP4056 OUT+ OUT-"
+			(at 0 2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "67ea0003-0b5a-4635-94b2-554342fd483d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "be9b62d3-5f1c-4d0c-bed1-453f9d7bcd2b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "935fad07-384a-4ce2-a840-7088be680b76")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/5ac19e61-d5d5-567c-bdf0-0da008be9dbd")
+		(sheetname "/")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "PROTECTED_OUT_PLUS")
+			(pintype "passive")
+			(uuid "4fea37a9-ca02-4990-9348-abbb3005bacd")
+		)
+		(pad "2" thru_hole circle
+			(at 0 6)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "GND")
+			(pintype "passive")
+			(uuid "ca9ddd6d-1be3-4a10-abf0-34ced2ad37ec")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "SIDAM_Draft:R4B_PAR_HORIZONTAL"
+		(layer "F.Cu")
+		(uuid "feb5bbf9-47bd-4def-9ad8-2445fcb3e4af")
+		(at 12 34)
+		(descr "SIDAM CNC: ojales para cables, cobre D3, taladro D1; NO header comercial")
+		(property "Reference" "J7"
+			(at 0 -2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "cb3e5c5e-2152-486a-bb98-8af11b47e7f4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "TP4056 B+ B-"
+			(at 0 2 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "76cb3afa-39f0-4219-81cf-a1702fff17f7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "41a866c8-ccaf-4351-8f28-27be339e2fc4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b6bdd1b5-480b-4421-b06d-4666fe1f607e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(path "/40d72606-58e7-56db-9886-83af1c8240b3")
+		(sheetname "/")
+		(attr through_hole)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "BAT_RAW_PLUS")
+			(pintype "passive")
+			(uuid "354caaa6-5520-4d10-9353-ec8acb43939f")
+		)
+		(pad "2" thru_hole circle
+			(at 6 0)
+			(size 3 3)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net "BAT_RAW_MINUS")
+			(pintype "passive")
+			(uuid "d38efcbb-f198-4cd7-b466-7ab3b0be9422")
+		)
+		(embedded_fonts no)
+	)
+	(gr_line
+		(start 3 10)
+		(end 25 10)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "4eb7017e-5825-4c15-922d-eb3895c3a7a4")
+	)
+	(gr_line
+		(start 3 28)
+		(end 3 10)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "fc23acc2-fe85-4b58-b44e-d0607dd40da5")
+	)
+	(gr_line
+		(start 25 10)
+		(end 25 28)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "4bb8d2b4-a772-45df-9a76-86e9485ebb2a")
+	)
+	(gr_line
+		(start 25 28)
+		(end 3 28)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "48b331d8-1fe3-419c-b7fb-79abd20951ad")
+	)
+	(gr_line
+		(start 35 11)
+		(end 56 11)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "72959990-7cb4-4444-b315-cabf1a65aa2f")
+	)
+	(gr_line
+		(start 35 27)
+		(end 35 11)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "f344f786-8c11-4433-9e47-79246df338a2")
+	)
+	(gr_line
+		(start 56 11)
+		(end 56 27)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "a970b4ee-90d3-4735-86c2-47e22d7f7ee2")
+	)
+	(gr_line
+		(start 56 27)
+		(end 35 27)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "e0601524-c2bf-4c0f-8f7c-5a5572be14d5")
+	)
+	(gr_arc
+		(start 0 14)
+		(mid 4.100505 4.100505)
+		(end 14 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "4bb118b7-091d-4d85-a7f4-f24e6f79b1e4")
+	)
+	(gr_line
+		(start 0 24)
+		(end 0 14)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "21c9edcb-41b6-4834-a1d9-b61e1bf88bfe")
+	)
+	(gr_line
+		(start 14 0)
+		(end 48 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "37bf3b83-525f-4b03-bf02-217b1d614e44")
+	)
+	(gr_arc
+		(start 14 38)
+		(mid 4.100505 33.899494)
+		(end 0 24)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "7a320d29-5298-4769-82cc-1a8f959dac43")
+	)
+	(gr_arc
+		(start 48 0)
+		(mid 57.899494 4.100505)
+		(end 62 14)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "7c3ee4bc-d8ba-4eeb-ae2a-e100e62c1dfa")
+	)
+	(gr_line
+		(start 48 38)
+		(end 14 38)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "482bdf7e-0eab-4ab4-8cb4-a8fffebb3e6f")
+	)
+	(gr_line
+		(start 62 14)
+		(end 62 24)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "db417bf3-a4d3-421f-b064-5c040c7123bd")
+	)
+	(gr_arc
+		(start 62 24)
+		(mid 57.899494 33.899494)
+		(end 48 38)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "a4f47fbc-b836-4a77-ba98-c850dd22d44a")
+	)
+	(gr_line
+		(start 3 14)
+		(end 7 14)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "9af246c4-ee40-4538-b02f-57190bb2e0bc")
+	)
+	(gr_line
+		(start 3 24)
+		(end 3 14)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a00d2477-94aa-48fa-b050-42b561eaa6e0")
+	)
+	(gr_line
+		(start 5.8 8)
+		(end 28 8)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "3faedb4b-2826-45ec-b798-5205451b99a4")
+	)
+	(gr_line
+		(start 5.8 12)
+		(end 5.8 8)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "b7d44357-6460-4e65-a905-08236839b9a7")
+	)
+	(gr_line
+		(start 7 14)
+		(end 7 24)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "c2c1e342-4995-45e9-b2c2-459b52ffb424")
+	)
+	(gr_line
+		(start 7 24)
+		(end 3 24)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "1e5eb4cc-df7c-4131-9339-e302317eb383")
+	)
+	(gr_line
+		(start 10 26)
+		(end 20 26)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "e4e22225-7eed-4113-ae0a-0b3654e4345f")
+	)
+	(gr_line
+		(start 10 30)
+		(end 10 26)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "69c515e2-1608-41fd-8b6d-08dc0524a0b5")
+	)
+	(gr_line
+		(start 10 32)
+		(end 20 32)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ab836ffb-6a9f-4c6b-b827-3805b75a11fa")
+	)
+	(gr_line
+		(start 10 36)
+		(end 10 32)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "f35e036b-1c12-4cc9-a6eb-820f0c89e8cd")
+	)
+	(gr_line
+		(start 20 26)
+		(end 20 30)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "9d3e1086-f002-44e8-ae66-6e7d2dfc37e8")
+	)
+	(gr_line
+		(start 20 30)
+		(end 10 30)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "4bb1ac51-ee4c-4c43-9696-8c2f543c7ea4")
+	)
+	(gr_line
+		(start 20 32)
+		(end 20 36)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "d013dd3f-4b1c-4254-a716-bae82cc94c8b")
+	)
+	(gr_line
+		(start 20 36)
+		(end 10 36)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "fb405b5e-52f8-4695-9718-d375b25fda44")
+	)
+	(gr_line
+		(start 23 1)
+		(end 45 1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ab2edb7d-6d20-4ee9-87d5-0e45fce1fe4e")
+	)
+	(gr_line
+		(start 23 5)
+		(end 23 1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "58874fe9-b9d1-4b1e-a484-96ae13072955")
+	)
+	(gr_line
+		(start 23.8 26)
+		(end 52.2 26)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "b438beb8-c62b-4c4c-ab05-a1873761dc2a")
+	)
+	(gr_line
+		(start 23.8 30)
+		(end 23.8 26)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "4e48582a-29a1-4cf6-9616-9a48afeb4459")
+	)
+	(gr_line
+		(start 28 8)
+		(end 28 12)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "993542c4-e228-4ab5-8f06-12a8ebc15c27")
+	)
+	(gr_line
+		(start 28 12)
+		(end 5.8 12)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "9f1c99ca-ce7f-4a6d-87c2-792984506cf0")
+	)
+	(gr_line
+		(start 35 11)
+		(end 39 11)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "e86b2ffd-9ac7-48d8-b4b7-af34ed2e9334")
+	)
+	(gr_line
+		(start 35 21)
+		(end 35 11)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "d684cda4-4d66-41eb-9642-a0f1cf41c514")
+	)
+	(gr_line
+		(start 39 11)
+		(end 39 21)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "5661c8f2-697f-4552-b91a-427567c7ef62")
+	)
+	(gr_line
+		(start 39 21)
+		(end 35 21)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "895cc1c5-068b-4edc-8e10-5c871513527f")
+	)
+	(gr_line
+		(start 41 11)
+		(end 45 11)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "55fbddce-61dc-4a69-8f73-0b690c594320")
+	)
+	(gr_line
+		(start 41 21)
+		(end 41 11)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "45bfc0ca-16de-4a3f-a950-26a7c7256ebe")
+	)
+	(gr_line
+		(start 45 1)
+		(end 45 5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "9d27aa13-22ca-43c7-a50a-900d846573df")
+	)
+	(gr_line
+		(start 45 5)
+		(end 23 5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "3100e64e-3041-4f44-855d-0f83dfbb3100")
+	)
+	(gr_line
+		(start 45 11)
+		(end 45 21)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "10a1b192-b0ae-4c79-ad29-483786642cfd")
+	)
+	(gr_line
+		(start 45 21)
+		(end 41 21)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "3cb56303-bab1-4547-a85c-bd0436f8ae3a")
+	)
+	(gr_line
+		(start 52.2 26)
+		(end 52.2 30)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "23d7717e-c51d-4ef1-8597-ec357ad4df54")
+	)
+	(gr_line
+		(start 52.2 30)
+		(end 23.8 30)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "c8c6db06-cf48-496b-ac94-af2e0ff51985")
+	)
+	(gr_line
+		(start 56 12)
+		(end 60 12)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "44b36ae7-2f7a-4ae9-bd0a-2344ef50e84d")
+	)
+	(gr_line
+		(start 56 22)
+		(end 56 12)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "77c7c86c-fbc1-4b68-a60a-dd868e4934e2")
+	)
+	(gr_line
+		(start 60 12)
+		(end 60 22)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "44334efe-3995-4042-9d41-a28f6609d714")
+	)
+	(gr_line
+		(start 60 22)
+		(end 56 22)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "7b8ebeb2-11eb-45f2-9fb7-22a850c94cc8")
+	)
+	(gr_text "PULSADOR"
+		(at 6 24.7 0)
+		(layer "F.SilkS")
+		(uuid "5990e715-e0f7-4598-92ec-9d7d41cb8b2b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "SCL"
+		(at 8.5 13 0)
+		(layer "F.SilkS")
+		(uuid "05e219da-d08d-423d-997e-034df311a754")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "VIN"
+		(at 12 6.5 0)
+		(layer "F.SilkS")
+		(uuid "5acd20db-8a82-4a1a-aad6-3e680cac4733")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 12 30.5 0)
+		(layer "F.SilkS")
+		(uuid "feaab651-db23-442b-9e11-9044bdd4a5ba")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "SDA"
+		(at 14 7.5 0)
+		(layer "F.SilkS")
+		(uuid "ed469853-5e73-49e7-8322-aee59f9a7e90")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "POR CABLE"
+		(at 15 21.5 0)
+		(layer "F.SilkS")
+		(uuid "56602e2a-5225-49a7-9d49-29dd3f597aba")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "BATERIA 400mAh"
+		(at 15 25 0)
+		(layer "F.SilkS")
+		(uuid "0efaf12f-35de-4464-8782-268edb0e66b4")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "TP4056 B"
+		(at 15 36.2 0)
+		(layer "F.SilkS")
+		(uuid "d9af1809-c67f-431c-9773-400f6aec63d8")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "-"
+		(at 18 30.5 0)
+		(layer "F.SilkS")
+		(uuid "df84f6a0-0db9-4f99-9075-13e3d7e7fe34")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "3V3"
+		(at 20 7.5 0)
+		(layer "F.SilkS")
+		(uuid "67f3ed9f-d36a-46f6-b43a-ebd397f93433")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "1"
+		(at 25 5.5 0)
+		(layer "F.SilkS")
+		(uuid "91d4019e-92cc-4121-ab4d-03bb18561912")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 26 7.5 0)
+		(layer "F.SilkS")
+		(uuid "1261d526-1f10-4892-a9b2-27951a8a2637")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "SCL"
+		(at 26 30.8 0)
+		(layer "F.SilkS")
+		(uuid "7a0e1c78-f9a5-4b4e-96f4-97b173effeff")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "2"
+		(at 31 5.5 0)
+		(layer "F.SilkS")
+		(uuid "e995a1b1-a5fe-4d35-b5cb-cef464a3dc3d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "SDA"
+		(at 32 30.8 0)
+		(layer "F.SilkS")
+		(uuid "b432d553-3b31-4896-9b5f-4fe47cc2723e")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "J11 INTERRUPTOR"
+		(at 34 0.7 0)
+		(layer "F.SilkS")
+		(uuid "ecf44f03-5caf-4770-8a0f-7468a93e9359")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "3"
+		(at 37 5.5 0)
+		(layer "F.SilkS")
+		(uuid "92b5d1da-a0df-4301-a637-62bfb4e8054c")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 37 10.5 0)
+		(layer "F.SilkS")
+		(uuid "1e0ab762-51f0-414d-b9d1-b495bdb64be0")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "OUT"
+		(at 37 16 0)
+		(layer "F.SilkS")
+		(uuid "c3df90e4-44d6-4e60-9bd0-2ee9f9c9a200")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 37 21.5 0)
+		(layer "F.SilkS")
+		(uuid "ba81bc45-7e54-4e8d-a13a-f1f61d1369e8")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "VCC"
+		(at 38 30.8 0)
+		(layer "F.SilkS")
+		(uuid "7ed2b28f-1777-4ca9-a2d3-de629e136fa4")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "4"
+		(at 43 5.5 0)
+		(layer "F.SilkS")
+		(uuid "8c6cf1db-0df1-48b2-a352-b00ba3352ad5")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 43 10.5 0)
+		(layer "F.SilkS")
+		(uuid "d29e155f-bbbc-48fc-b689-b057fa5108d2")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "IN"
+		(at 43 16 0)
+		(layer "F.SilkS")
+		(uuid "59b064b0-0113-45cc-8c99-2776eef30825")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 43 21.5 0)
+		(layer "F.SilkS")
+		(uuid "f760edca-8ba9-453f-b07d-48d375991925")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 44 30.8 0)
+		(layer "F.SilkS")
+		(uuid "6784e36e-9a3d-457a-ad66-27d871d2c458")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "5 CABLES"
+		(at 45 25 0)
+		(layer "F.SilkS")
+		(uuid "04c8795a-4c1d-4fed-97f3-3eba73e055a6")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "AD0"
+		(at 50 30.8 0)
+		(layer "F.SilkS")
+		(uuid "d480ff8a-fd98-47dc-92b3-95d2c4ebadc1")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 54.5 20 0)
+		(layer "F.SilkS")
+		(uuid "4cb8c2c7-673b-4e64-af57-63aa4ea54672")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "TP4056 OUT"
+		(at 55.3 10.8 0)
+		(layer "F.SilkS")
+		(uuid "9c744e5d-3bed-47e6-a2ac-55d639c20228")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 55.6 14 0)
+		(layer "F.SilkS")
+		(uuid "404abebd-21db-471d-a994-9eb707a474ba")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "MPU6500 / GY-521"
+		(at 44.5 23 0)
+		(layer "F.SilkS")
+		(uuid "0c387e2a-f021-49e6-9827-d35b9f33eb67")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "<- USB"
+		(at 15 19 0)
+		(layer "F.SilkS")
+		(uuid "fbf4c39e-b0c4-439c-91c3-33365a465b86")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "REV4 / CNC 1.5mm"
+		(at 40 35.5 0)
+		(layer "F.SilkS")
+		(uuid "848af999-4f49-4358-8490-f733ca001cee")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "ESP32-C3"
+		(at 15 16 0)
+		(layer "F.SilkS")
+		(uuid "903066f6-2f4a-4be4-809d-47324ed2a1af")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "RESERVA"
+		(at 5 26.5 0)
+		(layer "Dwgs.User")
+		(uuid "b846ead5-c047-4c5e-bf69-b9b8024d574e")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "SuperMini"
+		(at 15 18 0)
+		(layer "Dwgs.User")
+		(uuid "85cb00de-93fb-4b51-bb2b-ff1ea843a85b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(gr_text "ELEVADOR 5V OPCIONAL"
+		(at 40 6.5 0)
+		(layer "Dwgs.User")
+		(uuid "bb33f0d2-ad75-463c-ae11-faee79a2450c")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(segment
+		(start 31 3)
+		(end 37 9)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "ETAPA_OUT_VIN")
+		(uuid "b2cadf6e-77ba-4528-9403-a4c7f2ae5b77")
+	)
+	(segment
+		(start 37 9)
+		(end 37 13)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "ETAPA_OUT_VIN")
+		(uuid "d2e1830e-1617-4b42-8409-58715ec5a91f")
+	)
+	(segment
+		(start 37 19)
+		(end 43 19)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "077184c6-641c-4134-b5cb-450394422fa5")
+	)
+	(segment
+		(start 58 20)
+		(end 50 28)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "2d4f7851-9e6a-43d5-a386-be94d52cf0a1")
+	)
+	(segment
+		(start 26 10)
+		(end 35 19)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "3eec7ee0-7e98-46a0-abc3-7da9928e9048")
+	)
+	(segment
+		(start 35 19)
+		(end 44 28)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "7eee639f-210e-4fd5-82d4-58b5886ff259")
+	)
+	(segment
+		(start 35 19)
+		(end 37 19)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "80c00954-4140-46bb-825d-84f75ac640c8")
+	)
+	(segment
+		(start 44 28)
+		(end 50 28)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "e772ada4-070e-40df-bd59-e237f1d7621e")
+	)
+	(segment
+		(start 8.5 10.5)
+		(end 26 28)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "SCL_GPIO5")
+		(uuid "91c96ff2-fd3a-4e97-acea-d4bb42582606")
+	)
+	(segment
+		(start 13 3)
+		(end 25 3)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "ESP_VIN_CONMUTADO")
+		(uuid "55ac5bfb-47f7-4641-a839-d4d44d2fcf63")
+	)
+	(segment
+		(start 12 4)
+		(end 13 3)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "ESP_VIN_CONMUTADO")
+		(uuid "ecad4f24-38a6-4482-9942-2840c28434ac")
+	)
+	(segment
+		(start 43 9)
+		(end 43 13)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "ETAPA_IN_CONMUTADA")
+		(uuid "b6f7b3e9-8430-49c6-96f8-298dc81a40ce")
+	)
+	(segment
+		(start 37 3)
+		(end 43 9)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "ETAPA_IN_CONMUTADA")
+		(uuid "dbc30c95-6d86-40a3-a57d-2cc4e28a0db6")
+	)
+	(segment
+		(start 55 11)
+		(end 58 14)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "PROTECTED_OUT_PLUS")
+		(uuid "03944f1a-a91b-45df-a0da-93c8281a932b")
+	)
+	(segment
+		(start 43 3)
+		(end 51 11)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "PROTECTED_OUT_PLUS")
+		(uuid "03cb9af4-0328-4e4a-99ff-1a8108acdae4")
+	)
+	(segment
+		(start 51 11)
+		(end 55 11)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "PROTECTED_OUT_PLUS")
+		(uuid "d598993d-246f-4497-b458-48a097ec4ebb")
+	)
+	(segment
+		(start 14 10)
+		(end 32 28)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "SDA_GPIO4")
+		(uuid "4d5e3be1-7ac5-4083-b4ad-2e5f22412a2e")
+	)
+	(segment
+		(start 20 10)
+		(end 38 28)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "3V3")
+		(uuid "e8f0596b-4554-4e66-adaa-70033ab4d2f5")
+	)
+	(segment
+		(start 12 28)
+		(end 12 34)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "BAT_RAW_PLUS")
+		(uuid "55614982-cead-4ed3-b232-1f38a9fad8a8")
+	)
+	(segment
+		(start 18 28)
+		(end 18 34)
+		(width 1.5)
+		(layer "B.Cu")
+		(net "BAT_RAW_MINUS")
+		(uuid "566ecdd0-417a-44fe-99da-6fb3d22d39ae")
+	)
+	(embedded_fonts no)
+)

@@ -117,3 +117,89 @@ Los rieles están en la base comercial del casco. La carcasa llevará un clip ma
 Creamos un proyecto KiCad 10 editable con la placa sin componentes, contorno 56 x 32 mm, cuatro agujeros de 2.4 mm y pistas únicamente B.Cu. Se dibuja el circuito conocido USB + IMU (3V3, GND, GPIO4/SDA, GPIO5/SCL, AD0 a GND mediante puente de alambre). El conector de botón es solo una reserva aislada y no se ha definido el circuito de batería. La separación de 0.25 mm y anchos 0.5/0.8 mm son provisionales hasta recibir capacidades CNC. DRC sin errores ni advertencias; revisión de conexiones contra especificación explícita, no ERC de un esquema todavía inexistente. No exportamos Gerber ni aprobamos fabricación. El ZIP incluye proyecto, bibliotecas, referencias y revisiones.
 
 Preparamos una hoja de papel doblable a escala 1:1 en tamaños Carta y A4. Representa el cuerpo nominal de 70 x 45 x 22 mm, tapa suelta y una tarjeta de PCB. Lleva pestañas de pegado, líneas de corte y doblez y una barra de 100 mm para verificar impresión al 100%. Se revisó cada PDF renderizado y sus dimensiones. La caja de papel no reproduce esquinas redondeadas, paredes de 2 mm ni clip; el clip propuesto añade 13 mm al cuerpo. Esta maqueta sustituye pruebas de impresión de volumen en esta etapa, sin afirmar ajuste mecánico final.
+
+
+## Revisión 2 de PCB: USB izquierdo y conexiones de batería
+
+Creamos una revisión independiente en `hardware/fase4/pcb/kicad_usb_izq_bateria` y una copia compatible con KiCad 10 en `hardware/fase4/pcb/kicad10_usb_izq_bateria`. Conservamos el contorno de 56 × 32 mm y los cuatro agujeros; el ESP se gira para orientar su USB a la izquierda. Las plantillas de papel previas siguen sirviendo para comparar el contorno y los agujeros, aunque no validan todavía accesos a USB ni espacio de conectores/cables. La carcasa necesita revisar su ventana izquierda para introducir el cable.
+
+Añadimos puntos separados de batería, B+/B− y OUT+/OUT− del TP4056. El usuario confirmó esos terminales separados; todavía debemos verificar los chips de protección, la corriente configurada y las especificaciones de la batería. No conectamos B− con OUT− por cobre. La alimentación propuesta conserva una interfaz por cables para decidir entre una etapa adicional y el regulador existente de la SuperMini, sin imponer la compra del elevador. El regulador de nuestra placa sigue sin identificar y la alternativa sin elevador no está autorizada para conectarse físicamente. No conectaremos batería directamente a 3V3.
+
+El interruptor de alimentación es separado del pulsador de cancelación. El conector de cuatro cables propuesto abre dos circuitos en apagado; todavía no representa una pieza comprada ni una selección automática entre USB y batería. Programación: apagado y USB del cargador desconectado. Carga: apagado y USB del ESP desconectado. No usar los dos USB a la vez. El uso durante carga queda fuera de este borrador. El pulsador sigue como reserva aislada sin GPIO.
+
+La revisión usa pistas solo en B.Cu y un puente obligatorio J4 de alambre por arriba: une la tierra de la IMU con el retorno del sistema y AD0. Se documenta porque sin ese puente la IMU carece de retorno. Las conexiones y el DRC se comprueban en ambos archivos guardados, incluido el compatible. El DRC no certifica la alimentación, la antena ni el montaje real. Faltan límites CNC, medidas de módulos y revisión de la zona de antena antes de Gerber. No hemos fabricado, soldado, probado batería ni modificado firmware en esta revisión.
+
+Para decidir si omitimos el elevador, debemos identificar el regulador de la SuperMini y comprobar su entrada/USB, caída de tensión y respuesta con batería descargándose y Bluetooth activo. Las [guías de Espressif](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/schematic-checklist.html) describen los límites del chip; no demuestran el rango de entrada del módulo comercial que tenemos. No presentamos autonomía ni estabilidad con batería como resultados medidos.
+
+
+## Revisión 3: adaptación del borrador a los límites del taller
+
+El usuario aclaró 1.5 mm de ancho y 1.5 mm de separación mínimos, con fresa V de 45° y punta de 0.1 mm. Aplicamos esos límites sin volver a consultarlos. Como las filas de los módulos a paso de 2.54 mm no admiten 1.5 mm libres entre sus pads, sustituimos su conexión directa por cables cortos a ojales más separados. La portadora conserva 56 × 32 mm y los cuatro agujeros para tornillos. Esto mantiene válida la plantilla anterior para el contorno y las fijaciones, sin validar todavía altura, cables, acceso USB o soportes de módulos.
+
+La PCB guarda pistas horizontales de 1.5 mm en B.Cu, sin vías ni puente de alambre J4: tierra del sensor y AD0 quedan unidos por cobre. Los ojales tienen cobre de 3 mm, taladro de 1 mm y paso mínimo de 5 mm. La separación mínima medida entre cobres de conexiones distintas es de 2 mm. Verificamos ambos archivos guardados con KiCad DRC sin errores ni advertencias, además del pinout, dimensiones, agujeros, anchos y separaciones por lectura de la geometría real. El informe registra SHA256 de cada PCB. No hay esquema para ERC; conservamos especificación explícita y netlist. No se fabricó ni probó hardware nuevo.
+
+La entrega editable está en `hardware/fase4/pcb/SIDAM_PCB_CNC_1p5_preliminar.zip`; incluye KiCad 10, fuente de desarrollo, imagen 2D, mapa de 26 puntos de soldadura e informes. No incluye Gerber ni aprobación de fabricación: debemos cerrar alimentación, pulsador y montaje de módulos. B− permanece separado de OUT− en cobre.
+
+Se conserva la interfaz por cables para un elevador a 5 V opcional. Consideramos que podría dar margen al regulador existente al bajar la batería, pero no presentamos esa mejora como medida ni garantizada. Otra conversión implica pérdidas y posible ruido; su tamaño también afecta a la carcasa. La [hoja del MT3608](https://www.sunrom.com/download/919.pdf) se consulta solo como referencia de un convertidor, sin elegir ese módulo ni asumir su corriente anunciada como corriente de salida garantizada. El regulador de nuestra SuperMini sigue sin identificar; J9/J10 permanecen sin cableado externo hasta validar la alimentación.
+
+
+## Revisión 4: distribución legible por componentes y verificación en papel
+
+Atendimos la preferencia del usuario por una PCB visualmente organizada como la revisión 2, con ESP a la izquierda, sensor a la derecha y alimentación agrupada. Para mantener pistas y separaciones de al menos 1.5 mm sin recurrir a headers incompatibles, ampliamos la portadora a 62 x 38 mm y conservamos las conexiones por cables cortos. Se identifican explícitamente ESP32-C3 SuperMini, sensor MPU6500 (módulo rotulado MPU6050/GY-521), TP4056, batería de 400 mAh, interruptor, pulsador reservado y elevador opcional.
+
+Al comparar el contorno ampliado con los postes reales declarados en `cad/producto_visual.py`, detectamos interferencia en sus esquinas iniciales. La corregimos con esquinas R14, conservando los cuatro agujeros de 2.4 mm y la distancia de 48 x 26 mm entre tornillos. Los centros relativos al centro siguen siendo (+/-24,+/-13), por lo que no cambiamos la ubicación de los soportes de PCB. Los postes de tapa independientes, en (+/-30,+/-17) con radio 3 mm, quedan fuera del contorno con unos 0.69 mm nominales de holgura en planta. El contorno también queda dentro del interior nominal 66 x 41 mm R6. Esta verificación es solo en planta; no reemplaza comprobación de tolerancias, alturas, antena, cables, soldaduras o montaje real.
+
+La fuente nativa y la copia KiCad 10 pasan DRC sin errores ni advertencias con las reglas 1.5/1.5 mm. La separación mínima medida en la geometría guardada es aproximadamente 1.99 mm. Los informes identifican los archivos mediante SHA256. No hay esquema para ERC ni resultados de una prueba eléctrica nueva.
+
+Generamos PDF Carta y A4 con tres páginas cada uno: PCB con nombres y comparación con carcasa; vistas de carcasa y tarjetas nominales de módulos; plantilla para recortar y doblar con tarjeta de PCB. La geometría de cobre y contorno procede de la PCB guardada compatible, no de una captura ampliada. Verificamos la longitud de las barras de 100 mm en cada página, tamaño de hoja, preferencia de impresión sin escalado y lectura de nombres; revisamos visualmente las seis páginas renderizadas. La maqueta reproduce el volumen exterior 70 x 45 x 22 mm y no el espesor real de pared ni un enganche funcional.
+
+La carpeta `hardware/fase4/papel/revision4/` y el paquete `hardware/fase4/pcb/SIDAM_revision4_PCB_y_plantillas.zip` sustituyen las tarjetas previas de PCB para esta revisión. El CAD visual anterior aún tiene una placa de volumen antigua; no se presenta como ensamblaje final de esta PCB. Alimentación, GPIO de pulsador, puertos y sujeción de módulos permanecen pendientes antes de fabricación. No se enviaron archivos al fabricante ni se generaron Gerber.
+
+## Costos de fabricación mecánica y montaje (fase 4, reportado el 1-dic-2026)
+
+| Concepto | Detalle | Costo (MXN) |
+|---|---|---|
+| Carcasa impresa en 3D (definitiva) | Cuerpo de la carcasa | 130 |
+| Carcasa impresa en 3D (prueba) | Impresión de ajuste previa | 40 |
+| Tapa y botón (corregidos) | Reimpresión con medidas corregidas | 50 |
+| Kit de bases de montaje tipo GoPro | Base para fijar el dispositivo al casco/moto | 143 |
+| Tornillería e insertos | M4×8 (fijación de la PCB), M4×16 (tapa), M2×12 (base), insertos de latón M2×4×3.5 (tornillos de la base de la moto) | ≈ 20 |
+| **Total mecánico** | | **≈ 383** |
+
+Notas:
+- Con respecto a la restricción del 20-nov ("sin presupuesto para impresiones de prueba"), al final sí se hizo **una** impresión de prueba de 40 MXN. La corrección de medidas de la tapa y el botón costó 50 MXN más. Mientras tanto, las maquetas de papel y la validación digital redujeron las iteraciones.
+- La tornillería es un costo aproximado.
+- Falta sumar la electrónica: ESP32-C3 SuperMini, GY-521, batería, TP4056, interruptor, botón y PCB/cableado.
+- Imágenes del reporte: para la tornillería, los insertos de latón y el kit de montaje se usarán imágenes genéricas de internet, citando su fuente.
+
+## Costo total del prototipo (2-dic-2026)
+
+Fuentes de los precios:
+- Electrónica comprada el 2-oct: capturas de compra en `informe/evidencia_compra/`.
+- Botón y switch: precios publicados por Steren al 2-dic-2026.
+- Cable y piezas mecánicas: lo que reportó el equipo.
+
+| Concepto | Detalle | Pagado (MXN) | Usado en 1 casco (MXN) |
+|---|---|---|---|
+| ESP32-C3 SuperMini | 1 pieza | 88.95 | 88.95 |
+| Módulo de carga TP4056 USB-C | paquete de 10 | 87.99 | 8.80 |
+| GY-521 (MPU-6500) | paquete de 5 | 268.00 | 53.60 |
+| Batería LiPo de 400 mAh | 1 pieza | 84.16 | 84.16 |
+| Micro switch de push horizontal (botón) | Steren AU-1013 | 2.00 | 2.00 |
+| Switch miniatura de balancín 1P1T (encendido) | Steren BTS-09 | 9.00 | 9.00 |
+| Cable rojo y negro | 1 m de cada uno por $8; se usaron ≈4 cm de cada uno | 8.00 | 0.32 |
+| **Subtotal electrónica** | | **548.10** | **246.83** |
+| Carcasa impresa en 3D | definitiva | 130.00 | 130.00 |
+| Carcasa de prueba | impresión de ajuste | 40.00 | — |
+| Tapa y botón con medidas corregidas | reimpresión | 50.00 | 50.00 |
+| Kit de bases de montaje tipo GoPro | kit completo | 143.00 | 143.00 |
+| Tornillos e insertos | M4×8, M4×16, M2×12, insertos de latón M2×4×3.5 | ≈20.00 | ≈20.00 |
+| **Subtotal mecánico** | | **≈383.00** | **≈343.00** |
+| **Total** | | **≈931.10** | **≈589.83** |
+
+Notas:
+- "Pagado" es lo que costó desarrollar el prototipo, con paquetes completos y la impresión de prueba. "Usado en 1 casco" prorratea los paquetes y deja fuera la prueba: es el costo aproximado de reproducir una unidad.
+- El kit de montaje se cuenta completo, aunque sobran bases.
+- Supuesto: los $8 del cable cubren los dos metros, rojo y negro.
+- La PCB se cuenta como cableado; no se encargó una PCB fabricada.
+- El teléfono, la GoPro prestada y el intercomunicador no se incluyen: no son parte del dispositivo.

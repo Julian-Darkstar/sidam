@@ -17,8 +17,8 @@ int main(int argc,char **argv) {
  sidam_replay_start(&r);
  assert(!sidam_replay_advance(&r,200));assert(r.detector.calibrated);
  assert(!sidam_replay_advance(&r,201));assert(r.detector.stage==DET_IMPACT);
- assert(!sidam_replay_advance(&r,352));
- assert(sidam_replay_advance(&r,353));assert(r.completed && !r.active && !r.failed);
+ assert(!sidam_replay_advance(&r,351));
+ assert(sidam_replay_advance(&r,352));assert(r.completed && !r.active && !r.failed);
  assert(!sidam_replay_advance(&r,401)); // No repetir el evento.
  assert(sidam_prealert_trigger_synthetic(&state,10000));
  assert(!state.detector_source && state.synthetic_source);
@@ -30,5 +30,5 @@ int main(int argc,char **argv) {
  assert(!state.detector_source && !state.synthetic_source);
  sidam_replay_start(&r);sidam_replay_stop(&r);
  assert(!sidam_replay_advance(&r,401) && !r.completed);
- puts("REPLAY: patron reconocido por sidam_detector_feed al procesar muestra 353, tiempo virtual 3520 ms; origen T, cancelacion, no repeticion y detencion correctos.");
+ puts("REPLAY: patron reconocido por sidam_detector_feed al procesar muestra 352, tiempo virtual 3510 ms (FW 10: impacto con giro y el casco queda de lado); origen T, cancelacion, no repeticion y detencion correctos.");
 }

@@ -1,0 +1,188 @@
+I (110) esp_image: segment 4: paddr=00089d3c vaddr=4038936c sizeESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xf (SPI_FAST_FLASH_BOOT)
+Saved PC:0x403d0980
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5830,len:0x1598
+load:0x403cbf10,len:0xccc
+load:0x403ce710,len:0x301c
+entry 0x403cbf1a
+I (24) boot: ESP-IDF v6.1-beta1 2nd stage bootloader
+I (24) boot: compile time Nov 19 2026 13:37:59
+I (24) boot: chip revision: v0.4
+I (25) boot: efuse block revision: v1.3
+I (25) boot.esp32c3: SPI Speed      : 80MHz
+I (25) boot.esp32c3: SPI Mode       : DIO
+I (25) boot.esp32c3: SPI Flash Size : 2MB
+I (25) boot: Enabling RNG early entropy source...
+I (25) boot: Partition Table:
+I (25) boot: ## Label            Usage          Type ST Offset   Length
+I (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (26) boot:  2 factory          factory app      00 00 00010000 00100000
+I (27) boot: End of partition table
+I (27) esp_image: segment 0: paddr=00010020 vaddr=3c060020 size=14528h ( 83240) map
+I (41) esp_image: segment 1: paddr=00024550 vaddr=3fc92800 size=02754h ( 10068) load
+I (43) esp_image: segment 2: paddr=00026cac vaddr=40380000 size=0936ch ( 37740) load
+I (50) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=59d14h (367892) map
+I (110) esp_image: segment 4: paddr=00089d3c vaddr=4038936c size=09288h ( 37512) load
+I (118) esp_image: segment 5: paddr=00092fcc vaddr=50000000 size=00024h (    36) load
+I (124) boot: Loaded app from partition at offset 0x10000
+I (124) boot: Disabling RNG early entropy source...
+I (124) cpu_start: Unicore app
+I (133) cpu_start: Pro cpu start user code
+I (133) cpu_start: cpu freq: 160000000 Hz
+I (133) app_init: Application information:
+I (133) app_init: Project name:     sidam
+I (133) app_init: App version:      fase-4-puntaje-10
+I (133) app_init: Compile time:     Dec  1 2026 18:54:31
+I (133) app_init: ELF file SHA256:  f0ee84f35...
+I (134) app_init: ESP-IDF:          v6.1-beta1
+I (134) efuse_init: Min chip rev:     v0.3
+I (134) efuse_init: Max chip rev:     v1.99 
+I (134) efuse_init: Chip rev:         v0.4
+I (134) heap_init: Initializing. RAM available for dynamic allocation:
+I (134) heap_init: At 3FC966D0 len 00029930 (166 KiB): RAM
+I (134) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM
+I (135) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM
+I (135) heap_init: At 50000024 len 00001FC4 (7 KiB): RTCRAM
+I (136) spi_flash: detected chip: generic
+I (136) spi_flash: flash io: dio
+W (136) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (137) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (137) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (138) main_task: Started on CPU0
+I (138) main_task: Calling app_main()
+I (146) BLE_INIT: BT controller compile version [51d9dfd]
+I (146) BLE_INIT: Using main XTAL as clock source
+I (147) BLE_INIT: Feature Config, ADV:1, BLE_50:1, DTM:1, SCAN:1, CCA:0, SMP:1, CONNECT:1
+I (148) BLE_INIT: Bluetooth MAC: 30:ed:a0:5b:bd:1e
+I (149) phy_init: phy_version 1235,8bd8c6fc,Apr 13 2026,18:46:20
+I (195) NimBLE: GAP procedure initiated: stop advertising.
+
+I (196) NimBLE: GAP procedure initiated: stop advertising.
+
+I (198) NimBLE: GAP procedure initiated: advertise; 
+I (199) NimBLE: disc_mode=2
+I (199) NimBLE:  adv_channel_map=0 own_addr_type=0 adv_filter_policy=0 adv_itvl_min=0 adv_itvl_max=0
+I (199) NimBLE: 
+
+I (200) SIDAM_BLE: Anuncio SIDAM-F3 rc=0
+I (200) SIDAM_BLE: Estado de prealerta S:0:WATCH:0
+I (201) SIDAM_BTN: Boton de cancelacion en GPIO10 (a GND, pull-up interno)
+I (202) SIDAM: Sesgo guardado: 0.00 0.00 0.00 grados/s
+I (204) SIDAM: Ensamblador RISC-V sidam_imu_unpack: autoprueba correcta; 141 ciclos/llamada (C: 223)
+I (205) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (355) SIDAM: Bus I2C recuperado (10 pulsos de SCL)
+I (357) SIDAM: I2C=0x68 WHO_AM_I=0x70
+I (357) SIDAM: Modelo identificado por WHO_AM_I: MPU6500
+W (457) SIDAM: Registro 0x6b escrito=0x01 leido=0x70 (intento 1)
+W (478) SIDAM: Registro 0x6b escrito=0x01 leido=0x0f (intento 3)
+E (489) SIDAM: Configuracion no coincide en registro 0x6b tras 3 intentos
+E (489) SIDAM: Inicializacion del sensor fallo (ESP_ERR_INVALID_RESPONSE), intento 1. Revisar soldaduras de SDA/SCL, VCC y GND; reintentando.
+I (689) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (839) SIDAM: Bus I2C recuperado (10 pulsos de SCL)
+I (841) SIDAM: I2C=0x68 WHO_AM_I=0x70
+I (841) SIDAM: Modelo identificado por WHO_AM_I: MPU6500
+E (841) SIDAM: Inicializacion del sensor fallo (ESP_ERR_INVALID_RESPONSE), intento 2. Revisar soldaduras de SDA/SCL, VCC y GND; reintentando.
+I (1042) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (1192) SIDAM: Bus I2C recuperado (10 pulsos de SCL)
+I (1194) SIDAM: I2C=0x68 WHO_AM_I=0x70
+I (1194) SIDAM: Modelo identificado por WHO_AM_I: MPU6500
+E (1194) SIDAM: Inicializacion del sensor fallo (ESP_ERR_INVALID_RESPONSE), intento 3. Revisar soldaduras de SDA/SCL, VCC y GND; reintentando.
+I (1395) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (1545) SIDAM: Bus I2C recuperado (10 pulsos de SCL)
+I (1546) SIDAM: I2C=0x68 WHO_AM_I=0x70
+I (1547) SIDAM: Modelo identificado por WHO_AM_I: MPU6500
+E (1547) SIDAM: Inicializacion del sensor fallo (ESP_ERR_INVALID_RESPONSE), intento 4. Revisar soldaduras de SDA/SCL, VCC y GND; reintentando.
+I (1748) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (1898) SIDAM: Bus I2C recuperado (10 pulsos de SCL)
+I (1900) SIDAM: I2C=0x68 WHO_AM_I=0x70
+I (1900) SIDAM: Modelo identificado por WHO_AM_I: MPU6500
+E (1900) SIDAM: Inicializacion del sensor fallo (ESP_ERR_INVALID_RESPONSE), intento 5. Revisar soldaduras de SDA/SCL, VCC y GND; reintentando.
+I (3901) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (4051) SIDAM: Bus I2C recuperado (10 pulsos de SCL)
+I (4053) SIDAM: I2C=0x68 WHO_AM_I=0x70
+I (4053) SIDAM: Modelo identificado por WHO_AM_I: MPU6500
+I (4129) SIDAM_BLE: Conexion status=0
+W (4154) SIDAM: Registro 0x6b escrito=0x01 leido=0x70 (intento 1)
+W (4198) SIDAM: Registro 0x1d escrito=0x03 leido=0x18 (intento 1)
+W (4221) SIDAM: Registro 0x1d escrito=0x03 leido=0x18 (intento 3)
+E (4231) SIDAM: Inicializacion del sensor fallo (ESP_ERR_INVALID_RESPONSE), intento 6. Revisar soldaduras de SDA/SCL, VCC y GND; reintentando.
+I (4309) SIDAM_BLE: Cifrado del enlace status=0
+I (4309) SIDAM_BLE: Notificaciones habilitadas=1
+I (6231) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (6381) SIDAM: Bus I2C recuperado (10 pulsos de SCL)
+I (6383) SIDAM: I2C=0x68 WHO_AM_I=0x70
+I (6383) SIDAM: Modelo identificado por WHO_AM_I: MPU6500
+W (6483) SIDAM: Registro 0x6b escrito=0x01 leido=0x0f (intento 1)
+W (6504) SIDAM: Registro 0x6b escrito=0x01 leido=0x03 (intento 3)
+E (6515) SIDAM: Configuracion no coincide en registro 0x6b tras 3 intentos
+E (6515) SIDAM: Inicializacion del sensor fallo (ESP_ERR_INVALID_RESPONSE), intento 7. Revisar soldaduras de SDA/SCL, VCC y GND; reintentando.
+I (8515) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (8665) SIDAM: Bus I2C recuperado (10 pulsos de SCL)
+I (8667) SIDAM: I2C=0x68 WHO_AM_I=0x70
+I (8667) SIDAM: Modelo identificado por WHO_AM_I: MPU6500
+W (8767) SIDAM: Registro 0x6b escrito=0x01 leido=0x0f (intento 1)
+W (8789) SIDAM: Registro 0x6c escrito=0x00 leido=0x01 (intento 1)
+W (8809) SIDAM: Registro 0x6c escrito=0x00 leido=0x03 (intento 3)
+E (8820) SIDAM: Configuracion no coincide en registro 0x6c tras 3 intentos
+E (8820) SIDAM: Inicializacion del sensor fallo (ESP_ERR_INVALID_RESPONSE), intento 8. Revisar soldaduras de SDA/SCL, VCC y GND; reintentando.
+I (10820) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (10970) SIDAM: Bus I2C recuperado (10 pulsos de SCL)
+I (10972) SIDAM: I2C=0x68 WHO_AM_I=0x70
+I (10972) SIDAM: Modelo identificado por WHO_AM_I: MPU6500
+W (11073) SIDAM: Registro 0x6c escrito=0x00 leido=0x01 (intento 1)
+W (11097) SIDAM: Registro 0x1d escrito=0x03 leido=0x18 (intento 1)
+I (11526) SIDAM: Diagnostico sensor (reloj del giroscopio): aceleracion viva (variacion 18505), giroscopio vivo (max 28528)
+I (11526) SIDAM: Adquisicion 100 Hz nominales; +/-16 g, +/-2000 grados/s; detector OFF hasta ARM
+t_ms,ax_raw,ay_raw,az_raw,gx_raw,gy_raw,gz_raw,ax_g,ay_g,az_g,gx_dps,gy_dps,gz_dps,ax_f_g,ay_f_g,az_f_g,gx_f_dps,gy_f_dps,gz_f_dps
+W (11527) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11403,1285,1285,1285,1285,1285,1285,0.62744,0.62744,0.62744,78.35366,78.35366,78.35366,0.62744,0.62744,0.62744,78.35366,78.35366,78.35366
+W (11547) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11423,872,-2804,16962,16962,16962,16962,0.42578,-1.36914,8.28223,1034.26831,1034.26831,1034.26831,0.42578,-1.36914,8.28223,1034.26831,1034.26831,1034.26831
+W (11567) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11444,880,-2816,16956,-1,-1,-1,0.42969,-1.37500,8.27930,-0.06098,-0.06098,-0.06098,0.42969,-1.37500,8.27930,-0.06098,-0.06098,-0.06098
+W (11587) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11464,824,-2796,16932,0,0,0,0.40234,-1.36523,8.26758,0.00000,0.00000,0.00000,0.40234,-1.36523,8.26758,0.00000,0.00000,0.00000
+W (11607) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11484,904,-2744,16956,0,0,0,0.44141,-1.33984,8.27930,0.00000,0.00000,0.00000,0.44141,-1.33984,8.27930,0.00000,0.00000,0.00000
+W (11627) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+W (11637) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11514,876,-2788,16900,-1,-1,-1,0.42773,-1.36133,8.25195,-0.06098,-0.06098,-0.06098,0.42773,-1.36133,8.25195,-0.06098,-0.06098,-0.06098
+W (11657) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11534,784,-2784,16944,1023,-1,-1,0.38281,-1.35938,8.27344,62.37805,-0.06098,-0.06098,0.38281,-1.35938,8.27344,62.37805,-0.06098,-0.06098
+W (11677) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11554,900,-2744,16900,0,0,0,0.43945,-1.33984,8.25195,0.00000,0.00000,0.00000,0.43945,-1.33984,8.25195,0.00000,0.00000,0.00000
+W (11697) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11574,864,-2704,16960,0,0,0,0.42188,-1.32031,8.28125,0.00000,0.00000,0.00000,0.42188,-1.32031,8.28125,0.00000,0.00000,0.00000
+W (11727) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11603,860,-2748,16972,2827,2827,2827,0.41992,-1.34180,8.28711,172.37805,172.37805,172.37805,0.41992,-1.34180,8.28711,172.37805,172.37805,172.37805
+W (11747) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11624,836,-2828,16880,511,-1,-1,0.40820,-1.38086,8.24219,31.15854,-0.06098,-0.06098,0.40820,-1.38086,8.24219,31.15854,-0.06098,-0.06098
+W (11767) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11644,952,-2696,16952,0,0,0,0.46484,-1.31641,8.27734,0.00000,0.00000,0.00000,0.46484,-1.31641,8.27734,0.00000,0.00000,0.00000
+W (11787) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11664,872,-2688,16876,0,0,0,0.42578,-1.31250,8.24023,0.00000,0.00000,0.00000,0.42578,-1.31250,8.24023,0.00000,0.00000,0.00000
+11674,1023,-1,-1,-1,-1,-1,0.49951,-0.00049,-0.00049,-0.06098,-0.06098,-0.06098,0.44053,-1.05010,6.59209,-0.01220,-0.01220,-0.01220
+W (11817) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11694,864,-2764,16916,2047,-1,-1,0.42188,-1.34961,8.25977,124.81708,-0.06098,-0.06098,0.42188,-1.34961,8.25977,124.81708,-0.06098,-0.06098
+W (11837) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11714,872,-2764,16912,0,0,3,0.42578,-1.34961,8.25781,0.00000,0.00000,0.18293,0.42578,-1.34961,8.25781,0.00000,0.00000,0.18293
+W (11857) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11734,896,-2740,16888,0,0,0,0.43750,-1.33789,8.24609,0.00000,0.00000,0.00000,0.43750,-1.33789,8.24609,0.00000,0.00000,0.00000
+W (11877) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+W (11887) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11763,888,-2808,16992,24672,24672,24672,0.43359,-1.37109,8.29688,1504.39026,1504.39026,1504.39026,0.43359,-1.37109,8.29688,1504.39026,1504.39026,1504.39026
+W (11907) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11784,852,-2764,16848,0,0,0,0.41602,-1.34961,8.22656,0.00000,0.00000,0.00000,0.41602,-1.34961,8.22656,0.00000,0.00000,0.00000
+W (11927) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11804,828,-2740,16964,0,0,0,0.40430,-1.33789,8.28320,0.00000,0.00000,0.00000,0.40430,-1.33789,8.28320,0.00000,0.00000,0.00000
+W (11947) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+W (11957) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11833,868,-2796,16962,16962,16962,16962,0.42383,-1.36523,8.28223,1034.26831,1034.26831,1034.26831,0.42383,-1.36523,8.28223,1034.26831,1034.26831,1034.26831
+W (11977) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11854,812,-2712,16872,0,2047,-1,0.39648,-1.32422,8.23828,0.00000,124.81708,-0.06098,0.39648,-1.32422,8.23828,0.00000,124.81708,-0.06098
+W (11997) SIDAM: Lectura omitida: ESP_ERR_INVALID_RESPONSE
+11874,836,-2712,16996,0,0,0,0.40820,-1.32422,8.29883,0.00000,0.00000,0.00000,0.40820,-1.32422,8.29883,0.00000,0.00000,0.00000

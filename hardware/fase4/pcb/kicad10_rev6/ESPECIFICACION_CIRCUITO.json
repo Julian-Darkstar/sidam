@@ -1,0 +1,708 @@
+{
+  "scope": "REV6, distribución tomada de la referencia REV2, una cara CNC, para revisión",
+  "parts": {
+    "J1": [
+      "REV6_J1",
+      [
+        7,
+        24
+      ],
+      0,
+      "ESP GPIO5 SCL POR CABLE"
+    ],
+    "J2": [
+      "REV6_J2",
+      [
+        9,
+        11
+      ],
+      0,
+      "ESP VIN GND 3V3 GPIO4 POR CABLE"
+    ],
+    "J3": [
+      "REV6_J3",
+      [
+        33,
+        25
+      ],
+      0,
+      "IMU VCC GND SCL SDA AD0 POR CABLE"
+    ],
+    "J4": [
+      "REV6_J4",
+      [
+        39,
+        30
+      ],
+      0,
+      "Puente de alambre aislado obligatorio"
+    ],
+    "J6": [
+      "REV6_J6",
+      [
+        16,
+        25
+      ],
+      0,
+      "BATERIA + -"
+    ],
+    "J7": [
+      "REV6_J7",
+      [
+        25,
+        25
+      ],
+      0,
+      "TP4056 B+ B-"
+    ],
+    "J8": [
+      "REV6_J8",
+      [
+        49,
+        11
+      ],
+      0,
+      "TP4056 OUT+ OUT-"
+    ],
+    "J9": [
+      "REV6_J9",
+      [
+        42,
+        11
+      ],
+      0,
+      "ETAPA OPCIONAL IN+ GND"
+    ],
+    "J10": [
+      "REV6_J10",
+      [
+        36,
+        11
+      ],
+      0,
+      "ETAPA OPCIONAL OUT+ GND"
+    ],
+    "J11": [
+      "REV6_J11",
+      [
+        28,
+        3
+      ],
+      0,
+      "INTERRUPTOR DOS POLOS"
+    ]
+  },
+  "nets": {
+    "3V3": [
+      [
+        "J2",
+        "6"
+      ],
+      [
+        "J3",
+        "1"
+      ]
+    ],
+    "GND": [
+      [
+        "J2",
+        "7"
+      ],
+      [
+        "J3",
+        "7"
+      ],
+      [
+        "J8",
+        "2"
+      ],
+      [
+        "J9",
+        "2"
+      ],
+      [
+        "J10",
+        "2"
+      ],
+      [
+        "J4",
+        "2"
+      ]
+    ],
+    "SCL_GPIO5": [
+      [
+        "J1",
+        "8"
+      ],
+      [
+        "J3",
+        "3"
+      ]
+    ],
+    "SDA_GPIO4": [
+      [
+        "J2",
+        "5"
+      ],
+      [
+        "J3",
+        "4"
+      ]
+    ],
+    "BAT_RAW_PLUS": [
+      [
+        "J6",
+        "1"
+      ],
+      [
+        "J7",
+        "1"
+      ]
+    ],
+    "BAT_RAW_MINUS": [
+      [
+        "J6",
+        "2"
+      ],
+      [
+        "J7",
+        "2"
+      ]
+    ],
+    "PROTECTED_OUT_PLUS": [
+      [
+        "J8",
+        "1"
+      ],
+      [
+        "J11",
+        "4"
+      ]
+    ],
+    "ETAPA_IN_CONMUTADA": [
+      [
+        "J11",
+        "3"
+      ],
+      [
+        "J9",
+        "1"
+      ]
+    ],
+    "ETAPA_OUT_VIN": [
+      [
+        "J10",
+        "1"
+      ],
+      [
+        "J11",
+        "2"
+      ]
+    ],
+    "ESP_VIN_CONMUTADO": [
+      [
+        "J11",
+        "1"
+      ],
+      [
+        "J2",
+        "8"
+      ]
+    ],
+    "GND_IMU_PUENTE": [
+      [
+        "J3",
+        "2"
+      ],
+      [
+        "J4",
+        "1"
+      ]
+    ]
+  },
+  "routes": [
+    [
+      "SCL_GPIO5",
+      1.5,
+      [
+        [
+          8.5,
+          10.5
+        ],
+        [
+          26,
+          28
+        ]
+      ]
+    ],
+    [
+      "SDA_GPIO4",
+      1.5,
+      [
+        [
+          14,
+          10
+        ],
+        [
+          32,
+          28
+        ]
+      ]
+    ],
+    [
+      "3V3",
+      1.5,
+      [
+        [
+          20,
+          10
+        ],
+        [
+          38,
+          28
+        ]
+      ]
+    ],
+    [
+      "GND",
+      1.5,
+      [
+        [
+          26,
+          10
+        ],
+        [
+          35,
+          19
+        ],
+        [
+          44,
+          28
+        ],
+        [
+          50,
+          28
+        ]
+      ]
+    ],
+    [
+      "GND",
+      1.5,
+      [
+        [
+          35,
+          19
+        ],
+        [
+          37,
+          19
+        ],
+        [
+          43,
+          19
+        ]
+      ]
+    ],
+    [
+      "GND",
+      1.5,
+      [
+        [
+          58,
+          20
+        ],
+        [
+          50,
+          28
+        ]
+      ]
+    ],
+    [
+      "BAT_RAW_PLUS",
+      1.5,
+      [
+        [
+          12,
+          28
+        ],
+        [
+          12,
+          34
+        ]
+      ]
+    ],
+    [
+      "BAT_RAW_MINUS",
+      1.5,
+      [
+        [
+          18,
+          28
+        ],
+        [
+          18,
+          34
+        ]
+      ]
+    ],
+    [
+      "ESP_VIN_CONMUTADO",
+      1.5,
+      [
+        [
+          12,
+          4
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          25,
+          3
+        ]
+      ]
+    ],
+    [
+      "ETAPA_OUT_VIN",
+      1.5,
+      [
+        [
+          31,
+          3
+        ],
+        [
+          37,
+          9
+        ],
+        [
+          37,
+          13
+        ]
+      ]
+    ],
+    [
+      "ETAPA_IN_CONMUTADA",
+      1.5,
+      [
+        [
+          37,
+          3
+        ],
+        [
+          43,
+          9
+        ],
+        [
+          43,
+          13
+        ]
+      ]
+    ],
+    [
+      "PROTECTED_OUT_PLUS",
+      1.5,
+      [
+        [
+          43,
+          3
+        ],
+        [
+          51,
+          11
+        ],
+        [
+          55,
+          11
+        ],
+        [
+          58,
+          14
+        ]
+      ]
+    ]
+  ],
+  "copper_tracks_layer": "B.Cu",
+  "board_mm": [
+    62,
+    38,
+    1.6
+  ],
+  "holes_mm": {
+    "diameter": 2.4,
+    "centers": [
+      [
+        7,
+        6
+      ],
+      [
+        55,
+        6
+      ],
+      [
+        55,
+        32
+      ],
+      [
+        7,
+        32
+      ]
+    ]
+  },
+  "assumptions": [
+    "Contornos de ESP e IMU son guías visuales; montaje y conexiones por cables.",
+    "USB a la izquierda con acceso fuera de la carcasa; pared izquierda cerrada.",
+    "J4 es un puente de alambre aislado obligatorio entre dos islas de B.Cu. No hay vías.",
+    "J5 reserva mecánica sin GPIO.",
+    "J9/J10 abiertos externamente hasta definir la etapa. B− separado de OUT−.",
+    "Espesor nominal de 1.6 mm, alturas y fijaciones reales pendientes."
+  ],
+  "fabrication_rules": {
+    "source": "Comunicación del fabricante local transmitida y aclarada por el usuario, 2026-11-20",
+    "min_track_mm": 1.5,
+    "min_clearance_mm": 1.5,
+    "copper_edge_mm": 1.5,
+    "pad_diameter_mm": 3,
+    "pad_drill_mm": 1,
+    "min_pad_pitch_mm": 5.5,
+    "tool_reported": "Fresa V 45 grados, punta nominal 0.1 mm; no equivale al diámetro de los agujeros"
+  },
+  "pad_local_positions": {
+    "REV6_J1": [
+      [
+        "8",
+        0,
+        0
+      ]
+    ],
+    "REV6_J2": [
+      [
+        "8",
+        0,
+        0
+      ],
+      [
+        "7",
+        5.5,
+        0
+      ],
+      [
+        "6",
+        11,
+        0
+      ],
+      [
+        "5",
+        19,
+        0
+      ]
+    ],
+    "REV6_J3": [
+      [
+        "1",
+        0,
+        0
+      ],
+      [
+        "2",
+        6,
+        0
+      ],
+      [
+        "3",
+        12,
+        0
+      ],
+      [
+        "4",
+        18,
+        0
+      ],
+      [
+        "7",
+        24,
+        0
+      ]
+    ],
+    "REV6_J4": [
+      [
+        "1",
+        0,
+        0
+      ],
+      [
+        "2",
+        12,
+        0
+      ]
+    ],
+    "REV6_J6": [
+      [
+        "1",
+        0,
+        0
+      ],
+      [
+        "2",
+        0,
+        5
+      ]
+    ],
+    "REV6_J7": [
+      [
+        "1",
+        0,
+        0
+      ],
+      [
+        "2",
+        0,
+        5
+      ]
+    ],
+    "REV6_J8": [
+      [
+        "1",
+        0,
+        0
+      ],
+      [
+        "2",
+        6,
+        0
+      ]
+    ],
+    "REV6_J9": [
+      [
+        "1",
+        0,
+        0
+      ],
+      [
+        "2",
+        0,
+        6
+      ]
+    ],
+    "REV6_J10": [
+      [
+        "1",
+        0,
+        0
+      ],
+      [
+        "2",
+        0,
+        6
+      ]
+    ],
+    "REV6_J11": [
+      [
+        "1",
+        0,
+        0
+      ],
+      [
+        "2",
+        5,
+        0
+      ],
+      [
+        "3",
+        10,
+        0
+      ],
+      [
+        "4",
+        15,
+        0
+      ]
+    ]
+  },
+  "corner_radius_mm": 14,
+  "case_reference": {
+    "outer_mm": [
+      70,
+      45,
+      22
+    ],
+    "inner_xy_mm": [
+      66,
+      41
+    ],
+    "lid_posts_case_centered_xy": [
+      [
+        -30,
+        -17
+      ],
+      [
+        30,
+        -17
+      ],
+      [
+        30,
+        17
+      ],
+      [
+        -30,
+        17
+      ]
+    ],
+    "lid_post_radius_mm": 3,
+    "pcb_centered_mounts_xy": [
+      [
+        -24,
+        -13
+      ],
+      [
+        24,
+        -13
+      ],
+      [
+        24,
+        13
+      ],
+      [
+        -24,
+        13
+      ]
+    ]
+  },
+  "external_functions": {
+    "TP4056": "J7 a B+/B-, J8 a OUT+/OUT-. Protección y corriente de carga pendientes de verificar.",
+    "POWER_STAGE_PENDING": "J9 entrada y J10 salida a VIN por interruptor; mantener sin cableado externo hasta validación.",
+    "SW_RUN": [
+      [
+        "J11.1",
+        "J11.2"
+      ],
+      [
+        "J11.3",
+        "J11.4"
+      ]
+    ],
+    "SW_OFF": [],
+    "USB_OR_CHARGING": "Interruptor OFF; conectar solo un USB a la vez. No hay conmutación automática ni uso durante carga validado.",
+    "WIRE_J4_REQUIRED": [
+      [
+        "J4.1",
+        "J4.2"
+      ]
+    ]
+  },
+  "reserva_mecanica": {
+    "ref": "J5",
+    "agujeros_mm": [
+      [
+        48,
+        35
+      ],
+      [
+        52.5,
+        35
+      ]
+    ],
+    "diametro_mm": 1,
+    "cobre": false
+  }
+}

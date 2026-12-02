@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/tmp/sidam-r7.A0fkqq/kicad10_rev7/SIDAM_REV7.kicad_sch</source>
+    <date>2026-11-20T15:20:40</date>
+    <tool>Eeschema 10.99.0-6305-g5ac898839d</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>SIDAM REV7 - Interfaces y cableado</title>
+        <company/>
+        <rev>7</rev>
+        <date/>
+        <source>SIDAM_REV7.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="J1">
+      <value>ESP32-C3 SuperMini</value>
+      <footprint>SIDAM_Draft:REV7_J1</footprint>
+      <fields>
+        <field name="Footprint">SIDAM_Draft:REV7_J1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SIDAM_PORTS" part="REV7_J1" description="Puntos por cable"/>
+      <property name="Sheetname" value="SIDAM_REV7"/>
+      <property name="Sheetfile" value="SIDAM_REV7.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>20435c05-7ad5-5359-b98f-37e9030c2b1f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>MPU6500 GY-521</value>
+      <footprint>SIDAM_Draft:REV7_J2</footprint>
+      <fields>
+        <field name="Footprint">SIDAM_Draft:REV7_J2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SIDAM_PORTS" part="REV7_J2" description="Puntos por cable"/>
+      <property name="Sheetname" value="SIDAM_REV7"/>
+      <property name="Sheetfile" value="SIDAM_REV7.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>14138b19-04df-51bd-80aa-cacb3525d2e4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>AU-1013</value>
+      <footprint>SIDAM_Draft:REV7_J3</footprint>
+      <fields>
+        <field name="Footprint">SIDAM_Draft:REV7_J3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SIDAM_PORTS" part="REV7_J3" description="Puntos por cable"/>
+      <property name="Sheetname" value="SIDAM_REV7"/>
+      <property name="Sheetfile" value="SIDAM_REV7.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e7648918-2c61-563e-af08-554b13fa02e1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>Bateria 400 mAh</value>
+      <footprint>SIDAM_Draft:REV7_J4</footprint>
+      <fields>
+        <field name="Footprint">SIDAM_Draft:REV7_J4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SIDAM_PORTS" part="REV7_J4" description="Puntos por cable"/>
+      <property name="Sheetname" value="SIDAM_REV7"/>
+      <property name="Sheetfile" value="SIDAM_REV7.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0bbbb1a1-eb98-5364-b136-016a4b8e997e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>TP4056</value>
+      <footprint>SIDAM_Draft:REV7_J5</footprint>
+      <fields>
+        <field name="Footprint">SIDAM_Draft:REV7_J5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SIDAM_PORTS" part="REV7_J5" description="Puntos por cable"/>
+      <property name="Sheetname" value="SIDAM_REV7"/>
+      <property name="Sheetfile" value="SIDAM_REV7.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bba157ee-1c3b-5510-b891-1ffda9370871</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J6">
+      <value>BTS-09</value>
+      <footprint>SIDAM_Draft:REV7_J6</footprint>
+      <fields>
+        <field name="Footprint">SIDAM_Draft:REV7_J6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SIDAM_PORTS" part="REV7_J6" description="Puntos por cable"/>
+      <property name="Sheetname" value="SIDAM_REV7"/>
+      <property name="Sheetfile" value="SIDAM_REV7.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c8ba3c5a-b211-5670-8aeb-f5c4a2de10b5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J7">
+      <value>Etapa de alimentacion</value>
+      <footprint>SIDAM_Draft:REV7_J7</footprint>
+      <fields>
+        <field name="Footprint">SIDAM_Draft:REV7_J7</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SIDAM_PORTS" part="REV7_J7" description="Puntos por cable"/>
+      <property name="Sheetname" value="SIDAM_REV7"/>
+      <property name="Sheetfile" value="SIDAM_REV7.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ae965cb7-1dcf-53ae-8b33-6cacc42be66b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JP1">
+      <value>Enlace extraible VIN</value>
+      <footprint>SIDAM_Draft:REV7_JP1</footprint>
+      <fields>
+        <field name="Footprint">SIDAM_Draft:REV7_JP1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="SIDAM_PORTS" part="REV7_JP1" description="Puntos por cable"/>
+      <property name="Sheetname" value="SIDAM_REV7"/>
+      <property name="Sheetfile" value="SIDAM_REV7.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2be73c7c-6024-517c-b9d6-b45312feee62</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="SIDAM_PORTS" part="REV7_J1">
+      <description>Puntos por cable</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">ESP32-C3 SuperMini</field>
+        <field name="Footprint">SIDAM_Draft:REV7_J1</field>
+        <field name="Datasheet"/>
+        <field name="Description">Puntos por cable</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="3V3" type="passive"/>
+        <pin num="3" name="GPIO4" type="passive"/>
+        <pin num="4" name="GPIO5" type="passive"/>
+        <pin num="5" name="GPIO3" type="passive"/>
+        <pin num="6" name="VIN" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SIDAM_PORTS" part="REV7_J2">
+      <description>Puntos por cable</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">MPU6500 GY-521</field>
+        <field name="Footprint">SIDAM_Draft:REV7_J2</field>
+        <field name="Datasheet"/>
+        <field name="Description">Puntos por cable</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="VCC" type="passive"/>
+        <pin num="3" name="SDA" type="passive"/>
+        <pin num="4" name="SCL" type="passive"/>
+        <pin num="5" name="AD0" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SIDAM_PORTS" part="REV7_J3">
+      <description>Puntos por cable</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">AU-1013</field>
+        <field name="Footprint">SIDAM_Draft:REV7_J3</field>
+        <field name="Datasheet"/>
+        <field name="Description">Puntos por cable</field>
+      </fields>
+      <pins>
+        <pin num="1" name="PULSO" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SIDAM_PORTS" part="REV7_J4">
+      <description>Puntos por cable</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Bateria 400 mAh</field>
+        <field name="Footprint">SIDAM_Draft:REV7_J4</field>
+        <field name="Datasheet"/>
+        <field name="Description">Puntos por cable</field>
+      </fields>
+      <pins>
+        <pin num="1" name="BAT+" type="passive"/>
+        <pin num="2" name="BAT-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SIDAM_PORTS" part="REV7_J5">
+      <description>Puntos por cable</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">TP4056</field>
+        <field name="Footprint">SIDAM_Draft:REV7_J5</field>
+        <field name="Datasheet"/>
+        <field name="Description">Puntos por cable</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B+" type="passive"/>
+        <pin num="2" name="B-" type="passive"/>
+        <pin num="3" name="OUT+" type="passive"/>
+        <pin num="4" name="OUT-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SIDAM_PORTS" part="REV7_J6">
+      <description>Puntos por cable</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">BTS-09</field>
+        <field name="Footprint">SIDAM_Draft:REV7_J6</field>
+        <field name="Datasheet"/>
+        <field name="Description">Puntos por cable</field>
+      </fields>
+      <pins>
+        <pin num="1" name="ENTRADA" type="passive"/>
+        <pin num="2" name="SALIDA" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SIDAM_PORTS" part="REV7_J7">
+      <description>Puntos por cable</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Etapa de alimentacion</field>
+        <field name="Footprint">SIDAM_Draft:REV7_J7</field>
+        <field name="Datasheet"/>
+        <field name="Description">Puntos por cable</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IN+" type="passive"/>
+        <pin num="2" name="IN-" type="passive"/>
+        <pin num="3" name="OUT+" type="passive"/>
+        <pin num="4" name="OUT-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="SIDAM_PORTS" part="REV7_JP1">
+      <description>Puntos por cable</description>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">Enlace extraible VIN</field>
+        <field name="Footprint">SIDAM_Draft:REV7_JP1</field>
+        <field name="Datasheet"/>
+        <field name="Description">Puntos por cable</field>
+      </fields>
+      <pins>
+        <pin num="1" name="REG_OUT+" type="passive"/>
+        <pin num="2" name="ESP_VIN" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="SIDAM_PORTS">
+      <uri>${KIPRJMOD}/SIDAM_PORTS.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/BAT_NEG" class="Default">
+      <node ref="J4" pin="2" pinfunction="BAT-_2" pintype="passive"/>
+      <node ref="J5" pin="2" pinfunction="B-_2" pintype="passive"/>
+    </net>
+    <net code="2" name="/BAT_POS" class="Default">
+      <node ref="J4" pin="1" pinfunction="BAT+_1" pintype="passive"/>
+      <node ref="J5" pin="1" pinfunction="B+_1" pintype="passive"/>
+    </net>
+    <net code="3" name="/BTN_GPIO3" class="Default">
+      <node ref="J1" pin="5" pinfunction="GPIO3_5" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="PULSO_1" pintype="passive"/>
+    </net>
+    <net code="4" name="/ESP_VIN" class="Default">
+      <node ref="J1" pin="6" pinfunction="VIN_6" pintype="passive"/>
+      <node ref="JP1" pin="2" pinfunction="ESP_VIN_2" pintype="passive"/>
+    </net>
+    <net code="5" name="/GND" class="Default">
+      <node ref="J1" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="J2" pin="5" pinfunction="AD0_5" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="J5" pin="4" pinfunction="OUT-_4" pintype="passive"/>
+      <node ref="J7" pin="2" pinfunction="IN-_2" pintype="passive"/>
+      <node ref="J7" pin="4" pinfunction="OUT-_4" pintype="passive"/>
+    </net>
+    <net code="6" name="/REG_IN_POS" class="Default">
+      <node ref="J6" pin="2" pinfunction="SALIDA_2" pintype="passive"/>
+      <node ref="J7" pin="1" pinfunction="IN+_1" pintype="passive"/>
+    </net>
+    <net code="7" name="/REG_OUT_POS" class="Default">
+      <node ref="J7" pin="3" pinfunction="OUT+_3" pintype="passive"/>
+      <node ref="JP1" pin="1" pinfunction="REG_OUT+_1" pintype="passive"/>
+    </net>
+    <net code="8" name="/SCL_GPIO5" class="Default">
+      <node ref="J1" pin="4" pinfunction="GPIO5_4" pintype="passive"/>
+      <node ref="J2" pin="4" pinfunction="SCL_4" pintype="passive"/>
+    </net>
+    <net code="9" name="/SDA_GPIO4" class="Default">
+      <node ref="J1" pin="3" pinfunction="GPIO4_3" pintype="passive"/>
+      <node ref="J2" pin="3" pinfunction="SDA_3" pintype="passive"/>
+    </net>
+    <net code="10" name="/TP_OUT_POS" class="Default">
+      <node ref="J5" pin="3" pinfunction="OUT+_3" pintype="passive"/>
+      <node ref="J6" pin="1" pinfunction="ENTRADA_1" pintype="passive"/>
+    </net>
+    <net code="11" name="/VCC_3V3" class="Default">
+      <node ref="J1" pin="2" pinfunction="3V3_2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="VCC_2" pintype="passive"/>
+    </net>
+  </nets>
+</export>

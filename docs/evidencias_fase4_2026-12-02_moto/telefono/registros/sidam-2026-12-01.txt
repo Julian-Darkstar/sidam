@@ -1,0 +1,277 @@
+21:41:32.615 Esperando al casco SIDAM-F3
+21:41:32.761 Casco conectado; consultando servicios
+21:41:33.178 Avisos del casco activados
+21:41:33.289 Detector: OFF
+21:41:37.162 Salud Q:0:0:1049:13
+21:41:42.136 Salud Q:0:0:1052:13
+21:41:47.144 Salud Q:0:0:1049:13
+21:41:52.155 Salud Q:0:0:1048:13
+21:41:57.171 Salud Q:0:0:1050:13
+21:42:02.159 Salud Q:0:0:1053:13
+21:42:07.172 Salud Q:0:0:1048:13
+21:42:12.083 Salud Q:0:0:1048:13
+21:42:17.091 Salud Q:0:0:1051:13
+21:42:22.102 Salud Q:0:0:1053:13
+21:42:27.103 Salud Q:0:0:1047:13
+21:42:32.119 Salud Q:0:0:1049:13
+21:42:37.131 Salud Q:0:0:1052:13
+21:42:42.111 Salud Q:0:0:1052:13
+21:42:47.122 Salud Q:0:0:1047:13
+21:42:52.127 Salud Q:0:0:1049:13
+21:42:57.141 Salud Q:0:0:1053:13
+21:43:02.151 Salud Q:0:0:1051:13
+21:43:07.161 Salud Q:0:0:1048:13
+21:43:12.171 Salud Q:0:0:1050:13
+21:43:17.151 Salud Q:0:0:1054:13
+21:43:22.162 Salud Q:0:0:1049:13
+21:43:27.171 Salud Q:0:0:1048:13
+21:43:32.092 Salud Q:0:0:1050:13
+21:43:37.102 Salud Q:0:0:1054:13
+21:43:42.081 Salud Q:0:0:1048:13
+21:43:47.094 Salud Q:0:0:1048:13
+21:43:52.102 Salud Q:0:0:1051:13
+21:43:57.113 Salud Q:0:0:1054:13
+21:44:02.122 Salud Q:0:0:1047:13
+21:44:07.131 Salud Q:0:0:1048:13
+21:44:12.143 Salud Q:0:0:1051:13
+21:44:17.122 Salud Q:0:0:1053:13
+21:44:22.133 Salud Q:0:0:1047:13
+21:44:27.141 Salud Q:0:0:1048:13
+21:44:32.151 Salud Q:0:0:1053:13
+21:44:37.160 Salud Q:0:0:1052:13
+21:44:42.172 Salud Q:0:0:1047:13
+21:44:47.183 Salud Q:0:0:1049:13
+21:44:52.162 Salud Q:0:0:1053:13
+21:44:57.083 Salud Q:0:0:1051:13
+21:45:02.091 Salud Q:0:0:1048:13
+21:45:07.100 Salud Q:0:0:1050:13
+21:45:12.112 Salud Q:0:0:1054:13
+21:45:17.093 Salud Q:0:0:1050:13
+21:45:22.102 Salud Q:0:0:1047:13
+21:45:27.113 Salud Q:0:0:1050:13
+21:45:32.122 Salud Q:0:0:1054:13
+21:45:37.132 Salud Q:0:0:1049:13
+21:45:42.142 Salud Q:0:0:1048:13
+21:45:47.151 Salud Q:0:0:1050:13
+21:45:52.132 Salud Q:0:0:1055:13
+21:45:57.142 Salud Q:0:0:1049:13
+21:46:02.152 Salud Q:0:0:1048:13
+21:46:07.163 Salud Q:0:0:1051:13
+21:46:12.174 Salud Q:0:0:1054:13
+21:46:17.064 Salud Q:0:0:1058:20
+21:46:25.676 Casco desconectado (8)
+21:46:27.291 Esperando al casco SIDAM-F3
+21:47:16.187 Casco conectado; consultando servicios
+21:47:16.416 Avisos del casco activados
+21:47:16.527 Detector: OFF
+21:47:21.504 Salud Q:0:0:1042:19
+21:47:26.512 Salud Q:0:0:1038:17
+21:47:31.501 Salud Q:0:0:1038:14
+21:47:36.534 Salud Q:0:0:1013:38
+21:47:41.544 Salud Q:0:0:965:40
+21:47:46.554 Salud Q:0:0:970:20
+21:47:51.528 Salud Q:0:0:967:14
+21:47:56.540 Salud Q:0:0:964:13
+21:48:01.553 Salud Q:0:0:966:32
+21:48:06.539 Salud Q:0:0:970:29
+21:48:11.292 Enviamos ARM
+21:48:11.368 Detector: READY
+21:48:11.387 Comando aceptado
+21:48:11.548 Salud Q:0:0:1001:23
+21:48:13.990 Enviamos SIM
+21:48:14.069 Prealerta 1 · Prealerta de prueba
+21:48:14.125 Comando aceptado
+21:48:16.473 Salud Q:0:0:1010:23
+21:48:21.501 Salud Q:0:0:997:28
+21:48:22.314 Prealerta 1 cancelada (confirmado por el casco)
+21:48:26.541 Salud Q:0:0:995:34
+21:48:31.518 Salud Q:0:0:996:30
+21:48:36.506 Salud Q:0:0:1005:14
+21:48:41.535 Salud Q:0:0:1005:13
+21:48:46.530 Salud Q:0:0:1004:13
+21:48:51.414 Enviamos SIM
+21:48:51.491 Prealerta 2 · Prealerta de prueba
+21:48:51.525 Comando aceptado
+21:48:51.716 Salud Q:0:0:1002:13
+21:48:56.521 Salud Q:0:0:988:22
+21:48:59.654 Prealerta 2 cancelada (confirmado por el casco)
+21:49:01.568 Salud Q:0:0:992:20
+21:49:06.540 Salud Q:0:0:993:17
+21:49:11.575 Salud Q:0:0:1032:69
+21:49:16.559 Salud Q:0:0:1032:83
+21:49:21.477 Salud Q:0:0:993:16
+21:49:26.490 Salud Q:0:0:1003:14
+21:49:31.523 Salud Q:0:0:1000:14
+21:49:36.534 Salud Q:0:0:995:13
+21:49:39.317 Detector: IMPACT
+21:49:39.332 Detector: QUIET
+21:49:39.338 Detector: IMPACT
+21:49:39.390 Detector: QUIET
+21:49:39.505 Detector: IMPACT
+21:49:39.517 Detector: QUIET
+21:49:45.232 Casco desconectado (8)
+21:49:46.775 Esperando al casco SIDAM-F3
+21:54:10.405 Esperando al casco SIDAM-F3
+21:57:21.416 Casco conectado; consultando servicios
+21:57:21.595 Avisos del casco activados
+21:57:21.766 Detector: OFF
+21:57:26.884 Salud Q:0:0:1049:15
+21:57:31.886 Salud Q:0:0:1050:13
+21:57:36.877 Salud Q:0:0:1046:13
+21:57:41.906 Salud Q:0:0:1046:13
+21:57:46.887 Salud Q:0:0:1048:13
+21:57:51.806 Salud Q:0:0:1050:13
+21:57:56.819 Salud Q:0:0:1046:13
+21:58:01.829 Salud Q:0:0:1046:13
+21:58:06.808 Salud Q:0:0:1048:13
+21:58:11.818 Salud Q:0:0:1050:13
+21:58:16.827 Salud Q:0:0:1047:13
+21:58:21.837 Salud Q:0:0:1047:24
+21:58:26.847 Salud Q:0:0:1054:25
+21:58:31.858 Salud Q:0:0:1049:13
+21:58:36.869 Salud Q:0:0:1047:13
+21:58:41.879 Salud Q:0:0:1045:13
+21:58:46.859 Salud Q:0:0:1046:13
+21:58:51.869 Salud Q:0:0:1049:13
+21:58:56.877 Salud Q:0:0:1047:13
+21:59:01.887 Salud Q:0:0:1045:13
+21:59:06.898 Salud Q:0:0:1046:13
+21:59:11.783 Salud Q:0:0:1048:13
+21:59:18.715 Casco desconectado (8)
+21:59:20.283 Esperando al casco SIDAM-F3
+21:59:28.395 Casco conectado; consultando servicios
+21:59:28.645 Avisos del casco activados
+21:59:28.807 Detector: OFF
+21:59:31.439 Salud Q:0:0:1047:13
+21:59:36.420 Salud Q:0:0:1049:13
+21:59:41.549 Salud Q:0:0:1046:13
+21:59:46.439 Salud Q:0:0:1046:13
+21:59:51.450 Salud Q:0:0:1046:13
+21:59:56.461 Salud Q:0:0:1049:13
+22:00:01.462 Salud Q:0:0:1047:13
+22:00:06.445 Salud Q:0:0:1045:13
+22:00:11.462 Salud Q:0:0:1046:13
+22:00:16.462 Salud Q:0:0:1048:13
+22:00:21.480 Salud Q:0:0:1049:13
+22:00:26.491 Salud Q:0:0:1045:13
+22:00:31.500 Salud Q:0:0:1046:13
+22:00:36.479 Salud Q:0:0:1047:13
+22:00:41.492 Salud Q:0:0:1049:13
+22:00:46.410 Salud Q:0:0:1046:13
+22:00:51.421 Salud Q:0:0:1046:13
+22:00:58.415 Esperando al casco SIDAM-F3
+22:01:06.391 Casco conectado; consultando servicios
+22:01:06.426 Firmware nuevo: volviendo a consultar los servicios
+22:01:07.228 Firmware del casco: fase-4-ota-11
+22:01:07.276 Avisos del casco activados
+22:01:07.438 Detector: OFF
+22:01:11.420 Salud Q:0:0:1046:13
+22:01:16.434 Salud Q:0:0:1047:13
+22:01:21.443 Salud Q:0:0:1049:13
+22:01:26.453 Salud Q:0:0:1048:13
+22:01:31.435 Salud Q:0:0:1045:13
+22:01:36.437 Salud Q:0:0:1046:13
+22:01:41.449 Salud Q:0:0:1048:13
+22:01:46.464 Salud Q:0:0:1049:13
+22:01:51.475 Salud Q:0:0:1046:13
+22:01:56.488 Salud Q:0:0:1046:13
+22:02:02.197 Casco desconectado (8)
+22:02:03.795 Esperando al casco SIDAM-F3
+22:02:03.981 Casco conectado; consultando servicios
+22:02:04.363 Avisos del casco activados
+22:02:04.507 Detector: OFF
+22:02:08.101 Salud Q:0:0:1049:13
+22:02:13.109 Salud Q:0:0:1046:13
+22:02:18.121 Salud Q:0:0:1045:13
+22:02:23.077 Salud Q:0:0:1047:13
+22:02:28.112 Salud Q:0:0:1049:13
+22:02:33.120 Salud Q:0:0:1047:13
+22:02:38.131 Salud Q:0:0:1045:13
+22:02:43.139 Salud Q:0:0:1046:13
+22:02:48.151 Salud Q:0:0:1048:13
+22:02:53.131 Salud Q:0:0:1049:13
+22:02:58.141 Salud Q:0:0:1045:13
+22:03:03.148 Salud Q:0:0:1046:13
+22:03:08.129 Salud Q:0:0:1047:13
+22:03:13.162 Salud Q:0:0:1049:13
+22:03:18.182 Salud Q:0:0:1046:13
+22:03:23.063 Salud Q:0:0:1046:13
+22:03:28.059 Salud Q:0:0:1046:13
+22:03:33.064 Salud Q:0:0:1049:13
+22:03:35.338 Actualización a fase-4-ota-11-prueba (568672 bytes)
+22:03:35.437 MTU 256: bloques de 253 bytes
+22:03:38.073 Salud Q:0:0:1047:13
+22:03:43.081 Salud Q:0:0:1045:13
+22:03:48.092 Salud Q:0:0:1047:13
+22:03:53.103 Salud Q:0:0:1048:13
+22:03:58.113 Salud Q:0:0:1048:13
+22:04:03.122 Salud Q:0:0:1045:13
+22:04:08.047 Salud Q:0:0:1046:13
+22:04:13.051 Salud Q:0:0:1048:13
+22:04:18.064 Salud Q:0:0:1049:13
+22:04:23.087 Salud Q:0:0:1045:13
+22:04:28.097 Salud Q:0:0:1046:13
+22:04:33.111 Salud Q:0:0:1047:13
+22:04:38.117 Salud Q:0:0:1049:13
+22:04:43.040 Salud Q:0:0:1046:13
+22:04:48.048 Salud Q:0:0:1046:13
+22:04:53.072 Salud Q:0:0:1047:13
+22:04:54.006 Imagen verificada. El casco se reinicia con la versión nueva…
+22:05:00.555 Casco desconectado (8)
+22:05:00.878 Esperando al casco SIDAM-F3
+22:05:00.900 Casco conectado; consultando servicios
+22:05:01.208 Firmware del casco: fase-4-ota-11-prueba
+22:05:01.214 Actualizado a fase-4-ota-11-prueba. El casco confirmó que arrancó bien.
+22:05:01.266 Avisos del casco activados
+22:05:01.419 Detector: OFF
+22:05:01.477 Salud Q:0:0:1047:13
+22:05:06.506 Salud Q:0:0:1049:13
+22:05:11.521 Salud Q:0:0:1047:13
+22:05:16.530 Salud Q:0:0:1046:13
+22:05:21.511 Salud Q:0:0:1047:13
+22:05:26.522 Salud Q:0:0:1049:13
+22:05:31.529 Salud Q:0:0:1047:13
+22:05:36.519 Salud Q:0:0:1045:13
+22:05:41.550 Salud Q:0:0:1046:13
+22:05:46.561 Salud Q:0:0:1048:13
+22:05:51.563 Salud Q:0:0:1048:13
+22:06:21.134 Esperando al casco SIDAM-F3
+22:06:21.477 Casco conectado; consultando servicios
+22:06:21.781 Firmware del casco: fase-4-ota-11-prueba
+22:06:21.796 Avisos del casco activados
+22:06:21.903 Detector: OFF
+22:06:26.463 Salud Q:0:0:1047:13
+22:06:29.780 Actualización a fase-4-ota-11 (568672 bytes)
+22:06:29.889 MTU 256: bloques de 253 bytes
+22:06:31.471 Salud Q:0:0:1049:13
+22:06:36.522 Salud Q:0:0:1047:13
+22:06:41.472 Salud Q:0:0:1046:13
+22:06:46.528 Salud Q:0:0:1047:13
+22:06:51.480 Salud Q:0:0:1049:13
+22:06:56.488 Salud Q:0:0:1047:13
+22:07:01.516 Salud Q:0:0:1045:13
+22:07:06.462 Salud Q:0:0:1046:13
+22:07:11.491 Salud Q:0:0:1048:13
+22:07:16.516 Salud Q:0:0:1049:13
+22:07:21.431 Salud Q:0:0:1045:13
+22:07:26.473 Salud Q:0:0:1046:13
+22:07:31.516 Salud Q:0:0:1047:13
+22:07:36.553 Salud Q:0:0:1049:13
+22:07:41.455 Salud Q:0:0:1046:13
+22:07:46.508 Salud Q:0:0:1046:13
+22:07:49.744 Imagen verificada. El casco se reinicia con la versión nueva…
+22:07:56.284 Casco desconectado (8)
+22:07:57.907 Esperando al casco SIDAM-F3
+22:07:58.133 Casco conectado; consultando servicios
+22:07:58.509 Firmware del casco: fase-4-ota-11
+22:07:58.516 Actualizado a fase-4-ota-11. El casco la confirma como buena a los 10 s de arrancar con Bluetooth.
+22:07:58.570 Avisos del casco activados
+22:07:58.713 Detector: OFF
+22:08:02.253 Salud Q:0:0:1050:13
+22:08:07.264 Salud Q:0:0:1046:13
+22:08:12.250 Salud Q:0:0:1045:13
+22:08:17.256 Salud Q:0:0:1058:64
+22:08:22.286 Salud Q:0:0:1044:18
+22:08:27.301 Salud Q:0:0:1047:25
+22:08:32.597 Casco desconectado (8)
+22:08:34.218 Esperando al casco SIDAM-F3

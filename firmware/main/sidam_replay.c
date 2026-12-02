@@ -4,7 +4,9 @@ void sidam_replay_sample(unsigned index,float out[6]) {
  // Datos ficticios en g y grados/s. Nunca se escriben como lecturas físicas.
  const float rest[6]={1,0,0,0,2,0};
  memcpy(out,rest,sizeof(rest));
- if(index==200){out[0]=3.5f;out[4]=150.0f;}
+ if(index==200){out[0]=3.5f;out[4]=350.0f;}
+ // Tras el impacto queda de lado (gravedad en Y): la inclinacion es la consecuencia que exige el detector.
+ if(index>200){out[0]=0;out[1]=1;}
 }
 void sidam_replay_start(sidam_replay_t *r) {
  memset(r,0,sizeof(*r));sidam_detector_reset(&r->detector);r->active=true;

@@ -1,0 +1,33 @@
+--------- beginning of main
+12-01 22:02:02.195 I/SIDAM   (19210): Casco desconectado (8)
+12-01 22:02:03.791 I/SIDAM   (19210): Esperando al casco SIDAM-F3
+12-01 22:02:03.977 I/SIDAM   (19210): Casco conectado; consultando servicios
+12-01 22:02:04.362 I/SIDAM   (19210): Avisos del casco activados
+12-01 22:02:04.504 I/SIDAM   (19210): Detector: OFF
+12-01 22:03:35.336 I/SIDAM   (19210): Actualización a fase-4-ota-11-prueba (568672 bytes)
+12-01 22:03:35.436 I/SIDAM   (19210): MTU 256: bloques de 253 bytes
+12-01 22:04:54.003 I/SIDAM   (19210): Imagen verificada. El casco se reinicia con la versión nueva…
+12-01 22:05:00.553 I/SIDAM   (19210): Casco desconectado (8)
+12-01 22:05:00.876 I/SIDAM   (19210): Esperando al casco SIDAM-F3
+12-01 22:05:00.899 I/SIDAM   (19210): Casco conectado; consultando servicios
+12-01 22:05:01.204 I/SIDAM   (19210): Firmware del casco: fase-4-ota-11-prueba
+12-01 22:05:01.212 I/SIDAM   (19210): Actualizado a fase-4-ota-11-prueba. El casco confirmó que arrancó bien.
+12-01 22:05:01.265 I/SIDAM   (19210): Avisos del casco activados
+12-01 22:05:01.417 I/SIDAM   (19210): Detector: OFF
+12-01 22:06:21.131 I/SIDAM   (23533): Esperando al casco SIDAM-F3
+12-01 22:06:21.475 I/SIDAM   (23533): Casco conectado; consultando servicios
+12-01 22:06:21.780 I/SIDAM   (23533): Firmware del casco: fase-4-ota-11-prueba
+12-01 22:06:21.795 I/SIDAM   (23533): Avisos del casco activados
+12-01 22:06:21.902 I/SIDAM   (23533): Detector: OFF
+12-01 22:06:29.776 I/SIDAM   (23533): Actualización a fase-4-ota-11 (568672 bytes)
+12-01 22:06:29.888 I/SIDAM   (23533): MTU 256: bloques de 253 bytes
+12-01 22:07:49.740 I/SIDAM   (23533): Imagen verificada. El casco se reinicia con la versión nueva…
+12-01 22:07:56.281 I/SIDAM   (23533): Casco desconectado (8)
+12-01 22:07:57.903 I/SIDAM   (23533): Esperando al casco SIDAM-F3
+12-01 22:07:58.130 I/SIDAM   (23533): Casco conectado; consultando servicios
+12-01 22:07:58.506 I/SIDAM   (23533): Firmware del casco: fase-4-ota-11
+12-01 22:07:58.514 I/SIDAM   (23533): Actualizado a fase-4-ota-11. El casco la confirma como buena a los 10 s de arrancar con Bluetooth.
+12-01 22:07:58.568 I/SIDAM   (23533): Avisos del casco activados
+12-01 22:07:58.712 I/SIDAM   (23533): Detector: OFF
+12-01 22:08:32.596 I/SIDAM   (23533): Casco desconectado (8)
+12-01 22:08:34.215 I/SIDAM   (23533): Esperando al casco SIDAM-F3

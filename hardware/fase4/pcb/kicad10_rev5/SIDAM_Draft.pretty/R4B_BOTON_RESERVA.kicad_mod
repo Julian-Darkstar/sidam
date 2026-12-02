@@ -1,0 +1,62 @@
+(footprint "R4B_BOTON_RESERVA"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.99")
+	(layer "F.Cu")
+	(descr "SIDAM CNC: dos taladros mecanicos D1; reserva sin cobre")
+	(property "Reference" "REF**"
+		(at 0 -2 0)
+		(layer "F.SilkS")
+		(uuid "e85fddcf-3ecc-42c6-b89f-d3b5b2252480")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "R4B_BOTON_RESERVA"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(uuid "f18a183b-a0cc-48d2-b90f-762ad9fc1a99")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4ca18518-ab64-4ab8-a523-4d8e38ff148c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "706d27a2-1519-4001-a156-791ced4dc19f")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "" np_thru_hole circle
+		(at 0 0)		(size 1 1)		(drill 1)		(layers "*.Cu" "*.Mask")
+		(uuid "95182579-523f-439c-a5ab-62a14d993de7")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 6)		(size 1 1)		(drill 1)		(layers "*.Cu" "*.Mask")
+		(uuid "1518c7e8-a4a9-43c6-9459-3d0efe958244")
+	)
+	(embedded_fonts no)
+)

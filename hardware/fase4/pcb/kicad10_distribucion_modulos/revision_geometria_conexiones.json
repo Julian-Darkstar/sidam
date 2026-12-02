@@ -1,0 +1,74 @@
+{
+  "pcb_sha256": "a708b53f3965f0680d6a76a3a77d19238afd23d1949d17e9b72d40e7821e3332",
+  "board_mm": [
+    62,
+    38
+  ],
+  "track_layer": "B.Cu",
+  "min_track_mm": 1.5,
+  "project_clearance_rule_mm": 1.5,
+  "measured_min_different_net_copper_gap_mm": 1.992640687119283,
+  "closest_pair": [
+    "J3.1",
+    "track5"
+  ],
+  "min_pad_to_mounting_hole_gap_mm": 2.043416490252569,
+  "corner_radius_mm": 14,
+  "lid_post_clearance_xy_mm": [
+    0.6949190925276931,
+    0.6949197969103844,
+    0.6949205012930784,
+    0.6949197969103764
+  ],
+  "inner_case_xy_check": "inside nominal 66x41 R6 in plan view only",
+  "mount_pattern_preserved_mm": [
+    48,
+    26
+  ],
+  "solder_points": 26,
+  "pad_diameter_mm": 3,
+  "drill_mm": 1,
+  "vias": 0,
+  "mounting_holes": [
+    {
+      "at": [
+        55.0,
+        32.0
+      ],
+      "diameter": 2.4,
+      "part": "H3"
+    },
+    {
+      "at": [
+        55.0,
+        6.0
+      ],
+      "diameter": 2.4,
+      "part": "H2"
+    },
+    {
+      "at": [
+        7.0,
+        6.0
+      ],
+      "diameter": 2.4,
+      "part": "H1"
+    },
+    {
+      "at": [
+        7.0,
+        32.0
+      ],
+      "diameter": 2.4,
+      "part": "H4"
+    }
+  ],
+  "B_minus_not_shorted_to_OUT_minus": true,
+  "AD0_GND_connected_by_copper": true,
+  "limits": [
+    "Sin esquema para ERC: especificación explícita y netlist",
+    "No valida alimentación real, corriente de batería ni regulador existente",
+    "Comprobación de postes en planta solamente; módulos, alturas, antena y USB sin validar",
+    "No se solicita fabricar ni se generan Gerber en esta entrega"
+  ]
+}

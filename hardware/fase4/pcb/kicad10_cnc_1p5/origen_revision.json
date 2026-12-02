@@ -1,0 +1,6 @@
+{
+  "source": "hardware/fase4/pcb/kicad_usb_izq_bateria/SIDAM_portadora_preliminar.kicad_pcb",
+  "sha256": "1fa5ee424239321884bd1f3fcb3420683738aace31d4ae47cb4b5f410e9d5410",
+  "intent": "Adaptar a 1.5 mm de pista y separación sin cambiar contorno ni agujeros; conexiones por cables, no headers de 2.54 mm",
+  "source_inspection": "Inspección nativa antes de editar; fuente conservada en carpeta de revisión 2"
+}

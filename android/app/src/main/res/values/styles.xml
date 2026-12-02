@@ -1,9 +1,13 @@
 <resources>
-    <style name="Theme.Sidam" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">#285D50</item>
-        <item name="colorOnPrimary">#FFFFFF</item>
+    <style name="Theme.Sidam" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#FEE404</item>
+        <item name="colorOnPrimary">#0E0F12</item>
+        <item name="colorSecondary">#FEE404</item>
+        <item name="android:colorBackground">#0E0F12</item>
+        <item name="android:windowBackground">#0E0F12</item>
         <item name="android:fontFamily">sans</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:statusBarColor">#193E35</item>
+        <item name="android:statusBarColor">#0E0F12</item>
+        <item name="android:navigationBarColor">#191B20</item>
     </style>
 </resources>

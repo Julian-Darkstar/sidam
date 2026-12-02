@@ -1,0 +1,5 @@
+steren_AU-1013.jpg | Steren | imagen de producto | https://www.steren.com.mx/micro-switch-de-push-horizontal-con-2-terminales-chasis-y-vastago-mediano.html
+steren_BTS-09.jpg | Steren | imagen de producto | https://www.steren.com.mx/switch-miniatura-de-balancin-de-1-polo-1-tiro-2-posiciones.html
+commons_tornillo_M4.jpg | M4 Inbusschraube focusstacked.jpg | Afrank99 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:M4_Inbusschraube_focusstacked.jpg
+commons_inserto_laton.png | Press-in Insert.png | Dhruvvasoya91 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Press-in_Insert.png
+commons_bases_gopro.jpg | GoPro Mounts (9541890121).jpg | Ross | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:GoPro_Mounts_(9541890121).jpg

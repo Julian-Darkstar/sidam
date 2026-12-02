@@ -1,0 +1,8 @@
+(footprint "REV7_J5" (version 20260206)(generator "pcbnew") (layer "F.Cu") (attr through_hole)
+(property "Reference" "REF**" (at 0 0) (layer "F.SilkS") (hide yes) (uuid "c64bfcb5-6a4c-5290-9cc8-198bf8a1cdaa") (effects (font (size 1 1)(thickness .12))))
+(property "Value" "REV7_J5" (at 0 0) (layer "F.Fab") (hide yes) (uuid "443c2c53-6b7f-53a2-bf3a-25ca8fc5faef") (effects (font (size 1 1)(thickness .12))))
+(pad "1" thru_hole circle (at 0 0) (size 3 3)(drill 1)(layers "*.Cu" "B.Mask")(remove_unused_layers yes)(keep_end_layers no)(uuid "49e87096-7bd0-5990-921f-6d87affec15a"))
+(pad "2" thru_hole circle (at 0 -4.75) (size 3 3)(drill 1)(layers "*.Cu" "B.Mask")(remove_unused_layers yes)(keep_end_layers no)(uuid "a55daac4-a5d2-578d-b5ac-48181cde3c3d"))
+(pad "3" thru_hole circle (at 7 -4.75) (size 3 3)(drill 1)(layers "*.Cu" "B.Mask")(remove_unused_layers yes)(keep_end_layers no)(uuid "896b9b30-ddda-5fa9-ad16-0e1a228ab08f"))
+(pad "4" thru_hole circle (at 33 -19) (size 3 3)(drill 1)(layers "*.Cu" "B.Mask")(remove_unused_layers yes)(keep_end_layers no)(uuid "3e1a96f4-ce51-5f25-b953-ae7adc21df69"))
+)

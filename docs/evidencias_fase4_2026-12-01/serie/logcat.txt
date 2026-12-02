@@ -1,0 +1,40 @@
+--------- beginning of system
+12-01 19:03:22.422 I/ActivityManager( 2038): Start proc 5618:com.android.externalstorage/u0a69 for content provider {com.android.externalstorage/com.android.externalstorage.ExternalStorageProvider} caller=com.google.android.providers.media.module
+12-01 19:03:22.511 I/ActivityManager( 2038): Flag disabled. Ignoring finishAttachApplication from uid: 10069. pid: 5618
+12-01 19:03:57.678 W/ActivityManager( 2038): Unable to start service Intent { act=miui.action.CAMERA_EMPTY_SERVICE pkg=com.android.camera } U=0: not found
+12-01 19:03:58.099 W/ActivityManager( 2038): Unable to start service Intent { pkg=com.miui.securitycenter cmp=com.miui.securitycenter/com.miui.apppredict.service.AiService } U=0: not found
+12-01 19:03:58.327 I/ActivityManager( 2038): Start proc 5908:com.google.android.apps.wellbeing/u0a166 for broadcast {com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.alarm.NextAlarmClockChangedReceiver_Receiver} caller=android
+12-01 19:03:58.578 I/ActivityManager( 2038): Flag disabled. Ignoring finishAttachApplication from uid: 10166. pid: 5908
+12-01 19:04:02.584 W/ActivityManager( 2038): Unable to start service Intent { act=miui.action.CAMERA_EMPTY_SERVICE pkg=com.android.camera } U=0: not found
+12-01 19:05:47.137 E/ActivityManager( 2038): Cancel pending or running compactions as system is awake
+12-01 19:05:47.358 I/ActivityManager( 2038): Background started FGS: Allowed [callingPackage: com.xiaomi.mi_connect_service; callingUid: 1000; uidState: PER ; uidBFSL: [BFSL]; intent: Intent { act=com.xiaomi.mi_connect_service.MiConnectService cmp=com.xiaomi.mi_connect_service/.MiConnectService }; code:PROC_STATE_PERSISTENT; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:304; bindFromPackage:null: isBindService:false]
+12-01 19:05:47.360 I/ActivityManager( 2038): Cancel FGS notification userId: 0 definingUid: 1000 packageName: com.xiaomi.mi_connect_service processName:com.xiaomi.mi_connect_service:idm ChannelId:com.xiaomi.mi_connect_service foregroundNotiWhen:1796173183905 Notiflags:2066
+12-01 19:05:47.364 I/ActivityManager( 2038): Cancel FGS notification userId: 0 definingUid: 1000 packageName: com.xiaomi.mi_connect_service processName:com.xiaomi.mi_connect_service:idm ChannelId:com.xiaomi.mi_connect_service foregroundNotiWhen:1796173547356 Notiflags:82
+12-01 19:05:50.610 W/ActivityManager( 2038): Unable to start service Intent { act=com.xiaomi.miplay.action.MIPLAY_AUDIO_CLIENT_SERVICE pkg=com.milink.service } U=0: not found
+--------- beginning of main
+12-01 19:05:56.818 D/BluetoothGatt( 3826): onClientConnectionState() - status=8 clientIf=10 device=30:ED:A0:5B:BD:1E
+12-01 19:05:56.819 D/BluetoothGatt( 3826): cancelOpen() - device: 30:ED:A0:5B:BD:1E
+12-01 19:05:56.826 D/BluetoothGatt( 3826): close()
+12-01 19:05:56.826 D/BluetoothGatt( 3826): unregisterApp() - mClientIf=10
+12-01 19:05:58.386 D/BluetoothGatt( 3826): connect() - device: 30:ED:A0:5B:BD:1E, auto: true, eattSupport: false
+12-01 19:05:58.386 D/BluetoothGatt( 3826): registerApp()
+12-01 19:05:58.387 D/BluetoothGatt( 3826): registerApp() - UUID=a541976b-7bb3-4079-bf60-5e5dd40f2d2e
+12-01 19:05:58.390 D/BluetoothGatt( 3826): onClientRegistered() - status=0 clientIf=10
+12-01 19:06:01.778 W/ActivityManager( 2038): Unable to start service Intent { act=miui.action.CAMERA_EMPTY_SERVICE pkg=com.android.camera } U=0: not found
+12-01 19:06:02.162 W/ActivityManager( 2038): Unable to start service Intent { pkg=com.miui.securitycenter cmp=com.miui.securitycenter/com.miui.apppredict.service.AiService } U=0: not found
+12-01 19:06:06.648 W/ActivityManager( 2038): Unable to start service Intent { act=miui.action.CAMERA_EMPTY_SERVICE pkg=com.android.camera } U=0: not found
+12-01 19:06:12.179 D/BluetoothGatt( 3826): onClientConnectionState() - status=0 clientIf=10 device=30:ED:A0:5B:BD:1E
+12-01 19:06:12.181 D/BluetoothGatt( 3826): discoverServices() - device: 30:ED:A0:5B:BD:1E
+12-01 19:06:12.191 D/BluetoothGatt( 3826): onSearchComplete() = Device=30:ED:A0:5B:BD:1E Status=0
+12-01 19:06:12.192 D/BluetoothGatt( 3826): setCharacteristicNotification() - uuid: 7a1d0002-8e10-4b7c-a321-19d8c0f2b601 enable: true
+12-01 19:06:12.344 D/BluetoothGatt( 3826): setCharacteristicNotification() - uuid: 7a1d0004-8e10-4b7c-a321-19d8c0f2b601 enable: true
+12-01 19:06:12.947 D/BluetoothGatt( 3826): onPhyUpdate() - status=0 address=30:ED:A0:5B:BD:1E txPhy=2 rxPhy=2
+12-01 19:06:20.476 D/BluetoothGatt( 3826): onClientConnectionState() - status=8 clientIf=10 device=30:ED:A0:5B:BD:1E
+12-01 19:06:20.476 D/BluetoothGatt( 3826): cancelOpen() - device: 30:ED:A0:5B:BD:1E
+12-01 19:06:20.481 D/BluetoothGatt( 3826): close()
+12-01 19:06:20.481 D/BluetoothGatt( 3826): unregisterApp() - mClientIf=10
+12-01 19:06:21.975 W/ActivityManager( 2038): Unable to start service Intent { act=miui.action.CAMERA_EMPTY_SERVICE pkg=com.android.camera } U=0: not found
+12-01 19:06:22.054 D/BluetoothGatt( 3826): connect() - device: 30:ED:A0:5B:BD:1E, auto: true, eattSupport: false
+12-01 19:06:22.054 D/BluetoothGatt( 3826): registerApp()
+12-01 19:06:22.055 D/BluetoothGatt( 3826): registerApp() - UUID=62ecfe75-c999-4933-8617-90ecf6439498
+12-01 19:06:22.060 D/BluetoothGatt( 3826): onClientRegistered() - status=0 clientIf=8

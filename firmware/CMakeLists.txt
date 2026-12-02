@@ -1,4 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
-set(PROJECT_VER "fase-3-ensayo-06")
+if(NOT DEFINED PROJECT_VER)
+    set(PROJECT_VER "fase-4-moto-12")
+endif()
 project(sidam)

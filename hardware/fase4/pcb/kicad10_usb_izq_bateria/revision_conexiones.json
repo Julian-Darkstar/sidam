@@ -1,0 +1,288 @@
+{
+  "pcb_sha256": "3c53397cd7afd103cddd653bbcbcc9ca6887fc80ea53d3a1bbb905b7609e7ac7",
+  "verified_net_nodes": [
+    {
+      "reference": "J2",
+      "pin": "6",
+      "net": "3V3",
+      "xy_mm": [
+        7.190000000000001,
+        8.38
+      ]
+    },
+    {
+      "reference": "J3",
+      "pin": "1",
+      "net": "3V3",
+      "xy_mm": [
+        33.11,
+        22.0
+      ]
+    },
+    {
+      "reference": "J2",
+      "pin": "7",
+      "net": "GND",
+      "xy_mm": [
+        4.65,
+        8.38
+      ]
+    },
+    {
+      "reference": "J3",
+      "pin": "7",
+      "net": "GND",
+      "xy_mm": [
+        48.35,
+        22.0
+      ]
+    },
+    {
+      "reference": "J4",
+      "pin": "2",
+      "net": "GND",
+      "xy_mm": [
+        48.349999999999994,
+        25.0
+      ]
+    },
+    {
+      "reference": "J8",
+      "pin": "2",
+      "net": "GND",
+      "xy_mm": [
+        42.54,
+        4.5
+      ]
+    },
+    {
+      "reference": "J9",
+      "pin": "2",
+      "net": "GND",
+      "xy_mm": [
+        28.0,
+        13.54
+      ]
+    },
+    {
+      "reference": "J10",
+      "pin": "2",
+      "net": "GND",
+      "xy_mm": [
+        24.0,
+        13.54
+      ]
+    },
+    {
+      "reference": "J3",
+      "pin": "2",
+      "net": "GND_IMU_WIRE",
+      "xy_mm": [
+        35.65,
+        22.0
+      ]
+    },
+    {
+      "reference": "J4",
+      "pin": "1",
+      "net": "GND_IMU_WIRE",
+      "xy_mm": [
+        35.65,
+        25.0
+      ]
+    },
+    {
+      "reference": "J1",
+      "pin": "8",
+      "net": "SCL_GPIO5",
+      "xy_mm": [
+        2.1099999999999994,
+        23.62
+      ]
+    },
+    {
+      "reference": "J3",
+      "pin": "3",
+      "net": "SCL_GPIO5",
+      "xy_mm": [
+        38.19,
+        22.0
+      ]
+    },
+    {
+      "reference": "J2",
+      "pin": "5",
+      "net": "SDA_GPIO4",
+      "xy_mm": [
+        9.73,
+        8.38
+      ]
+    },
+    {
+      "reference": "J3",
+      "pin": "4",
+      "net": "SDA_GPIO4",
+      "xy_mm": [
+        40.73,
+        22.0
+      ]
+    },
+    {
+      "reference": "J6",
+      "pin": "1",
+      "net": "BAT_RAW_PLUS",
+      "xy_mm": [
+        10.0,
+        28.0
+      ]
+    },
+    {
+      "reference": "J7",
+      "pin": "1",
+      "net": "BAT_RAW_PLUS",
+      "xy_mm": [
+        17.0,
+        28.0
+      ]
+    },
+    {
+      "reference": "J6",
+      "pin": "2",
+      "net": "BAT_RAW_MINUS",
+      "xy_mm": [
+        12.54,
+        28.0
+      ]
+    },
+    {
+      "reference": "J7",
+      "pin": "2",
+      "net": "BAT_RAW_MINUS",
+      "xy_mm": [
+        19.54,
+        28.0
+      ]
+    },
+    {
+      "reference": "J8",
+      "pin": "1",
+      "net": "PROTECTED_OUT_PLUS",
+      "xy_mm": [
+        40.0,
+        4.5
+      ]
+    },
+    {
+      "reference": "J11",
+      "pin": "4",
+      "net": "PROTECTED_OUT_PLUS",
+      "xy_mm": [
+        34.62,
+        4.5
+      ]
+    },
+    {
+      "reference": "J11",
+      "pin": "3",
+      "net": "ETAPA_IN_CONMUTADA",
+      "xy_mm": [
+        32.08,
+        4.5
+      ]
+    },
+    {
+      "reference": "J9",
+      "pin": "1",
+      "net": "ETAPA_IN_CONMUTADA",
+      "xy_mm": [
+        28.0,
+        11.0
+      ]
+    },
+    {
+      "reference": "J10",
+      "pin": "1",
+      "net": "ETAPA_OUT_VIN",
+      "xy_mm": [
+        24.0,
+        11.0
+      ]
+    },
+    {
+      "reference": "J11",
+      "pin": "2",
+      "net": "ETAPA_OUT_VIN",
+      "xy_mm": [
+        29.54,
+        4.5
+      ]
+    },
+    {
+      "reference": "J11",
+      "pin": "1",
+      "net": "ESP_VIN_CONMUTADO",
+      "xy_mm": [
+        27.0,
+        4.5
+      ]
+    },
+    {
+      "reference": "J2",
+      "pin": "8",
+      "net": "ESP_VIN_CONMUTADO",
+      "xy_mm": [
+        2.1099999999999994,
+        8.38
+      ]
+    }
+  ],
+  "usb_direction": "left",
+  "B_minus_not_bridged_to_OUT_minus": true,
+  "J4_wire_required": true,
+  "power_stage": "unverified; keep J9/J10 external connections open",
+  "tracks_layer": "B.Cu",
+  "tracks_count": 38,
+  "min_track_mm": 0.5,
+  "off_45_degree_segments": [],
+  "mounting_holes": [
+    {
+      "at": [
+        52.0,
+        29.0
+      ],
+      "diameter": 2.4,
+      "part": "H3"
+    },
+    {
+      "at": [
+        52.0,
+        3.0
+      ],
+      "diameter": 2.4,
+      "part": "H2"
+    },
+    {
+      "at": [
+        4.0,
+        3.0
+      ],
+      "diameter": 2.4,
+      "part": "H1"
+    },
+    {
+      "at": [
+        4.0,
+        29.0
+      ],
+      "diameter": 2.4,
+      "part": "H4"
+    }
+  ],
+  "limits": [
+    "Huellas y pinout fisico sin verificar",
+    "Reglas CNC sin confirmar",
+    "Sin esquema para ERC; especificacion explicita y netlist",
+    "Pulsador aislado; bateria/TP4056 por cable; etapa de alimentacion pendiente",
+    "Ninguna aprobacion de fabricacion"
+  ]
+}

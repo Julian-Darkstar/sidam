@@ -1,0 +1,36 @@
+Processing symbol 'J8:SIDAM_Draft:TP_OUT'.
+Changed J8 footprint from 'SIDAM_Draft:Header_1x02' to 'SIDAM_Draft:TP_OUT'.
+Changed J8 value from TP4056 OUT+- to TP4056 OUT+ OUT-.
+Processing symbol 'J6:SIDAM_Draft:PAR_VERTICAL'.
+Changed J6 footprint from 'SIDAM_Draft:Header_1x02' to 'SIDAM_Draft:PAR_VERTICAL'.
+Changed J6 value from BATERIA +- to BATERIA + -.
+Processing symbol 'J7:SIDAM_Draft:PAR_VERTICAL'.
+Changed J7 footprint from 'SIDAM_Draft:Header_1x02' to 'SIDAM_Draft:PAR_VERTICAL'.
+Changed J7 value from TP4056 B+- to TP4056 B+ B-.
+Processing symbol 'J11:SIDAM_Draft:INTERRUPTOR'.
+Changed J11 footprint from 'SIDAM_Draft:Header_1x04' to 'SIDAM_Draft:INTERRUPTOR'.
+Changed J11 value from INTERRUPTOR DPDT EXTERNO to CABLES INTERRUPTOR DOS POLOS.
+Processing symbol 'J3:SIDAM_Draft:IMU_CABLES'.
+Changed J3 footprint from 'SIDAM_Draft:Header_1x08' to 'SIDAM_Draft:IMU_CABLES'.
+Changed J3 value from IMU 8 pines to CABLES IMU VCC GND SCL SDA AD0.
+Reconnected J3 pin 2 from GND_IMU_WIRE to GND.
+Processing symbol 'J10:SIDAM_Draft:ETAPA_OUT'.
+Changed J10 footprint from 'SIDAM_Draft:Header_1x02' to 'SIDAM_Draft:ETAPA_OUT'.
+Changed J10 value from ETAPA OPCIONAL OUT+- to ETAPA OPCIONAL OUT+ GND.
+Processing symbol 'J9:SIDAM_Draft:ETAPA_IN'.
+Changed J9 footprint from 'SIDAM_Draft:Header_1x02' to 'SIDAM_Draft:ETAPA_IN'.
+Changed J9 value from ETAPA OPCIONAL IN+- to ETAPA OPCIONAL IN+ GND.
+Processing symbol 'J1:SIDAM_Draft:ESP_SCL'.
+Changed J1 footprint from 'SIDAM_Draft:Header_1x08' to 'SIDAM_Draft:ESP_SCL'.
+Changed J1 value from ESP fila GPIO5...21 to CABLE ESP GPIO5.
+Processing symbol 'J2:SIDAM_Draft:ESP_CABLES'.
+Changed J2 footprint from 'SIDAM_Draft:Header_1x08' to 'SIDAM_Draft:ESP_CABLES'.
+Changed J2 value from ESP fila 5V GND 3V3 to CABLES ESP 3V3 GND GPIO4 VIN.
+Processing symbol 'J5:SIDAM_Draft:BOTON_RESERVA'.
+Changed J5 footprint from 'SIDAM_Draft:Header_1x02' to 'SIDAM_Draft:BOTON_RESERVA'.
+Changed J5 value from BOTON RESERVA to RESERVA AISLADA BOTON.
+No net found for component J5 pad 1 (no pin 1 in symbol).
+No net found for component J5 pad 2 (no pin 2 in symbol).
+
+
+Total warnings: 2, errors: 0.

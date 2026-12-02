@@ -21,3 +21,15 @@ android/**/build/
 android/local.properties
 
 entregables/*.apk
+.ble-venv/
+respaldos/
+.overlay-venv/
+
+# Fase 4: compilaciones y temporales
+firmware/build-*/
+informe/presentacion_pdf/
+informe/reporte_final/lotes/
+# Privacidad: coordenadas GPS del recorrido y capturas con el número del contacto sin tapar
+docs/evidencias_fase4_2026-12-02_moto/gopro/telemetria_gopro.csv
+evidencias/fase4/capturas_app/2026-12-02_17_contacto_configurado.jpg
+evidencias/fase4/capturas_app/2026-12-02_19_llamada_saliente_contacto.jpg

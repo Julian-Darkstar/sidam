@@ -1,0 +1,42 @@
+Processing symbol 'J4:SIDAM_Draft:Wire_Link_12p7'.
+Processing symbol 'J1:SIDAM_Draft:Header_1x08'.
+No net found for component J1 pad 4 (no pin 4 in symbol).
+No net found for component J1 pad 1 (no pin 1 in symbol).
+No net found for component J1 pad 2 (no pin 2 in symbol).
+No net found for component J1 pad 3 (no pin 3 in symbol).
+No net found for component J1 pad 5 (no pin 5 in symbol).
+No net found for component J1 pad 6 (no pin 6 in symbol).
+No net found for component J1 pad 7 (no pin 7 in symbol).
+Processing symbol 'J2:SIDAM_Draft:Header_1x08'.
+No net found for component J2 pad 3 (no pin 3 in symbol).
+No net found for component J2 pad 1 (no pin 1 in symbol).
+No net found for component J2 pad 4 (no pin 4 in symbol).
+No net found for component J2 pad 2 (no pin 2 in symbol).
+Add net ESP_VIN_CONMUTADO.
+Reconnected J2 pin 8 from ESP_5V_SWITCHED to ESP_VIN_CONMUTADO.
+Processing symbol 'J3:SIDAM_Draft:Header_1x08'.
+No net found for component J3 pad 6 (no pin 6 in symbol).
+No net found for component J3 pad 8 (no pin 8 in symbol).
+No net found for component J3 pad 5 (no pin 5 in symbol).
+Processing symbol 'J11:SIDAM_Draft:Header_1x04'.
+Reconnected J11 pin 1 from ESP_5V_SWITCHED to ESP_VIN_CONMUTADO.
+Add net ETAPA_IN_CONMUTADA.
+Reconnected J11 pin 3 from BOOST_IN_SWITCHED to ETAPA_IN_CONMUTADA.
+Add net ETAPA_OUT_VIN.
+Reconnected J11 pin 2 from BOOST_OUT_5V to ETAPA_OUT_VIN.
+Processing symbol 'J5:SIDAM_Draft:Header_1x02'.
+No net found for component J5 pad 1 (no pin 1 in symbol).
+No net found for component J5 pad 2 (no pin 2 in symbol).
+Processing symbol 'J6:SIDAM_Draft:Header_1x02'.
+Processing symbol 'J7:SIDAM_Draft:Header_1x02'.
+Processing symbol 'J8:SIDAM_Draft:Header_1x02'.
+Processing symbol 'J9:SIDAM_Draft:Header_1x02'.
+Reconnected J9 pin 1 from BOOST_IN_SWITCHED to ETAPA_IN_CONMUTADA.
+Processing symbol 'J10:SIDAM_Draft:Header_1x02'.
+Reconnected J10 pin 1 from BOOST_OUT_5V to ETAPA_OUT_VIN.
+Removed unused net BOOST_IN_SWITCHED.
+Removed unused net BOOST_OUT_5V.
+Removed unused net ESP_5V_SWITCHED.
+
+
+Total warnings: 16, errors: 0.

@@ -1,0 +1,11 @@
+routed 3V3: J2.6 to J3.1: 24.55 mm in 3 segments
+routed SDA_GPIO4: J2.5 to J3.4: 31.03 mm in 3 segments
+NOT routed SCL_GPIO5: J1.8 to J3.3: J3.3 is walled in by SDA_GPIO4 (routed first in this plan), GND and the board's edge: no way out of the 121.4 mm² round it on B.Cu with no via for a 1.5 mm track keeping 1.5 mm; put this entry before those in the plan, or route it by hand
+routed ESP_VIN_CONMUTADO: J2.8 to J11.1: 17.31 mm in 3 segments
+NOT routed ETAPA_OUT_VIN: J10.1 to J11.2: J11.2 is walled in by SDA_GPIO4 (routed first in this plan), ESP_VIN_CONMUTADO (routed first in this plan) and ETAPA_IN_CONMUTADA: no way out of the 7.5 mm² round it on B.Cu with no via for a 1.5 mm track keeping 1.5 mm; put this entry before those in the plan, or route it by hand
+NOT routed ETAPA_IN_CONMUTADA: J9.1 to J11.3: J11.3 is walled in by SDA_GPIO4 (routed first in this plan), PROTECTED_OUT_PLUS and ETAPA_OUT_VIN: no way out of the 7.5 mm² round it on B.Cu with no via for a 1.5 mm track keeping 1.5 mm; put this entry before those in the plan, or route it by hand
+routed GND: J9.2 to J3.2: 9.31 mm in 3 segments
+routed GND: J3.2 to J3.7: 18.62 mm in 5 segments
+NOT routed GND: J10.2 to J2.7: J2.7 is walled in by 3V3 (routed first in this plan), BAT_RAW_PLUS and ESP_VIN_CONMUTADO (routed first in this plan): no way out of the 96.3 mm² round it on B.Cu with no via for a 1.5 mm track keeping 1.5 mm; put this entry before those in the plan, or route it by hand
+routed GND: J3.7 to J8.2: 21.07 mm in 2 segments
+NOT ROUTED: 6 of 10 connection(s) routed, 19 segment(s), 0 via(s), 121.9 mm of track, in 0.3 s; 4 not routed, each said above

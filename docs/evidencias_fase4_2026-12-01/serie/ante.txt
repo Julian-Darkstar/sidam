@@ -1,0 +1,540 @@
+Tecnológico Nacional de México en Celaya
+
+             Lenguajes de Interfaz
+
+
+
+
+          [Anteproyecto]​
+          INTEGRANTES DEL EQUIPO:
+
+             Godínez Ramírez Nicolás​
+           Jiménez Cortés Julián Moisés​
+               León Hurtado Arturo​
+               López Gómez Ismael​
+             Rivera Torres Juan Ángel
+
+ Maestro / Docente: Carlos Gerardo Euresty Uribe​
+
+             [ 17 / 09 / 2026 ]​
+                Resumen ejecutivo educativo
+
+Tema
+Sistema Integrado de Detección de Accidentes para Cascos de Motocicleta
+(SIDAM): Un dispositivo acoplable a un casco que detecta caídas e impactos
+mediante un microcontrolador ESP32 y sensores inerciales, capaz de enviar una
+alerta de emergencia vía Bluetooth Low Energy (BLE) a un smartphone.
+
+Problema
+Los accidentes de motocicleta son causa importante de traumatismos graves y
+con el tiempo de respuesta de emergencia se vuelve crítico cuando la víctima
+queda inconsciente o en zonas aisladas. Los dispositivos comerciales con
+detección existen, pero no son sistemas premium de alto costo orientados
+orientados a la intercomunicación grupal, no es accesible para el usuario
+promedio.
+
+Objetivo
+Diseñar, programar e implementar un prototipo que mediante comunicación I2C
+entre ESP32 y una IMU detecte patrones físicos de accidente y transmita esa
+alerta por BLE a una aplicación móvil.
+
+Metodología
+El proyecto se desarrolla bajo un enfoque de prototipado iterativo propio de
+sistemas embebidos, dividido en cuatro etapas que corresponden a las fases del
+cronograma: (1) validación de hardware y comunicación a bajo nivel, (2)
+adquisición y acondicionamiento de señales, (3) implementación de la lógica de
+decisión y del enlace inalámbrico, y (4) integración física y pruebas de campo.
+Cada etapa concluye con una prueba funcional específica antes de avanzar a la
+siguiente, de forma que los errores de interfaz (hardware-firmware-aplicación
+móvil) se detecten y corrijan de manera temprana en lugar de acumularse hacia
+el final del semestre.
+
+Como parte del flujo de trabajo, se incorporan herramientas de inteligencia
+artificial como apoyo puntual, no como sustituto del criterio del equipo:
+
+   ●​ Investigación y marco teórico: uso de IA para acelerar la búsqueda y
+      síntesis de literatura técnica (datasheets, ejemplos de algoritmos de
+      detección de caídas), que después se verifica contra las fuentes oficiales
+      citadas en el documento.
+   ●​ Generación y depuración de código: apoyo de IA para prototipar
+      fragmentos de firmware (lectura I2C, configuración de servicios BLE) que
+      el equipo revisa, prueba en hardware real y ajusta según los resultados
+      obtenidos.
+   ●​ Documentación técnica: uso de IA para estructurar y redactar secciones
+      del documento (como esta metodología) a partir del trabajo técnico ya
+      definido por el equipo, manteniendo la revisión y validación final a cargo
+      de los integrantes.
+   ●​ Depuración de umbrales: asistencia de IA para el análisis exploratorio de
+      los datos crudos del sensor durante las pruebas de calibración, sugiriendo
+      rangos de umbral a probar, los cuales se validan empíricamente en la
+      Fase 4.
+
+El equipo mantiene la responsabilidad sobre las decisiones de diseño, la
+validación experimental y la integridad del código final; la IA se emplea como
+acelerador de tareas específicas y no como fuente única de verdad, dado que el
+sistema opera sobre hardware físico cuyo comportamiento solo puede
+confirmarse con pruebas reales.
+
+
+
+Resultados esperados
+Detección y envío de la alerta en menos de 3 segundos tras el impacto, tasa de
+falsos positivos controlada en movimientos cotidianos, comunicación BLE
+estable hasta 10 metros, cancelación manual funcional en 15 segundos y un
+prototipo ensamblado y operando de forma autónoma sobre un casco de prueba.
+
+Conclusión y tiempo de elaboración
+El proyecto demuestra un casco con interacción entre varias capas: sensor -> microcontrolador
+-> enlace inalámbrico -> app, cumpliendo el enfoque de la materia y teniendo criterios definidos
+para guiar la implementación.
+Sistema Integrado de Detección de Accidentes
+para Cascos de Motocicleta (SIDAM)
+
+Planteamiento del Problema
+
+A nivel mundial, los traumatismos causados por el tránsito representan una crisis
+de salud pública. Según el Informe sobre la situación mundial de la seguridad
+vial 2023 de la Organización Mundial de la Salud (OMS), se estima que ocurren
+aproximadamente 1.19 millones de muertes anuales por siniestros viales. Los
+usuarios más vulnerables son los motociclistas (vehículos de 2 y 3 ruedas),
+quienes representan casi el 28% de todas las fatalidades de tránsito a nivel
+global.
+
+
+
+
+En el panorama nacional, la situación replica esta gravedad. De acuerdo con la
+Estadística de Accidentes de Tránsito Terrestre en Zonas Urbanas y Suburbanas
+(ATUSA) del INEGI, en México se registraron más de 380,000 accidentes de
+tránsito durante 2025. El estado de Guanajuato es uno de los focos rojos,
+concentrando casi 20,000 percances anuales (19,875 eventos registrados en
+2025), lo que incrementa sustancialmente el riesgo para los motociclistas locales
+(Ver Gráfica 2).
+
+
+
+
+El problema central en la accidentalidad de motociclistas no radica únicamente
+en la biomecánica del impacto, sino en la demora de la atención prehospitalaria.
+En traumatología, el concepto de la "Hora Dorada" establece que las
+probabilidades de supervivencia y reducción de secuelas de un paciente
+politraumatizado dependen críticamente de recibir atención médica
+especializada en los primeros 60 minutos tras el impacto. Sin embargo, en
+accidentes donde el motociclista salió proyectado, queda inconsciente, o el
+evento ocurre en rutas aisladas o de noche, el tiempo de reporte depende de
+que un testigo presencial llame a los servicios de emergencia. Esta dependencia
+humana y circunstancial alarga drásticamente los tiempos de respuesta.
+
+Actualmente, la carencia de sistemas asequibles e independientes que
+automaticen la alerta de siniestros mantiene vulnerables a los motociclistas
+promedio. Por lo tanto, existe la necesidad imperante de desarrollar un
+dispositivo de telemetría inercial de bajo costo que elimine el "tiempo de reporte"
+y notifique emergencias de manera autónoma.
+
+Objetivo
+
+Objetivo General
+Diseñar, programar e implementar un prototipo de dispositivo acoplable a un
+casco de motocicleta que, mediante el uso de un microcontrolador ESP32 y
+sensores inerciales, detecte patrones físicos de un accidente (impacto y caída) y
+se comunique vía Bluetooth Low Energy (BLE) con un dispositivo móvil
+inteligente para emitir una alerta de emergencia.
+
+Objetivos Específicos (Enfocados a Lenguajes de Interfaz)
+  ●​ Establecer la comunicación a nivel de hardware (interfaz I2C) entre el
+     microcontrolador ESP32 y la Unidad de Medición Inercial (IMU).
+  ●​ Desarrollar un algoritmo de filtrado de datos para interpretar las variables
+     físicas (aceleración y velocidad angular) y evitar falsos positivos.
+  ●​ Programar la interfaz de comunicación inalámbrica mediante el protocolo
+     BLE entre el ESP32 y una aplicación móvil.
+
+
+Justificación
+Los accidentes de motocicleta representan una de las principales causas de
+traumatismos graves en la vía pública. El tiempo de respuesta de los servicios
+de emergencia es vital y se reduce drásticamente si la víctima se encuentra
+inconsciente o en una zona aislada. Aunque existen dispositivos en el mercado
+con detección de accidentes, estos suelen ser sistemas premium de alto costo
+orientados a la intercomunicación grupal.
+Este proyecto democratiza la seguridad vial al proponer un dispositivo de bajo
+costo y hardware libre, enfocado exclusivamente en la telemetría de
+emergencias. Para la materia de Lenguajes de Interfaz, el proyecto es idóneo,
+ya que el núcleo del desafío radica en cómo hacer que diferentes arquitecturas y
+lenguajes interactúen entre sí: desde la lectura de registros físicos en el sensor
+(I2C), su procesamiento en el ESP32 (C/C++), hasta la transmisión de paquetes
+de datos de la alerta a un sistema operativo móvil (BLE).
+
+
+Marco Teórico
+  ●​ Microcontrolador ESP32: Es un SoC (System on a Chip) de bajo costo y
+     bajo consumo de energía que integra tecnología Wi-Fi y Bluetooth de modo
+     dual. Su capacidad de procesamiento permite ejecutar algoritmos de
+     filtrado en tiempo real.
+
+
+
+
+  ●​ Unidad de Medición Inercial (IMU - MPU6050 / LSM6DS3): Dispositivo
+     electrónico que mide e informa acerca de la fuerza específica de un cuerpo
+     (acelerómetro) y su velocidad angular (giroscopio).
+●​ Interfaces de Comunicación Serial (I2C): Protocolo de comunicación
+  síncrona utilizado para conectar microcontroladores y sus periféricos de
+  baja velocidad, crucial para la lectura continua de los sensores de
+  movimiento.
+●​ Bluetooth Low Energy (BLE): Tecnología de red de área personal
+  inalámbrica diseñada con un consumo de energía considerablemente
+  reducido en comparación con el Bluetooth clásico. Es la interfaz elegida
+  para el enlace Casco-Smartphone.
+●​ Algoritmia de Detección de Caídas: Modelos matemáticos que evalúan
+  vectores de aceleración para identificar umbrales de impacto, seguidos de
+  un análisis del giroscopio para confirmar una rotación inusual y un
+  temporizador para confirmar inmovilidad.
+Bases del proyecto:
+
+El proyecto se fundamenta en la combinación de dos áreas prácticas: la física
+del movimiento y la electrónica de comunicación inalámbrica. En pocas palabras,
+el objetivo es darle "sentidos" al casco de la motocicleta para que pueda detectar
+lo que le sucede al conductor y logre comunicarse con un celular para pedir
+ayuda. Las bases científicas y tecnológicas en las cuales estará basado el
+proyecto son las siguientes:
+
+1. La Física del Movimiento (Cinemática de un Accidente)
+
+La base científica de este dispositivo radica en identificar patrones de
+movimiento mediante una Unidad de Medición Inercial (IMU), la cual integra un
+acelerómetro y un giroscopio para medir la aceleración, rotación y orientación de
+un cuerpo en el espacio tridimensional. Los algoritmos de detección de caídas
+combinan la fusión de estos datos para identificar tres criterios cinemáticos
+secuenciales que diferencian un siniestro de una actividad normal o una
+vibración del camino:
+
+   ●​ El Impacto (Aceleración Lineal): Durante una caída, los cambios
+      abruptos en la aceleración lineal permiten determinar la fuerza y dirección
+      del impacto. El acelerómetro de la IMU mide estas variaciones de
+      velocidad direccional, registrando el pico de fuerza gravitacional generado
+      en el momento exacto de la colisión o golpe.
+   ●​ La Rotación (Velocidad Angular): Cuando un usuario sufre un percance,
+      el cuerpo generalmente experimenta movimientos rápidos de torsión,
+      perdiendo la verticalidad. El giroscopio detecta la velocidad angular de
+      este evento, midiendo qué tan rápido y en qué dirección está rotando el
+      cuerpo al pasar de una postura estable a una caída.
+   ●​ La Inmovilidad (Estado Estacionario): Tras el evento de impacto y
+      rotación, el sistema experimentará un período de baja aceleración
+      constante o un nuevo estado de reposo absoluto. Los algoritmos evalúan
+      rigurosamente este criterio de inmovilidad y el cambio definitivo de
+      orientación para confirmar la gravedad del accidente y evitar falsas
+      alarmas provocadas por movimientos convencionales.
+
+2. La Tecnología de Sensores (Unidad de Medición Inercial - IMU)
+
+Para cuantificar las fuerzas cinemáticas de un posible accidente, el dispositivo
+emplea un sistema microelectromecánico (MEMS) conocido como Unidad de
+Medición Inercial (IMU, por sus siglas en inglés). Este componente actúa de
+manera análoga al sistema vestibular (el oído interno) del cuerpo humano,
+calculando en tiempo real la orientación, las fuerzas gravitacionales y el índice
+de rotación al que está sometido el casco. Esta unidad basa su análisis en dos
+transductores fundamentales:
+
+   ●​ El Acelerómetro: Es un sensor diseñado para medir la aceleración lineal
+      y la fuerza específica de un cuerpo a lo largo de un sistema de
+      coordenadas tridimensional (ejes X, Y, Z). En el contexto del proyecto, su
+      función es registrar la magnitud y dirección del impacto, capturando los
+      picos anómalos de fuerza G que ocurren en el instante exacto en que un
+      cuerpo colisiona y desacelera bruscamente.
+   ●​ El Giroscopio: Es el componente encargado de medir la velocidad
+      angular; es decir, el ritmo de rotación del objeto sobre sus propios ejes.
+      Proporciona los datos necesarios para determinar si el casco ha perdido la
+      verticalidad, la orientación espacial o si está experimentando giros
+      descontrolados (rotación inusual), lo cual es crucial para confirmar la
+      dinámica de una caída y evitar falsos positivos.
+
+3. Unidad de Procesamiento Central (Microcontrolador ESP32)
+
+El módulo de telemetría inercial (IMU) carece de capacidad analítica autónoma;
+por consiguiente, la adquisición, interpretación y procesamiento de los datos
+recae en un microcontrolador ESP32. Este dispositivo opera como un SoC
+(System on a Chip) de bajo costo y alta eficiencia energética, integrando
+conectividad inalámbrica de modo dual. Su capacidad de procesamiento
+avanzado le permite ejecutar algoritmos complejos y filtros digitales en tiempo
+real sin comprometer la autonomía eléctrica del sistema.
+La función crítica de esta unidad de procesamiento de borde (Edge Processing
+Unit) es recibir los vectores crudos del sensor inercial y someterlos a una
+evaluación matemática rigurosa mediante programación estructurada. Este
+filtrado digital es imperativo para mitigar la tasa de falsos positivos; gracias a
+esta lógica algorítmica, el microcontrolador es capaz de discriminar con precisión
+entre una anomalía cinemática grave (la firma física de un accidente) y
+perturbaciones estocásticas habituales (tales como la vibración por
+irregularidades en la vía o la manipulación manual del casco por parte del
+usuario).
+
+4. Protocolos de Interfaz y Telemetría (I2C y Bluetooth BLE)
+
+La viabilidad operativa del dispositivo depende de una arquitectura de
+comunicación robusta y eficiente, la cual se divide en dos capas fundamentales
+para el manejo de datos internos y externos:
+
+   ●​ Interfaz Física Síncrona (I2C): Para la adquisición de datos a nivel de
+      hardware, se emplea el bus de comunicación serial I2C (Inter-Integrated
+      Circuit). Este protocolo síncrono garantiza una lectura continua, veloz y sin
+      pérdida de paquetes entre el sensor IMU periférico y el microcontrolador
+      principal. Funciona como una vía de alta fiabilidad que permite evaluar la
+      cinemática del casco en cuestión de milisegundos.
+   ●​ Telemetría Inalámbrica (BLE): Una vez que el microcontrolador valida un
+      siniestro real, debe propagar la alerta al exterior sin restringir la movilidad
+      del motociclista. Para este fin, se utiliza el protocolo Bluetooth Low Energy
+      (BLE). Esta tecnología de red de área personal inalámbrica (PAN) permite
+      establecer un túnel de datos estable con un teléfono inteligente. Su
+      principal ventaja técnica radica en un consumo energético
+      sustancialmente inferior al del Bluetooth clásico, garantizando que el
+      sistema embebido en el casco mantenga su autonomía operativa durante
+      trayectos de larga duración.
+
+Cronograma
+El presente cronograma está ajustado a las fechas oficiales del Calendario
+Académico Agosto-Diciembre 2026. Dado que nos encontramos a mediados de
+septiembre, la primera evaluación ya ha finalizado y el proyecto se encuentra en
+su fase de desarrollo práctico y programación:
+
+ Fase               Fechas             Actividades        Entregable /        Evaluación
+                                                          Estatus
+
+
+ Fase 1:            17 de Agosto al    Investigación      Fase concluida      Evaluación 1
+ Fundamentació      11 de              bibliográfica,     (evaluada y         (07 al 11 de
+ ny                 Septiembre         adquisición de     aprobada).          septiembre)
+ Arquitectura de                       componentes
+ Hardware                              (ESP32, IMU,
+                                       batería LiPo),
+                                       diseño del
+                                       circuito y
+                                       pruebas
+                                       iniciales de
+                                       encendido.
+
+ Fase 2: Interfaz   14 de              Programación       Fase actual.        Evaluación 2
+ I2C y              Septiembre al      de la interfaz     Código de           (05 al 09 de
+ Adquisición de     09 de Octubre      I2C, lectura de    adquisición de      octubre)
+ Datos                                 registros crudos   datos y
+                    (16 de sept. no
+ Inerciales                            del                visualización
+                    laborable)
+                                       acelerómetro y     gráfica en
+                                       giroscopio, e      monitor serial de
+                                       implementación     los movimientos
+                                       del filtro         del casco.
+                                       matemático
+                                       para estabilizar
+                                       lecturas.
+
+ Fase 3:            12 de Octubre al   Desarrollo de la   Prototipo capaz     Evaluación 3
+ Algoritmo de       06 de              lógica de          de detectar un      (02 al 06 de
+ Detección e        Noviembre          detección          golpe fuerte y      noviembre)
+ Interfaz BLE                          (impacto +         enviar un flag
+                                       rotación +         lógico (alerta)
+                                       inmovilidad),      por Bluetooth a
+                                       programación       una app
+                                       de la ventana de   genérica de
+                                       cancelación con    escáner BLE en
+                                       zumbador, y        un smartphone.
+                                       configuración de
+                                       los servicios y
+                                       características
+ Fase             Fechas            Actividades       Entregable /    Evaluación
+                                                      Estatus
+
+
+                                    BLE del ESP32.
+
+Fase 4:           09 de             Ensamblaje en     Prototipo       Evaluación 4
+Integración       Noviembre al 04   una carcasa o     funcional       (30 de nov. al 04
+Física, Pruebas   de Diciembre      fijación segura   montado en un   de dic.)
+y Cierre                            al casco,         casco y
+                  (16 de nov. no                                      Captura de
+                                    pruebas de        demostración
+                  laborable)                                          calificaciones:
+                                    campo             física del
+                                                                      07 y 08 de dic.
+                                    simulando         sistema
+                                                                      Fin de cursos:
+                                    caídas para       completo.
+                                                                      04 de dic.
+                                    calibrar el
+                                    algoritmo y
+                                    evitar falsos
+                                    positivos, y
+                                    limpieza del
+                                    código final.
+
+
+
+
+Alcances y Limitaciones
+
+  ●​ Alcances: El proyecto se limita al diseño, programación y ensamblaje
+     físico del hardware (Casco). El sistema será capaz de adquirir datos del
+     sensor IMU a través del protocolo I2C, procesar las variables de
+     aceleración y giroscopio en el ESP32 para detectar caídas, y transmitir de
+     forma exitosa una alerta (flag lógico) mediante la interfaz BLE a un
+     teléfono inteligente en un radio no mayor a 10 metros. Se entregará un
+        prototipo funcional montado en un casco de prueba.
+
+Limitaciones:
+
+  ●​ Dependencia del Smartphone: El prototipo no envía mensajes SMS por sí
+     mismo; depende integralmente de que el teléfono inteligente del usuario
+     esté encendido, vinculado por BLE y con cobertura de red celular.
+  ●​ Pruebas destructivas: Las pruebas de validación del algoritmo se
+     realizarán en entornos controlados y simulados (caídas de escritorio o
+             golpes en reposo). Por seguridad y presupuesto, no se realizarán pruebas
+             de choque en vehículos en movimiento a altas velocidades.
+          ●​ Integridad física: En caso de un impacto catastrófico que destruya el
+             hardware adherido al casco, el sistema podría verse imposibilitado de
+             emitir la alerta.
+
+
+
+       Análisis de Riesgos y Plan de Mitigación
+
+       En el desarrollo de sistemas embebidos orientados a la seguridad, es vital
+       prever escenarios de falla operativa o condiciones adversas que puedan
+       comprometer el funcionamiento del dispositivo. A continuación, se presenta una
+       matriz de riesgos identificados durante la fase de planeación, junto con las
+       estrategias técnicas de mitigación que se implementarán en el código y en el
+       hardware del Sistema SIDAM para garantizar su fiabilidad:
+
+
+
+
+Nivel      Riesgo           Causa Potencial           Estrategia de Mitigación (Software /
+de         Identificado                               Hardware)
+Riesgo
+
+
+
+Alto       Falsos           Movimientos bruscos       Implementación de una lógica de
+           positivos        convencionales, como      "ventana de cancelación". Al detectar
+           (Falsas          manipular el casco con    un posible impacto, se activará un
+           alarmas)         las manos, dejarlo caer   zumbador de advertencia
+                            al suelo desde una baja   (programado en la Fase 3) durante 10
+                            altura o pasar por un     segundos, permitiendo al usuario
+                            tope a gran velocidad.    cancelar la alerta antes de que se
+                                                      transmita al Smartphone.
+Alto    Pérdida del     Interferencia            Programación de una rutina
+        enlace          electromagnética o       Watchdog y reconexión automática
+        inalámbrico     alejamiento              en el código del ESP32. El sistema
+                        momentáneo del           intentará restablecer el enlace de
+                        Smartphone fuera del     forma cíclica y transparente para el
+                        rango del protocolo      usuario en cuanto detecte la pérdida
+                        Bluetooth Low Energy     de la característica BLE.
+                        (BLE).
+
+
+
+Medio   Daño físico a   Exposición a la          Ensamblaje e integración del
+        los             intemperie (lluvia,      hardware dentro de una carcasa de
+        componente      polvo, humedad) o        impresión 3D resistente a impactos y
+        s               desprendimiento de los   sellada. Fijación rígida del módulo
+        electrónicos    sensores (IMU) y         IMU (MPU6050) para evitar lecturas
+                        batería debido a la      ruidosas por vibración mecánica.
+                        vibración constante de
+                        la motocicleta.
+
+
+
+Medio   Agotamiento     El microcontrolador      Implementación de modos de
+        prematuro       ESP32 y el módulo IMU    suspensión energética (Deep Sleep o
+        de la energía   consumen la batería      Light Sleep del ESP32) controlados
+                        LiPo de 3.7v             por interrupciones. El
+                        rápidamente al estar     microcontrolador reducirá su
+                        leyendo                  consumo al mínimo cuando el
+                        constantemente el bus    acelerómetro detecte que el casco
+                        I2C.                     está en reposo absoluto prolongado.
+Bajo       Falla del       Limitación                 Activación redundante de alertas
+           Smartphone      arquitectónica             locales. Si el ESP32 no logra enviar el
+           (Celular        (dependencia del           "flag lógico" al teléfono, el zumbador y
+           apagado o       celular). El dispositivo   los LEDs integrados emitirán una
+           sin red)        celular se queda sin       señal de auxilio tipo baliza
+                           batería o sufre daños      sonora/visual de alta intensidad para
+                           irreparables durante el    alertar a transeúntes cercanos.
+                           choque.
+
+
+
+
+       Presupuesto Estimado:
+
+       Se presenta el siguiente presupuesto aproximado basado en precios de
+       menudeo actuales en plataformas como Mercado Libre México y Amazon
+       México (incluyendo costos de envío o compras por unidad) y tiendas de
+       electrónica físicas:
+
+
+
+
+       Microcontrolador ESP32    $210
+       (Placa de desarrollo
+       NodeMCU/DevKit)
+
+
+
+       Módulo IMU (MPU6050 / $152
+       GY-521)
+Batería LiPo (3.7v          $229
+500mAh - 1000mAh)
+
+
+
+
+Módulo de carga             $30
+TP4056 (Con protección
+USB-C)
+
+
+
+
+   ●​ Kit de electrónica (Zumbador, cables Dupont, resistencias, LEDs, placa
+      perforada): $150
+   ●​ Carcasa (impresión 3D resistente a impactos ): $150
+   ●​ Costo Total Estimado por Prototipo: $921
+
+Referencias de Internet
+Espressif Systems. (s.f.). ESP32 Datasheet. Recuperado de:
+https://www.espressif.com/en/products/socs/esp32
+InvenSense. (s.f.). MPU-6050 Six-Axis (Gyro + Accelerometer) MEMS
+MotionTracking Devices. Recuperado de:
+https://myosa-sensors.org/products/accelerometer-and-gyroscope-sensor/
+Random Nerd Tutorials. (s.f.). ESP32 Bluetooth Low Energy (BLE) on Arduino
+IDE. Recuperado de:
+https://randomnerdtutorials.com/esp32-bluetooth-low-energy-ble-arduino-ide/
+Organización Mundial de la Salud (OMS). (2023). Traumatismos causados por el
+tránsito. Recuperado de la página oficial de la OMS:
+https://www.who.int/es/news-room/fact-sheets/road-traffic-injuries
+GitHub. (Varios repositorios). Ejemplos de implementación de Fall Detection
+algorithms using IMU and microcontrollers. Búsquedas sugeridas: ESP32 fall
+detection MPU6050.
+Fall Detection using IMU Sensors. (s.f.). Scribd. Recuperado el 17 de septiembre
+de 2026, de
+https://www.scribd.com/document/803368663/Fall-Detection-using-IMU-Sensors
+Fernández-Bermejo, J. C. (2024). Edge computing transformers for fall detection
+in older adults. International Journal of Neural Systems, 34.
+https://doi.org/10.1142/s0129065724500266
+InvenSense. (s.f.). MPU-6050 Six-Axis (Gyro + Accelerometer) MEMS
+MotionTracking Devices (Documentación Técnica). TDK InvenSense.
+Recuperado de:
+https://invensense.tdk.com/products/motion-tracking/6-axis/mpu-6050/
+Espressif Systems. (s.f.). ESP32 Series Datasheet (Documentación Técnica).
+Recuperado de
+https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.
+pdf
+Gomez, C., Oller, J., & Paradells, J. (2012). Overview and evaluation of
+Bluetooth low energy: An emerging low-power wireless technology. Sensors,
+12(9), 11734-11753. https://doi.org/10.3390/s120911734
+NXP Semiconductors. (2014). I2C-bus specification and user manual (Rev. 6).
+NXP Semiconductors. Random Nerd Tutorials. (s.f.). ESP32 Bluetooth Low
+Energy (BLE) on Arduino IDE. Recuperado de:
+https://randomnerdtutorials.com/esp32-bluetooth-low-energy-ble-arduino-ide/
+Instituto Nacional de Estadística y Geografía (INEGI). (2026). Estadística de
+Accidentes de Tránsito Terrestre en Zonas Urbanas y Suburbanas (ATUSA).
+Tabulados interactivos 2024-2025. Recuperado de:
+https://www.inegi.org.mx/temas/accidentes/
+

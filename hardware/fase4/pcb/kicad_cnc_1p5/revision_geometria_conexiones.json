@@ -1,0 +1,62 @@
+{
+  "pcb_sha256": "ac1ba20b1e3561ab34d1adb1df530f83d67c65e6f905330f0eed9ef0dd66dc65",
+  "board_mm": [
+    56,
+    32
+  ],
+  "track_layer": "B.Cu",
+  "min_track_mm": 1.5,
+  "project_clearance_rule_mm": 1.5,
+  "measured_min_different_net_copper_gap_mm": 1.9999999999999962,
+  "closest_pair": [
+    "J11.1",
+    "J11.2"
+  ],
+  "min_pad_to_mounting_hole_gap_mm": 2.299999999999999,
+  "solder_points": 26,
+  "pad_diameter_mm": 3,
+  "drill_mm": 1,
+  "vias": 0,
+  "mounting_holes": [
+    {
+      "at": [
+        52.0,
+        29.0
+      ],
+      "diameter": 2.4,
+      "part": "H3"
+    },
+    {
+      "at": [
+        52.0,
+        3.0
+      ],
+      "diameter": 2.4,
+      "part": "H2"
+    },
+    {
+      "at": [
+        4.0,
+        3.0
+      ],
+      "diameter": 2.4,
+      "part": "H1"
+    },
+    {
+      "at": [
+        4.0,
+        29.0
+      ],
+      "diameter": 2.4,
+      "part": "H4"
+    }
+  ],
+  "B_minus_not_shorted_to_OUT_minus": true,
+  "AD0_GND_connected_by_copper": true,
+  "limits": [
+    "Sin esquema para ERC: especificación explícita y netlist",
+    "No valida alimentación real, corriente de batería ni regulador existente",
+    "Módulos por cable: fijación, alturas, antena y USB todavía por verificar",
+    "No se solicita fabricar ni se generan Gerber en esta entrega"
+  ]
+}

@@ -23,3 +23,14 @@ El conjunto separado no presenta volumen compartido entre sus siete piezas. No s
 No encargamos impresiones de prueba. Antes de fabricar: comparar con el clip real, comprobar accesibilidad de pestañas de liberación con la carcasa encima, revisar tornillos, aislamiento de batería y posible entrada de agua por las fijaciones. Resolver material y tolerancias con el servicio.
 
 Modelo: `propuestas_separadas.py`, función `carcasa_propuesta`. Imagen: `../render/carcasa_propuesta_final.png`. El clip se muestra a un lado para entender el desmontaje; en uso va debajo de la caja, hacia la base del casco.
+
+
+## Actualización de comprobación con la PCB de revisión 4
+
+La carcasa conserva 70 x 45 x 22 mm y sus soportes. La PCB nativa actual mide 62 x 38 mm con esquinas R14 y los mismos centros de tornillos relativos (+/-24,+/-13). La comprobación en planta con los postes de tapa (+/-30,+/-17), radio 3 mm, da aproximadamente 0.69 mm de holgura; las esquinas más amplias evitan interferencia sin muescas. No se modificaron aquí el modelo 3D ni sus piezas de volumen de electrónica: todavía muestran una portadora anterior y no validan montaje, alturas o ventanas USB de revisión 4. Las plantillas a escala actual están en `../papel/revision4/`.
+
+## Acceso a la SuperMini en revisión 5
+
+La pared izquierda de la carcasa queda cerrada. Se programa abriendo la tapa, desmontando la portadora de sus cuatro soportes y conectando el USB de la SuperMini con la portadora fuera. La abertura derecha del modelo corresponde al cargador.
+
+La revisión 5 conserva el contorno y las fijaciones de la revisión 4. El acceso a los tornillos y la extracción dependen de las piezas reales y del recorrido del mazo. La portadora de volumen incluida en el CAD sigue siendo la antigua de 56 × 32 mm. El procedimiento de desmontaje y la geometría de la PCB editable están en `../pcb/kicad10_rev5/`.

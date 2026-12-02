@@ -1,0 +1,3 @@
+Huellas Header_1x08 y Header_1x02 derivadas de Connector_PinHeader_2.54mm de la biblioteca oficial KiCad: https://github.com/KiCad/kicad-footprints . Paso nominal 2.54 mm, pads 1.7 mm y taladro 1.0 mm. Hole_2p4_Draft deriva de MountingHole_2.2mm_M2, con diámetro propuesto modificado a 2.4 mm. La huella Wire_Link_12p7 es propia: dos taladros nominales de 1.0 mm separados 12.7 mm para alambre. No son huellas verificadas de los módulos completos. Ver LICENCIA_HUELLAS.txt para las bibliotecas KiCad y su excepción.
+
+Revisión 2: Header_1x04 también deriva de PinHeader_1x04_P2.54mm_Vertical de la misma biblioteca oficial, con la misma licencia. J11 es un conector de cuatro cables, no la huella de un interruptor comprado.

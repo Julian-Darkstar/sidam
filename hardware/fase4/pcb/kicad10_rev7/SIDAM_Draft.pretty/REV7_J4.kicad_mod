@@ -1,0 +1,6 @@
+(footprint "REV7_J4" (version 20260206)(generator "pcbnew") (layer "F.Cu") (attr through_hole)
+(property "Reference" "REF**" (at 0 0) (layer "F.SilkS") (hide yes) (uuid "657e7099-17fa-5b99-8d68-bd8a80360354") (effects (font (size 1 1)(thickness .12))))
+(property "Value" "REV7_J4" (at 0 0) (layer "F.Fab") (hide yes) (uuid "bad1cb75-1149-5fe7-a1a6-76766a1dc4a7") (effects (font (size 1 1)(thickness .12))))
+(pad "1" thru_hole circle (at 0 0) (size 3 3)(drill 1)(layers "*.Cu" "B.Mask")(remove_unused_layers yes)(keep_end_layers no)(uuid "54c84e89-8782-5396-a47a-d5a900cd24c4"))
+(pad "2" thru_hole circle (at 0 -4.75) (size 3 3)(drill 1)(layers "*.Cu" "B.Mask")(remove_unused_layers yes)(keep_end_layers no)(uuid "51bfa5cd-422a-56c9-b8d1-541a45e8e922"))
+)

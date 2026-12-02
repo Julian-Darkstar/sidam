@@ -1,0 +1,90 @@
+{
+  "pcb_sha256": "f8462a8045b2e81bfa9ed2127f879f50871c432ccef30a9fc0d9055e86898010",
+  "board_mm": [
+    62,
+    38
+  ],
+  "track_layer": "B.Cu",
+  "min_track_mm": 1.5,
+  "project_clearance_rule_mm": 1.5,
+  "measured_min_different_net_copper_gap_mm": 1.992640687119283,
+  "closest_pair": [
+    "J3.1",
+    "track5"
+  ],
+  "corner_radius_mm": 14,
+  "lid_post_clearance_xy_mm": [
+    0.6949190925276931,
+    0.6949197969103844,
+    0.6949205012930784,
+    0.6949197969103764
+  ],
+  "inner_case_xy_check": "inside nominal 66x41 R6 in plan view only",
+  "mount_pattern_preserved_mm": [
+    48,
+    26
+  ],
+  "solder_points": 24,
+  "pad_diameter_mm": 3,
+  "drill_mm": 1,
+  "vias": 0,
+  "mounting_holes": [
+    {
+      "at": [
+        55.0,
+        32.0
+      ],
+      "diameter": 2.4,
+      "part": "H3"
+    },
+    {
+      "at": [
+        55.0,
+        6.0
+      ],
+      "diameter": 2.4,
+      "part": "H2"
+    },
+    {
+      "at": [
+        7.0,
+        6.0
+      ],
+      "diameter": 2.4,
+      "part": "H1"
+    },
+    {
+      "at": [
+        7.0,
+        32.0
+      ],
+      "diameter": 2.4,
+      "part": "H4"
+    }
+  ],
+  "B_minus_not_shorted_to_OUT_minus": true,
+  "AD0_GND_connected_by_copper": true,
+  "limits": [
+    "Separación de cobre a cobre heredado del cálculo geométrico de la misma geometría de pistas y pads activos; retirar pads aislados no reduce la separación mínima.",
+    "DRC sobre la REV5; sin esquema para ERC.",
+    "Encaje nominal en planta del contorno; acceso a tornillos, extracción con mazo, altura y conectores pendientes de verificar en pieza real.",
+    "Alimentación por batería sin puesta en marcha; no se generaron Gerber."
+  ],
+  "reserve_drills": {
+    "ref": "J5",
+    "agujeros_mm": [
+      [
+        5,
+        16
+      ],
+      [
+        5,
+        22
+      ]
+    ],
+    "diametro_mm": 1,
+    "cobre": false
+  },
+  "front_copper_shapes": 0,
+  "back_copper_pads": 24
+}

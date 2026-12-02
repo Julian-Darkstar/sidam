@@ -1,0 +1,436 @@
+I (15895) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reiniciESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xf (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4038b378
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5830,len:0x1598
+load:0x403cbf10,len:0xccc
+load:0x403ce710,len:0x30a4
+entry 0x403cbf1a
+I (24) boot: ESP-IDF v6.1-beta1 2nd stage bootloader
+I (24) boot: compile time Dec  1 2026 21:58:45
+I (25) boot: chip revision: v0.4
+I (25) boot: efuse block revision: v1.3
+I (25) boot.esp32c3: SPI Speed      : 80MHz
+I (25) boot.esp32c3: SPI Mode       : DIO
+I (25) boot.esp32c3: SPI Flash Size : 2MB
+I (25) boot: Enabling RNG early entropy source...
+I (25) boot: Partition Table:
+I (25) boot: ## Label            Usage          Type ST Offset   Length
+I (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (26) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (26) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (26) boot:  3 ota_0            OTA app          00 10 00020000 000f0000
+I (27) boot:  4 ota_1            OTA app          00 11 00110000 000f0000
+I (27) boot: End of partition table
+I (27) esp_image: segment 0: paddr=00020020 vaddr=3c060020 size=15ce0h ( 89312) map
+I (42) esp_image: segment 1: paddr=00035d08 vaddr=3fc92a00 size=027fch ( 10236) load
+I (44) esp_image: segment 2: paddr=0003850c vaddr=40380000 size=07b0ch ( 31500) load
+I (51) esp_image: segment 3: paddr=00040020 vaddr=42000020 size=5feb0h (392880) map
+I (115) esp_image: segment 4: paddr=0009fed8 vaddr=40387b0c size=0ae30h ( 44592) load
+I (123) esp_image: segment 5: paddr=000aad10 vaddr=50000000 size=00024h (    36) load
+I (130) boot: Loaded app from partition at offset 0x20000
+I (130) boot: Disabling RNG early entropy source...
+I (130) cpu_start: Unicore app
+I (139) cpu_start: Pro cpu start user code
+I (139) cpu_start: cpu freq: 160000000 Hz
+I (139) app_init: Application information:
+I (139) app_init: Project name:     sidam
+I (139) app_init: App version:      fase-4-ota-11
+I (139) app_init: Compile time:     Dec  1 2026 21:58:36
+I (139) app_init: ELF file SHA256:  88cfebaa3...
+I (139) app_init: ESP-IDF:          v6.1-beta1
+I (139) efuse_init: Min chip rev:     v0.3
+I (140) efuse_init: Max chip rev:     v1.99 
+I (140) efuse_init: Chip rev:         v0.4
+I (140) heap_init: Initializing. RAM available for dynamic allocation:
+I (140) heap_init: At 3FC96CD0 len 00029330 (164 KiB): RAM
+I (140) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM
+I (140) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM
+I (141) heap_init: At 50000024 len 00001FC4 (7 KiB): RTCRAM
+I (142) spi_flash: detected chip: generic
+I (142) spi_flash: flash io: dio
+W (142) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (142) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (143) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (144) main_task: Started on CPU0
+I (144) main_task: Calling app_main()
+I (152) BLE_INIT: BT controller compile version [51d9dfd]
+I (153) BLE_INIT: Using main XTAL as clock source
+I (153) BLE_INIT: Feature Config, ADV:1, BLE_50:1, DTM:1, SCAN:1, CCA:0, SMP:1, CONNECT:1
+I (154) BLE_INIT: Bluetooth MAC: 30:ed:a0:5b:bd:1e
+I (155) phy_init: phy_version 1235,8bd8c6fc,Apr 13 2026,18:46:20
+I (201) NimBLE: GAP procedure initiated: stop advertising.
+
+I (203) NimBLE: GAP procedure initiated: stop advertising.
+
+I (204) NimBLE: GAP procedure initiated: advertise; 
+I (205) NimBLE: disc_mode=2
+I (205) NimBLE:  adv_channel_map=0 own_addr_type=0 adv_filter_policy=0 adv_itvl_min=0 adv_itvl_max=0
+I (205) NimBLE: 
+
+I (206) SIDAM_BLE: Anuncio SIDAM-F3 rc=0
+I (206) SIDAM_BLE: Estado de prealerta S:0:WATCH:0
+I (207) SIDAM_BTN: Boton de cancelacion en GPIO10 (a GND, pull-up interno)
+I (208) SIDAM: Sesgo guardado: -7.92 0.35 -10.91 grados/s
+I (211) SIDAM: Ensamblador RISC-V sidam_imu_unpack: autoprueba correcta; 141 ciclos/llamada (C: 227)
+I (211) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (361) SIDAM: Bus I2C recuperado (10 pulsos de SCL)
+I (363) SIDAM: I2C=0x68 WHO_AM_I=0x70
+I (363) SIDAM: Modelo identificado por WHO_AM_I: MPU6500
+I (898) SIDAM: Diagnostico sensor (reloj del giroscopio): aceleracion viva (variacion 50), giroscopio vivo (max 181)
+I (899) SIDAM: Adquisicion 100 Hz nominales; +/-16 g, +/-2000 grados/s; detector OFF hasta ARM
+I (5893) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (6737) SIDAM_BLE: Conexion status=0
+I (6916) SIDAM_BLE: Cifrado del enlace status=0
+I (6917) SIDAM_BLE: Notificaciones habilitadas=1
+I (10207) SIDAM_OTA: Firmware fase-4-ota-11 en ota_0
+I (10893) SIDAM: Salud sensor Q:0:0:1049:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (10917) NimBLE: GATT procedure initiated: notify; 
+I (10917) NimBLE: att_handle=21
+
+I (15892) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (15922) NimBLE: GATT procedure initiated: notify; 
+I (15923) NimBLE: att_handle=21
+
+I (20893) SIDAM: Salud sensor Q:0:0:1045:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (20928) NimBLE: GATT procedure initiated: notify; 
+I (20928) NimBLE: att_handle=21
+
+I (25893) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (25934) NimBLE: GATT procedure initiated: notify; 
+I (25934) NimBLE: att_handle=21
+
+I (30893) SIDAM: Salud sensor Q:0:0:1049:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (30939) NimBLE: GATT procedure initiated: notify; 
+I (30939) NimBLE: att_handle=21
+
+I (35893) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (35944) NimBLE: GATT procedure initiated: notify; 
+I (35945) NimBLE: att_handle=21
+
+I (40893) SIDAM: Salud sensor Q:0:0:1045:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (40950) NimBLE: GATT procedure initiated: notify; 
+I (40950) NimBLE: att_handle=21
+
+I (45893) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (45955) NimBLE: GATT procedure initiated: notify; 
+I (45956) NimBLE: att_handle=21
+
+I (50893) SIDAM: Salud sensor Q:0:0:1048:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (50961) NimBLE: GATT procedure initiated: notify; 
+I (50961) NimBLE: att_handle=21
+
+I (55893) SIDAM: Salud sensor Q:0:0:1049:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (55966) NimBLE: GATT procedure initiated: notify; 
+I (55967) NimBLE: att_handle=21
+
+I (60893) SIDAM: Salud sensor Q:0:0:1045:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (60972) NimBLE: GATT procedure initiated: notify; 
+I (60972) NimBLE: att_handle=21
+
+I (65893) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (65977) NimBLE: GATT procedure initiated: notify; 
+I (65978) NimBLE: att_handle=21
+
+I (70893) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (70983) NimBLE: GATT procedure initiated: notify; 
+I (70983) NimBLE: att_handle=21
+
+I (75893) SIDAM: Salud sensor Q:0:0:1049:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (75988) NimBLE: GATT procedure initiated: notify; 
+I (75989) NimBLE: att_handle=21
+
+I (80893) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (80994) NimBLE: GATT procedure initiated: notify; 
+I (80994) NimBLE: att_handle=21
+
+I (85893) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (85900) NimBLE: GATT procedure initiated: notify; 
+I (85900) NimBLE: att_handle=21
+
+I (90893) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (90905) NimBLE: GATT procedure initiated: notify; 
+I (90905) NimBLE: att_handle=21
+
+I (95893) SIDAM: Salud sensor Q:0:0:1049:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (95911) NimBLE: GATT procedure initiated: notify; 
+I (95911) NimBLE: att_handle=21
+
+I (98332) NimBLE: GATT procedure initiated: notify; 
+I (98333) NimBLE: att_handle=21
+
+I (98334) SIDAM_OTA: Recibiendo 568672 bytes en ota_1 (corre ota_0)
+I (98334) NimBLE: GATT procedure initiated: notify; 
+I (98334) NimBLE: att_handle=24
+
+I (98513) SIDAM_OTA: Imagen valida: proyecto sidam, version fase-4-ota-11-prueba (actual fase-4-ota-11)
+I (100892) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (100922) NimBLE: GATT procedure initiated: notify; 
+I (100922) NimBLE: att_handle=21
+
+I (105896) SIDAM: Salud sensor Q:0:0:1045:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (105934) NimBLE: GATT procedure initiated: notify; 
+I (105934) NimBLE: att_handle=21
+
+I (110894) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (110947) NimBLE: GATT procedure initiated: notify; 
+I (110948) NimBLE: att_handle=21
+
+I (115893) SIDAM: Salud sensor Q:0:0:1048:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (115962) NimBLE: GATT procedure initiated: notify; 
+I (115962) NimBLE: att_handle=21
+
+I (120894) SIDAM: Salud sensor Q:0:0:1048:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (120974) NimBLE: GATT procedure initiated: notify; 
+I (120974) NimBLE: att_handle=21
+
+I (125894) SIDAM: Salud sensor Q:0:0:1045:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (125987) NimBLE: GATT procedure initiated: notify; 
+I (125988) NimBLE: att_handle=21
+
+I (130894) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (130900) NimBLE: GATT procedure initiated: notify; 
+I (130901) NimBLE: att_handle=21
+
+I (135894) SIDAM: Salud sensor Q:0:0:1048:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (135915) NimBLE: GATT procedure initiated: notify; 
+I (135915) NimBLE: att_handle=21
+
+I (140894) SIDAM: Salud sensor Q:0:0:1049:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (140928) NimBLE: GATT procedure initiated: notify; 
+I (140928) NimBLE: att_handle=21
+
+I (145893) SIDAM: Salud sensor Q:0:0:1045:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (145941) NimBLE: GATT procedure initiated: notify; 
+I (145942) NimBLE: att_handle=21
+
+I (150894) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (150955) NimBLE: GATT procedure initiated: notify; 
+I (150955) NimBLE: att_handle=21
+
+I (155896) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (155970) NimBLE: GATT procedure initiated: notify; 
+I (155971) NimBLE: att_handle=21
+
+I (160894) SIDAM: Salud sensor Q:0:0:1049:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (160985) NimBLE: GATT procedure initiated: notify; 
+I (160985) NimBLE: att_handle=21
+
+I (165893) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (165901) NimBLE: GATT procedure initiated: notify; 
+I (165901) NimBLE: att_handle=21
+
+I (170894) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (170915) NimBLE: GATT procedure initiated: notify; 
+I (170916) NimBLE: att_handle=21
+
+I (175894) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (175929) NimBLE: GATT procedure initiated: notify; 
+I (175929) NimBLE: att_handle=21
+
+I (176707) esp_image: segment 0: paddr=00110020 vaddr=3c060020 size=15ce0h ( 89312) map
+I (176719) esp_image: segment 1: paddr=00125d08 vaddr=3fc92a00 size=027fch ( 10236) 
+I (176722) esp_image: segment 2: paddr=0012850c vaddr=40380000 size=07b0ch ( 31500) 
+I (176726) esp_image: segment 3: paddr=00130020 vaddr=42000020 size=5feb0h (392880) map
+I (176776) esp_image: segment 4: paddr=0018fed8 vaddr=40387b0c size=0ae30h ( 44592) 
+I (176783) esp_image: segment 5: paddr=0019ad10 vaddr=50000000 size=00024h (    36) 
+I (176784) esp_image: segment 0: paddr=00110020 vaddr=3c060020 size=15ce0h ( 89312) map
+I (176795) esp_image: segment 1: paddr=00125d08 vaddr=3fc92a00 size=027fch ( 10236) 
+I (176798) esp_image: segment 2: paddr=0012850c vaddr=40380000 size=07b0ch ( 31500) 
+I (176802) esp_image: segment 3: paddr=00130020 vaddr=42000020 size=5feb0h (392880) map
+I (176852) esp_image: segment 4: paddr=0018fed8 vaddr=40387b0c size=0ae30h ( 44592) 
+I (176859) esp_image: segment 5: paddr=0019ad10 vaddr=50000000 size=00024h (    36) 
+I (176863) SIDAM_OTA: Imagen verificada; se reinicia en ota_1
+I (176863) NimBLE: GATT procedure initiated: notify; 
+I (176863) NimBLE: att_handle=24
+
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0xf (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4038ceae
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5830,len:0x1598
+load:0x403cbf10,len:0xccc
+load:0x403ce710,len:0x30a4
+entry 0x403cbf1a
+I (24) boot: ESP-IDF v6.1-beta1 2nd stage bootloader
+I (24) boot: compile time Dec  1 2026 21:58:45
+I (24) boot: chip revision: v0.4
+I (24) boot: efuse block revision: v1.3
+I (24) boot.esp32c3: SPI Speed      : 80MHz
+I (24) boot.esp32c3: SPI Mode       : DIO
+I (24) boot.esp32c3: SPI Flash Size : 2MB
+I (25) boot: Enabling RNG early entropy source...
+I (25) boot: Partition Table:
+I (25) boot: ## Label            Usage          Type ST Offset   Length
+I (25) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (25) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (26) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (26) boot:  3 ota_0            OTA app          00 10 00020000 000f0000
+I (26) boot:  4 ota_1            OTA app          00 11 00110000 000f0000
+I (26) boot: End of partition table
+I (45) esp_image: segment 0: paddr=00110020 vaddr=3c060020 size=15ce0h ( 89312) map
+I (60) esp_image: segment 1: paddr=00125d08 vaddr=3fc92a00 size=027fch ( 10236) load
+I (62) esp_image: segment 2: paddr=0012850c vaddr=40380000 size=07b0ch ( 31500) load
+I (68) esp_image: segment 3: paddr=00130020 vaddr=42000020 size=5feb0h (392880) map
+I (132) esp_image: segment 4: paddr=0018fed8 vaddr=40387b0c size=0ae30h ( 44592) load
+I (141) esp_image: segment 5: paddr=0019ad10 vaddr=50000000 size=00024h (    36) load
+I (147) boot: Loaded app from partition at offset 0x110000
+I (147) boot: Disabling RNG early entropy source...
+I (148) cpu_start: Unicore app
+I (156) cpu_start: Pro cpu start user code
+I (156) cpu_start: cpu freq: 160000000 Hz
+I (157) app_init: Application information:
+I (157) app_init: Project name:     sidam
+I (157) app_init: App version:      fase-4-ota-11-prueba
+I (157) app_init: Compile time:     Dec  1 2026 22:01:29
+I (157) app_init: ELF file SHA256:  cdc9ef588...
+I (157) app_init: ESP-IDF:          v6.1-beta1
+I (157) efuse_init: Min chip rev:     v0.3
+I (157) efuse_init: Max chip rev:     v1.99 
+I (157) efuse_init: Chip rev:         v0.4
+I (158) heap_init: Initializing. RAM available for dynamic allocation:
+I (158) heap_init: At 3FC96CD0 len 00029330 (164 KiB): RAM
+I (158) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM
+I (158) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM
+I (158) heap_init: At 50000024 len 00001FC4 (7 KiB): RTCRAM
+I (159) spi_flash: detected chip: generic
+I (159) spi_flash: flash io: dio
+W (159) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (160) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (160) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (162) main_task: Started on CPU0
+I (162) main_task: Calling app_main()
+I (170) BLE_INIT: BT controller compile version [51d9dfd]
+I (171) BLE_INIT: Using main XTAL as clock source
+I (171) BLE_INIT: Feature Config, ADV:1, BLE_50:1, DTM:1, SCAN:1, CCA:0, SMP:1, CONNECT:1
+I (172) BLE_INIT: Bluetooth MAC: 30:ed:a0:5b:bd:1e
+I (173) phy_init: phy_version 1235,8bd8c6fc,Apr 13 2026,18:46:20
+I (204) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)
+I (246) NimBLE: GAP procedure initiated: stop advertising.
+
+I (247) NimBLE: GAP procedure initiated: stop advertising.
+
+I (249) NimBLE: GAP procedure initiated: advertise; 
+I (249) NimBLE: disc_mode=2
+I (249) NimBLE:  adv_channel_map=0 own_addr_type=0 adv_filter_policy=0 adv_itvl_min=0 adv_itvl_max=0
+I (250) NimBLE: 
+
+I (251) SIDAM_BLE: Anuncio SIDAM-F3 rc=0
+I (251) SIDAM_BLE: Estado de prealerta S:0:WATCH:0
+I (252) SIDAM_BTN: Boton de cancelacion en GPIO10 (a GND, pull-up interno)
+I (252) SIDAM: Sesgo guardado: -7.92 0.35 -10.91 grados/s
+I (255) SIDAM: Ensamblador RISC-V sidam_imu_unpack: autoprueba correcta; 141 ciclos/llamada (C: 225)
+I (256) SIDAM: Pines configurados: SDA=GPIO4 SCL=GPIO5
+I (406) SIDAM: Bus I2C recuperado (10 pulsos de SCL)
+I (408) SIDAM: I2C=0x68 WHO_AM_I=0x70
+I (408) SIDAM: Modelo identificado por WHO_AM_I: MPU6500
+I (943) SIDAM: Diagnostico sensor (reloj del giroscopio): aceleracion viva (variacion 20), giroscopio vivo (max 181)
+I (944) SIDAM: Adquisicion 100 Hz nominales; +/-16 g, +/-2000 grados/s; detector OFF hasta ARM
+I (5113) SIDAM_BLE: Conexion status=0
+I (5292) SIDAM_BLE: Cifrado del enlace status=0
+I (5293) SIDAM_BLE: Notificaciones habilitadas=1
+I (5938) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (5957) NimBLE: GATT procedure initiated: notify; 
+I (5957) NimBLE: att_handle=21
+
+I (10273) SIDAM_OTA: Version fase-4-ota-11-prueba confirmada en ota_1: se cancela el regreso automatico
+I (10938) SIDAM: Salud sensor Q:0:0:1049:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (10974) NimBLE: GATT procedure initiated: notify; 
+I (10974) NimBLE: att_handle=21
+
+I (15937) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (15979) NimBLE: GATT procedure initiated: notify; 
+I (15980) NimBLE: att_handle=21
+
+I (20938) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (20985) NimBLE: GATT procedure initiated: notify; 
+I (20985) NimBLE: att_handle=21
+
+I (25938) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (25990) NimBLE: GATT procedure initiated: notify; 
+I (25990) NimBLE: att_handle=21
+
+I (30938) SIDAM: Salud sensor Q:0:0:1049:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (30996) NimBLE: GATT procedure initiated: notify; 
+I (30996) NimBLE: att_handle=21
+
+I (35938) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (36001) NimBLE: GATT procedure initiated: notify; 
+I (36002) NimBLE: att_handle=21
+
+I (40938) SIDAM: Salud sensor Q:0:0:1045:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (41007) NimBLE: GATT procedure initiated: notify; 
+I (41007) NimBLE: att_handle=21
+
+I (45938) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (46013) NimBLE: GATT procedure initiated: notify; 
+I (46013) NimBLE: att_handle=21
+
+I (50938) SIDAM: Salud sensor Q:0:0:1048:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (51018) NimBLE: GATT procedure initiated: notify; 
+I (51019) NimBLE: att_handle=21
+
+I (55938) SIDAM: Salud sensor Q:0:0:1048:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (56024) NimBLE: GATT procedure initiated: notify; 
+I (56024) NimBLE: att_handle=21
+
+I (58786) SIDAM_BLE: Notificaciones habilitadas=0
+I (58786) SIDAM_BLE: Desconexion reason=531
+I (58787) NimBLE: GAP procedure initiated: advertise; 
+I (58787) NimBLE: disc_mode=2
+I (58788) NimBLE:  adv_channel_map=0 own_addr_type=0 adv_filter_policy=0 adv_itvl_min=0 adv_itvl_max=0
+I (58788) NimBLE: 
+
+I (58789) SIDAM_BLE: Anuncio SIDAM-F3 rc=0
+I (60938) SIDAM: Salud sensor Q:0:0:1045:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (65938) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (70938) SIDAM: Salud sensor Q:0:0:1048:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (75938) SIDAM: Salud sensor Q:0:0:1049:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (80938) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (85758) SIDAM_BLE: Conexion status=0
+I (85937) SIDAM_BLE: Cifrado del enlace status=0
+I (85938) SIDAM_BLE: Notificaciones habilitadas=1
+I (85940) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (85953) NimBLE: GATT procedure initiated: notify; 
+I (85953) NimBLE: att_handle=21
+
+I (90938) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (90959) NimBLE: GATT procedure initiated: notify; 
+I (90959) NimBLE: att_handle=21
+
+I (94428) NimBLE: GATT procedure initiated: notify; 
+I (94429) NimBLE: att_handle=21
+
+I (94445) SIDAM_OTA: Recibiendo 568672 bytes en ota_0 (corre ota_1)
+I (94445) NimBLE: GATT procedure initiated: notify; 
+I (94445) NimBLE: att_handle=24
+
+I (94549) SIDAM_OTA: Imagen valida: proyecto sidam, version fase-4-ota-11 (actual fase-4-ota-11-prueba)
+I (95941) SIDAM: Salud sensor Q:0:0:1049:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (95971) NimBLE: GATT procedure initiated: notify; 
+I (95971) NimBLE: att_handle=21
+
+I (100939) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (101017) NimBLE: GATT procedure initiated: notify; 
+I (101018) NimBLE: att_handle=21
+
+I (105938) SIDAM: Salud sensor Q:0:0:1046:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (105975) NimBLE: GATT procedure initiated: notify; 
+I (105975) NimBLE: att_handle=21
+
+I (110939) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (111033) NimBLE: GATT procedure initiated: notify; 
+I (111034) NimBLE: att_handle=21
+
+I (115938) SIDAM: Salud sensor Q:0:0:1049:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (115978) NimBLE: GATT procedure initiated: notify; 
+I (115978) NimBLE: att_handle=21
+
+I (120939) SIDAM: Salud sensor Q:0:0:1047:13 (perdidas %, reinicios, |a| mg, |giro| grados/s)
+I (120997) NimBLE: GATT procedure initiated: notify; 
+I (120997) NimBLE: att_handle=21
+

@@ -1,0 +1,70 @@
+[
+  {
+    "file": "SIDAM_PCB_carcasa_revision4_A4_1a1.pdf",
+    "page_count": 3,
+    "page_points": [
+      595.2755905511812,
+      841.8897637795277
+    ],
+    "print_scaling": "None",
+    "pcb_source_sha256": "a708b53f3965f0680d6a76a3a77d19238afd23d1949d17e9b72d40e7821e3332",
+    "pcb_mm": [
+      62,
+      38
+    ],
+    "case_outer_mm": [
+      70,
+      45,
+      22
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "calibration_line_mm": 99.99999755555555
+      },
+      {
+        "page": 2,
+        "calibration_line_mm": 99.99999755555555
+      },
+      {
+        "page": 3,
+        "calibration_line_mm": 99.99999755555555
+      }
+    ],
+    "geometry_source": "/home/darkstar/LenguajesDeInterfaz/sidam/hardware/fase4/pcb/kicad10_distribucion_modulos/geometria_impresion.json"
+  },
+  {
+    "file": "SIDAM_PCB_carcasa_revision4_Carta_1a1.pdf",
+    "page_count": 3,
+    "page_points": [
+      612.0,
+      792.0
+    ],
+    "print_scaling": "None",
+    "pcb_source_sha256": "a708b53f3965f0680d6a76a3a77d19238afd23d1949d17e9b72d40e7821e3332",
+    "pcb_mm": [
+      62,
+      38
+    ],
+    "case_outer_mm": [
+      70,
+      45,
+      22
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "calibration_line_mm": 99.99999755555555
+      },
+      {
+        "page": 2,
+        "calibration_line_mm": 99.99999755555555
+      },
+      {
+        "page": 3,
+        "calibration_line_mm": 99.99999755555555
+      }
+    ],
+    "geometry_source": "/home/darkstar/LenguajesDeInterfaz/sidam/hardware/fase4/pcb/kicad10_distribucion_modulos/geometria_impresion.json"
+  }
+]

@@ -1,0 +1,11 @@
+Placed and hand-routed
+routed 3V3: J2.6 to J3.1: 31.56 mm in 2 segments
+routed SDA_GPIO4: J2.5 to J3.4: 36.64 mm in 3 segments
+routed SCL_GPIO5: J1.8 to J3.3: 44.50 mm in 4 segments
+routed ESP_VIN_CONMUTADO: J2.8 to J11.1: 26.50 mm in 2 segments
+routed ETAPA_OUT_VIN: J10.1 to J11.2: 8.79 mm in 2 segments
+routed ETAPA_IN_CONMUTADA: J9.1 to J11.3: 8.19 mm in 2 segments
+routed GND: J3.7 to J8.2: 19.91 mm in 2 segments
+routed GND: J8.2 to J9.2: 18.38 mm in 3 segments
+routed GND: J10.2 to J2.7: 25.32 mm in 6 segments
+OK: 9 of 9 connection(s) routed, 26 segment(s), 0 via(s), 219.8 mm of track, in 0.3 s

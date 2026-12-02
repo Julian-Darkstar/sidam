@@ -1,1 +1,1 @@
-idf_component_register(SRCS "sidam.c" "sidam_ble.c" "sidam_prealert.c" "sidam_detector.c" "sidam_replay.c" INCLUDE_DIRS "." REQUIRES esp_driver_i2c esp_timer bt nvs_flash)
+idf_component_register(SRCS "sidam.c" "sidam_ble.c" "sidam_prealert.c" "sidam_detector.c" "sidam_replay.c" "sidam_button.c" "sidam_imu_unpack.S" "sidam_imu_unpack_ref.c" "sidam_ota.c" INCLUDE_DIRS "." REQUIRES app_update esp_driver_i2c esp_driver_gpio esp_timer bt nvs_flash)
